@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ship1",
+    "name": "JNE Regular",
+    "price": 25000
+  },
+  {
+    "id": "ship2",
+    "name": "JNE Express",
+    "price": 50000
+  },
+  {
+    "id": "ship3",
+    "name": "J&T Express",
+    "price": 30000
+  },
+  {
+    "id": "ship4",
+    "name": "Grab Express",
+    "price": 40000
+  },
+  {
+    "id": "ship5",
+    "name": "GoSend Same Day",
+    "price": 75000
+  }
+]

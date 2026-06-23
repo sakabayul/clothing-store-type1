@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cat1",
+    "name": "T-Shirt",
+    "slug": "tshirt",
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+  },
+  {
+    "id": "cat2",
+    "name": "Jeans",
+    "slug": "jeans",
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+  },
+  {
+    "id": "cat3",
+    "name": "Hoodie",
+    "slug": "hoodie",
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+  },
+  {
+    "id": "cat4",
+    "name": "Shirt",
+    "slug": "shirt",
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+  },
+  {
+    "id": "cat5",
+    "name": "Jacket",
+    "slug": "jacket",
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+  },
+  {
+    "id": "cat6",
+    "name": "Chino",
+    "slug": "chino",
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+  }
+]
