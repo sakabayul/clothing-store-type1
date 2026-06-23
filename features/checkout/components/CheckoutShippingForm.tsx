@@ -6,8 +6,8 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/shared/ui';
-import { formatPrice } from '@/shared/lib/utils';
+import { Button } from '@/components/ui';
+import { formatPrice } from '@/utils';
 import { useCheckoutStore } from '@/stores';
 import { useShippingMethods } from '@/hooks';
 import type { ShippingMethod } from '@/models';

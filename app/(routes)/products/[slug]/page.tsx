@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ProductDetail } from '@/features/products/components';
 import { useProducts } from '@/hooks';
-import { LoadingSpinner } from '@/shared/ui';
+import { LoadingSpinner } from '@/components/ui';
 
 export default function ProductDetailPage() {
   const params = useParams();

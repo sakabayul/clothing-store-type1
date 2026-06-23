@@ -8,7 +8,7 @@
 import Link from 'next/link';
 import { CartItemRow, CartSummary } from '@/features/cart/components';
 import { useCartStore } from '@/stores';
-import { Button } from '@/shared/ui';
+import { Button } from '@/components/ui';
 
 export default function CartPage() {
   const { items } = useCartStore();

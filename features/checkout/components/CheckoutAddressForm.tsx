@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Input, Button } from '@/shared/ui';
+import { Input, Button } from '@/components/ui';
 import { addressSchema } from '../schema/checkout.schema';
 import { useCheckoutStore } from '@/stores';
 import type { Address } from '@/models';

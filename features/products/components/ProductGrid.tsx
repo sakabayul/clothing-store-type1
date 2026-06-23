@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { ProductCard } from './ProductCard';
-import { LoadingSpinner } from '@/shared/ui';
+import { LoadingSpinner } from '@/components/ui';
 import type { Product } from '@/models';
 
 interface ProductGridProps {

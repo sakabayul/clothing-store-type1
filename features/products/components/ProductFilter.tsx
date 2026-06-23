@@ -6,7 +6,7 @@
 'use client';
 
 import React from 'react';
-import { Input, Button } from '@/shared/ui';
+import { Input, Button } from '@/components/ui';
 import type { ProductFilterParams } from '@/models';
 
 interface ProductFilterProps {

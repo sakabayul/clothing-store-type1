@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from '@/shared/ui';
+import { Button } from '@/components/ui';
 import { ProductGrid } from '@/features/products/components';
 import { useProducts, useCategories } from '@/hooks';
-import { formatPrice, getDiscountPercentage } from '@/shared/lib/utils';
+import { formatPrice, getDiscountPercentage } from '@/utils';
 
 export default function Home() {
   const { data: products = [] } = useProducts({ limit: 8 });

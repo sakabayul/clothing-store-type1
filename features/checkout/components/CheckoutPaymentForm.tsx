@@ -6,10 +6,10 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/shared/ui';
+import { Button } from '@/components/ui';
 import { useCheckoutStore } from '@/stores';
 import { useCartStore } from '@/stores';
-import { generateOrderId, formatPrice } from '@/shared/lib/utils';
+import { generateOrderId, formatPrice } from '@/utils';
 import type { Order } from '@/models';
 
 interface CheckoutPaymentFormProps {

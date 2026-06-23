@@ -8,8 +8,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card } from '@/shared/ui';
-import { formatPrice, getDiscountPercentage } from '@/shared/lib/utils';
+import { Card } from '@/components/ui';
+import { formatPrice, getDiscountPercentage } from '@/utils';
 import { useWishlistStore } from '@/stores';
 import type { Product } from '@/models';
 

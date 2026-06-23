@@ -7,8 +7,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Button } from '@/shared/ui';
-import { formatPrice } from '@/shared/lib/utils';
+import { Button } from '@/components/ui';
+import { formatPrice } from '@/utils';
 import { useCartStore } from '@/stores';
 
 export const CartSummary: React.FC = () => {

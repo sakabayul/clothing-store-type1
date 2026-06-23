@@ -7,7 +7,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { formatPrice } from '@/shared/lib/utils';
+import { formatPrice } from '@/utils';
 import { useCartStore } from '@/stores';
 import type { CartItem } from '@/models';
 

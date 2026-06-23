@@ -7,8 +7,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Button } from '@/shared/ui';
-import { formatPrice, formatDate } from '@/shared/lib/utils';
+import { Button } from '@/components/ui';
+import { formatPrice, formatDate } from '@/utils';
 import { useCheckoutStore } from '@/stores';
 
 export const OrderConfirmation: React.FC = () => {

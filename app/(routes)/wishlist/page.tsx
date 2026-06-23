@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { ProductGrid } from '@/features/products/components';
 import { useProductsByIds } from '@/hooks';
 import { useWishlistStore } from '@/stores';
-import { Button } from '@/shared/ui';
+import { Button } from '@/components/ui';
 
 export default function WishlistPage() {
   const { items: wishlistIds } = useWishlistStore();

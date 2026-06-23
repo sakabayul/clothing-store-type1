@@ -7,8 +7,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Button } from '@/shared/ui';
-import { formatPrice, getDiscountPercentage } from '@/shared/lib/utils';
+import { Button } from '@/components/ui';
+import { formatPrice, getDiscountPercentage } from '@/utils';
 import { useCartStore, useWishlistStore } from '@/stores';
 import type { Product, CartItem } from '@/models';
 

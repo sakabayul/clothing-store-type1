@@ -10,7 +10,7 @@ import {
 } from '@/features/checkout/components';
 import { useCheckoutStore } from '@/stores';
 import { useCartStore } from '@/stores';
-import { Button } from '@/shared/ui';
+import { Button } from '@/components/ui';
 
 export default function CheckoutPage() {
   const router = useRouter();
