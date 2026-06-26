@@ -1,8 +1,3 @@
-/**
- * Product Model
- * Defines all product-related types and interfaces
- */
-
 export interface ColorVariant {
   color: string;
   hex: string;
@@ -41,7 +36,7 @@ export interface ProductFilterParams {
   sizes?: string[];
   colors?: string[];
   minRating?: number;
-  sortBy?: 'newest' | 'popular' | 'price_asc' | 'price_desc' | 'rating';
+  sortBy?: string;
   search?: string;
   page?: number;
   limit?: number;

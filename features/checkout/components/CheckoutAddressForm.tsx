@@ -1,7 +1,11 @@
 'use client';
 
 import React from 'react';
-import { Input, Button } from '@/components/ui';
+import { MapPin, ArrowRight, Loader2, User, Phone, Home } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
 import { addressSchema } from '../schema/checkout.schema';
 import { useCheckoutStore } from '@/stores';
 import type { Address } from '@/models';
@@ -30,16 +34,13 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Validasi menggunakan Zod safeParse
     const result = addressSchema.safeParse(formData);
 
     if (!result.success) {
-      // Petakan flatten error dari Zod ke format Record<string, string>
       const formattedErrors: Record<string, string> = {};
       
       result.error.issues.forEach((issue) => {
         const path = issue.path[0] as string;
-        // Ambil error pertama saja jika satu field punya banyak error
         if (!formattedErrors[path]) {
           formattedErrors[path] = issue.message;
         }
@@ -50,23 +51,20 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
       return;
     }
 
-    // Jika validasi sukses, result.data berisi data yang sudah tervalidasi dengan benar
     setErrors({});
     setAddress(result.data as Address);
     setStep('shipping');
     onNext?.();
-
     setIsSubmitting(false);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
     
-    // Hapus pesan error untuk field terkait saat user mulai mengetik ulang
     if (errors[name]) {
       setErrors((prev) => {
         const newErrors = { ...prev };
@@ -77,71 +75,159 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">Shipping Address</h2>
-
-      <Input
-        label="Full Name"
-        name="fullName"
-        value={formData.fullName}
-        onChange={handleChange}
-        error={errors.fullName}
-        required
-      />
-
-      <Input
-        label="Phone Number"
-        name="phone"
-        type="tel"
-        value={formData.phone}
-        onChange={handleChange}
-        error={errors.phone}
-        placeholder="+62 or 0..."
-        required
-      />
-
-      <Input
-        label="Street Address"
-        name="street"
-        value={formData.street}
-        onChange={handleChange}
-        error={errors.street}
-        required
-      />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Input
-          label="City"
-          name="city"
-          value={formData.city}
-          onChange={handleChange}
-          error={errors.city}
-          required
-        />
-
-        <Input
-          label="Postal Code"
-          name="postalCode"
-          value={formData.postalCode}
-          onChange={handleChange}
-          error={errors.postalCode}
-          placeholder="5 digits"
-          required
-        />
+    <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground max-w-2xl mx-auto">
+      
+      {/* HEADER SECTION */}
+      <div className="flex items-center gap-2.5 pb-4 border-b border-border/60">
+        <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 text-primary border border-primary/10">
+          <MapPin className="h-4 w-4" />
+        </div>
+        <h2 className="text-xl font-extrabold tracking-tight">Alamat Pengiriman</h2>
       </div>
 
-      <Input
-        label="Province"
-        name="province"
-        value={formData.province}
-        onChange={handleChange}
-        error={errors.province}
-        required
-      />
+      <div className="space-y-5">
+        
+        {/* BARIS 1: NAMA LENGKAP & TELEPON (RESPONSIVE GRID) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="fullName" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <User className="h-3.5 w-3.5" /> Nama Lengkap
+            </Label>
+            <Input
+              id="fullName"
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleChange}
+              placeholder="Masukkan nama penerima..."
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.fullName ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              required
+            />
+            {errors.fullName && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.fullName}</p>
+            )}
+          </div>
 
-      <Button type="submit" size="lg" isLoading={isSubmitting} className="w-full">
-        Next: Choose Shipping
+          <div className="space-y-2">
+            <Label htmlFor="phone" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <Phone className="h-3.5 w-3.5" /> No. Telepon / WhatsApp
+            </Label>
+            <Input
+              id="phone"
+              name="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="Contoh: 081234567xxx"
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.phone ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              required
+            />
+            {errors.phone && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.phone}</p>
+            )}
+          </div>
+        </div>
+
+        {/* BARIS 2: ALAMAT JALAN / DETAIL RUMAH */}
+        <div className="space-y-2">
+          <Label htmlFor="street" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <Home className="h-3.5 w-3.5" /> Alamat Lengkap JALAN & No. Rumah
+          </Label>
+          <Input
+            id="street"
+            name="street"
+            value={formData.street}
+            onChange={handleChange}
+            placeholder="Nama jalan, nomor rumah, RT/RW, kompleks, atau patokan bangunan..."
+            className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.street ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+            required
+          />
+          {errors.street && (
+            <p className="text-xs font-medium text-destructive mt-1">{errors.street}</p>
+          )}
+        </div>
+
+        {/* BARIS 3: KOTA, PROVINSI, KODE POS (3-COLUMN RESPONSIVE GRID) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="city" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Kota / Kabupaten
+            </Label>
+            <Input
+              id="city"
+              name="city"
+              value={formData.city}
+              onChange={handleChange}
+              placeholder="Masukkan kota..."
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.city ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              required
+            />
+            {errors.city && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.city}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="province" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Provinsi
+            </Label>
+            <Input
+              id="province"
+              name="province"
+              value={formData.province}
+              onChange={handleChange}
+              placeholder="Masukkan provinsi..."
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.province ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              required
+            />
+            {errors.province && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.province}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="postalCode" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Kode Pos
+            </Label>
+            <Input
+              id="postalCode"
+              name="postalCode"
+              value={formData.postalCode}
+              onChange={handleChange}
+              placeholder="5 digit angka"
+              maxLength={5}
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.postalCode ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              required
+            />
+            {errors.postalCode && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.postalCode}</p>
+            )}
+          </div>
+        </div>
+
+      </div>
+
+      <Separator className="bg-border/60 my-2" />
+
+      {/* TOMBOL SUBMIT */}
+      <Button
+        type="submit"
+        size="lg"
+        disabled={isSubmitting}
+        className="w-full font-bold h-11 rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
+      >
+        {isSubmitting ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Menyimpan Alamat...
+          </>
+        ) : (
+          <>
+            Lanjut: Pilih Pengiriman
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </>
+        )}
       </Button>
+
     </form>
   );
 };

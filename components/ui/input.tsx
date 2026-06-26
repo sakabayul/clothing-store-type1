@@ -19,6 +19,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
         <input
+          suppressHydrationWarning // By: Perubahan Bayu
           ref={ref}
           id={inputId}
           name={name}

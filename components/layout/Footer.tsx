@@ -61,7 +61,7 @@ export function Footer() {
               <form className="flex max-w-sm items-center gap-2" onSubmit={(e) => e.preventDefault()}>
                 <div className="relative flex-1">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input 
+                  <Input
                     type="email" 
                     placeholder="Alamat email Anda" 
                     className="pl-9 h-9 bg-background focus-visible:ring-primary"
@@ -97,23 +97,23 @@ export function Footer() {
             <div className="col-span-2 sm:col-span-1 space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Follow Us</h4>
               <div className="flex gap-3">
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full text-muted-foreground hover:text-primary hover:border-primary" asChild>
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" asChild size="icon" className="h-9 w-9">
+                  <Link href="https://instagram.com" target="_blank" rel="noopener noreferrer">
                     <FaInstagram className="h-4 w-4" />
                     <span className="sr-only">Instagram</span>
-                  </a>
+                  </Link>
                 </Button>
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full text-muted-foreground hover:text-primary hover:border-primary" asChild>
-                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" asChild size="icon" className="h-9 w-9">
+                  <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer">
                     <FaFacebook className="h-4 w-4" />
                     <span className="sr-only">Facebook</span>
-                  </a>
+                  </Link>
                 </Button>
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full text-muted-foreground hover:text-primary hover:border-primary" asChild>
-                  <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" asChild size="icon" className="h-9 w-9">
+                  <Link href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
                     <FaTiktok className="h-4 w-4" />
                     <span className="sr-only">TikTok</span>
-                  </a>
+                  </Link>
                 </Button>
               </div>
             </div>

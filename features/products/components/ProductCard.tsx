@@ -1,14 +1,12 @@
-/**
- * Product Card Component
- * Displays individual product in a card format
- */
-
 'use client';
 
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card } from '@/components/ui';
+import { Heart, Star, Eye } from 'lucide-react';
+import { Card, CardContent, CardFooter } from '@/components/ui';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { formatPrice, getDiscountPercentage } from '@/utils';
 import { useWishlistStore } from '@/stores';
 import type { Product } from '@/models';
@@ -22,9 +20,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
   const { isInWishlist, addItem, removeItem } = useWishlistStore();
   const inWishlist = isInWishlist(product.id);
   const discountPercent = getDiscountPercentage(product.price, product.discountPrice);
+  const isAvailable = product.variants.some((v) => v.stock > 0);
 
   const handleWishlistToggle = (e: React.MouseEvent) => {
-    e.preventDefault();
+    e.preventDefault(); // Mencegah navigasi Link utama
     if (inWishlist) {
       removeItem(product.id);
     } else {
@@ -32,60 +31,100 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
     }
   };
 
+  const handleQuickViewClick = (e: React.MouseEvent) => {
+    e.preventDefault(); // Mencegah navigasi Link utama
+    if (onQuickView) onQuickView(product);
+  };
+
   return (
-    <Link href={`/products/${product.slug}`}>
-      <Card hoverable className="overflow-hidden flex flex-col h-full">
-        {/* Product Image */}
-        <div className="relative w-full aspect-square bg-gray-200 overflow-hidden">
+    <Link href={`/products/${product.slug}`} className="group block h-full">
+      <Card className="pt-0 gap-3 overflow-hidden flex flex-col h-full border border-border transition-all duration-300 hover:shadow-md hover:border-muted-foreground/30 rounded-xl relative">
+        
+        {/* Product Image Container */}
+        <div className="relative w-full aspect-[4/5] bg-muted overflow-hidden">
           <Image
             src={product.images[0]}
             alt={product.name}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover hover:scale-105 transition-transform duration-300"
+            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          {product.discountPrice && (
-            <div className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-md text-sm font-semibold">
-              -{discountPercent}%
+
+          {/* Badges Layout (Top Left/Right) */}
+          <div className="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-start z-10 pointer-events-none">
+            {/* Discount Badge */}
+            {product.discountPrice && (
+              <Badge variant="destructive" className="font-bold text-[14px] px-3 py-4 rounded-md shadow-sm pointer-events-auto">
+                -{discountPercent}%
+              </Badge>
+            )}
+            <div className="flex flex-col gap-2 ml-auto">
+              {/* Wishlist Button */}
+              <Button
+                variant="secondary"
+                size="icon"
+                onClick={handleWishlistToggle}
+                className={`h-8 w-8 rounded-full shadow-sm border border-border/40 transition-transform duration-200 active:scale-95 pointer-events-auto ${
+                  inWishlist 
+                    ? 'bg-background text-destructive hover:bg-background hover:text-destructive' 
+                    : 'bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <Heart className={`h-4 w-4 ${inWishlist ? 'fill-current' : ''}`} />
+                <span className="sr-only">Add to wishlist</span>
+              </Button>
+            </div>
+          </div>
+
+          {/* Quick View Button Overlay (Desktop Only Interaction) */}
+          {onQuickView && (
+            <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:flex items-center justify-center">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={handleQuickViewClick}
+                className="shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 font-medium gap-1.5 h-9 px-4 rounded-lg bg-background/95 backdrop-blur-sm"
+              >
+                <Eye className="h-4 w-4" />
+                Quick View
+              </Button>
             </div>
           )}
-          <button
-            onClick={handleWishlistToggle}
-            className={`absolute top-2 left-2 p-2 rounded-full transition-colors ${
-              inWishlist ? 'bg-red-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-100'
-            }`}
-          >
-            ♥
-          </button>
         </div>
 
         {/* Product Info */}
-        <div className="p-4 flex-1 flex flex-col">
-          <h3 className="font-semibold text-gray-800 mb-1 line-clamp-2">{product.name}</h3>
+        <CardContent className="px-3.5 flex-1 flex flex-col justify-between">
+          <div className="space-y-1">
+            {/* Rating & Stock */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                <span className="text-xs font-semibold text-foreground">{product.rating.toFixed(1)}</span>
+              </div>
+              <span className={`text-[11px] font-medium tracking-wide ${isAvailable ? 'text-emerald-600' : 'text-destructive'}`}>
+                {isAvailable ? 'Stok Tersedia' : 'Stok Habis'}
+              </span>
+            </div>
 
-          {/* Rating */}
-          <div className="flex items-center mb-2">
-            <span className="text-yellow-500 text-sm">★</span>
-            <span className="text-sm text-gray-600 ml-1">{product.rating}</span>
+            {/* Title */}
+            <h3 className="font-medium text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight pt-0.5">
+              {product.name}
+            </h3>
           </div>
+        </CardContent>
 
-          {/* Price */}
-          <div className="flex items-baseline gap-2 mt-auto">
-            <span className="font-bold text-lg text-gray-800">{formatPrice(product.discountPrice || product.price)}</span>
-            {product.discountPrice && (
-              <span className="text-sm text-gray-500 line-through">{formatPrice(product.price)}</span>
-            )}
-          </div>
-
-          {/* Stock Info */}
-          <div className="mt-2 text-xs text-gray-500">
-            {product.variants.some((v) => v.stock > 0) ? (
-              <span className="text-green-600">Stok Tersedia</span>
-            ) : (
-              <span className="text-red-600">Stok Habis</span>
-            )}
-          </div>
-        </div>
+        {/* Pricing Info Footer */}
+        <CardFooter className="px-3.5 mt-auto flex flex-wrap items-baseline gap-1.5">
+          <span className="font-bold text-base text-foreground tracking-tight">
+            {formatPrice(product.discountPrice || product.price)}
+          </span>
+          {product.discountPrice && (
+            <span className="text-xs text-muted-foreground line-through decoration-muted-foreground/60">
+              {formatPrice(product.price)}
+            </span>
+          )}
+        </CardFooter>
       </Card>
     </Link>
   );

@@ -3,36 +3,36 @@
     "id": "cat1",
     "name": "T-Shirt",
     "slug": "tshirt",
-    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Kategori_T-Shirt_d1rqrv"
   },
   {
     "id": "cat2",
     "name": "Jeans",
     "slug": "jeans",
-    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Kategori_Jeans_tqdiiz"
   },
   {
     "id": "cat3",
     "name": "Hoodie",
     "slug": "hoodie",
-    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Kategori_Hoodie_m2af2h"
   },
   {
     "id": "cat4",
     "name": "Shirt",
     "slug": "shirt",
-    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Kategori_Shirt_ccgktg"
   },
   {
     "id": "cat5",
     "name": "Jacket",
     "slug": "jacket",
-    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Kategori_Jacket_uext2r"
   },
   {
     "id": "cat6",
     "name": "Chino",
     "slug": "chino",
-    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+    "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
   }
 ]

@@ -9,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { NavbarSearch } from '@/features/search/NavbarSearch';
 
 export function MobileMenu() {
   return (
@@ -31,13 +32,8 @@ export function MobileMenu() {
           </SheetHeader>
 
           {/* Search Bar khusus Mobile */}
-          <div className="relative flex items-center ml-2">
-            <Search className="absolute left-3 h-4 w-4 text-muted-foreground" />
-            <Input 
-              type="search" 
-              placeholder="Cari pakaian..." 
-              className="pl-9 h-10 bg-muted/50 focus-visible:ring-primary"
-            />
+          <div className="mr-10">
+            <NavbarSearch />
           </div>
 
           {/* Menu Navigasi */}

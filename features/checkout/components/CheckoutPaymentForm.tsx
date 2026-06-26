@@ -1,15 +1,21 @@
-/**
- * Checkout Payment Form Component
- * Step 3 of checkout: Select payment method
- */
-
 'use client';
 
 import React from 'react';
-import { Button } from '@/components/ui';
-import { useCheckoutStore } from '@/stores';
-import { useCartStore } from '@/stores';
+import { 
+  CreditCard, 
+  ArrowLeft, 
+  Loader2, 
+  QrCode, 
+  Building2, 
+  ReceiptText,
+  ShieldCheck 
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
+import { Separator } from '@/components/ui/separator';
 import { generateOrderId, formatPrice } from '@/utils';
+import { useCheckoutStore, useCartStore } from '@/stores';
 import type { Order } from '@/models';
 
 interface CheckoutPaymentFormProps {
@@ -23,13 +29,16 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
   const [selectedMethod, setSelectedMethod] = React.useState<'VA' | 'QRIS' | ''>(paymentMethod || '');
   const [isProcessing, setIsProcessing] = React.useState(false);
 
+  const shippingCost = shippingMethod?.price || 0;
+  const finalTotal = total + shippingCost;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedMethod || !address || !shippingMethod) return;
 
     setIsProcessing(true);
 
-    // Simulate payment processing
+    // Simulasi pemrosesan pembuatan invoice transaksi
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     const order: Order = {
@@ -38,23 +47,22 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
       items,
       address,
       shippingMethod,
-      shippingCost: shippingMethod.price,
-      total: total + shippingMethod.price,
+      shippingCost,
+      total: finalTotal,
       paymentMethod: selectedMethod,
       paymentInstruction:
         selectedMethod === 'VA'
           ? 'Transfer ke: BCA 1234567890 (PT Toko Baju Online)'
-          : 'Scan QR code dengan aplikasi pembayaran digital',
+          : 'Scan QR code dengan aplikasi pembayaran digital (Gopay/OVO/Dana)',
       createdAt: new Date().toISOString(),
     };
 
     setPaymentMethod(selectedMethod);
     setOrder(order);
 
-    // Simulate payment confirmation
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    // Simulasi rekonsiliasi konfirmasi pembayaran instan gateway
+    await new Promise((resolve) => setTimeout(resolve, 3000));
 
-    // Update order status to SUCCESS
     const completedOrder: Order = {
       ...order,
       status: 'SUCCESS',
@@ -68,79 +76,134 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">Payment Method</h2>
-
-      {/* Payment Options */}
-      <div className="space-y-3">
-        <label className="flex items-center p-4 border-2 rounded-lg cursor-pointer transition-colors hover:bg-gray-50"
-          style={{
-            borderColor: selectedMethod === 'VA' ? '#2563eb' : '#e5e7eb',
-            backgroundColor: selectedMethod === 'VA' ? '#eff6ff' : 'white',
-          }}
-        >
-          <input
-            type="radio"
-            name="payment"
-            value="VA"
-            checked={selectedMethod === 'VA'}
-            onChange={(e) => setSelectedMethod(e.target.value as 'VA')}
-            className="w-4 h-4 text-blue-600"
-          />
-          <div className="ml-4 flex-1">
-            <p className="font-semibold text-gray-800">Bank Transfer (Virtual Account)</p>
-            <p className="text-sm text-gray-600">BCA, Mandiri, BNI, BRI</p>
-          </div>
-        </label>
-
-        <label className="flex items-center p-4 border-2 rounded-lg cursor-pointer transition-colors hover:bg-gray-50"
-          style={{
-            borderColor: selectedMethod === 'QRIS' ? '#2563eb' : '#e5e7eb',
-            backgroundColor: selectedMethod === 'QRIS' ? '#eff6ff' : 'white',
-          }}
-        >
-          <input
-            type="radio"
-            name="payment"
-            value="QRIS"
-            checked={selectedMethod === 'QRIS'}
-            onChange={(e) => setSelectedMethod(e.target.value as 'QRIS')}
-            className="w-4 h-4 text-blue-600"
-          />
-          <div className="ml-4 flex-1">
-            <p className="font-semibold text-gray-800">QRIS/E-Wallet</p>
-            <p className="text-sm text-gray-600">GoPay, OVO, Dana, LinkAja</p>
-          </div>
-        </label>
-      </div>
-
-      {/* Order Summary */}
-      <div className="bg-gray-50 rounded-lg p-4">
-        <h3 className="font-semibold text-gray-800 mb-3">Order Summary</h3>
-        <div className="space-y-2 text-sm">
-          <div className="flex justify-between">
-            <span className="text-gray-600">Subtotal ({items.length} items)</span>
-            <span className="text-gray-800">{formatPrice(total)}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-600">Shipping ({shippingMethod?.name})</span>
-            <span className="text-gray-800">{formatPrice(shippingMethod?.price || 0)}</span>
-          </div>
-          <div className="border-t border-gray-200 pt-2 mt-2 flex justify-between font-bold">
-            <span>Total Payment</span>
-            <span className="text-blue-600">{formatPrice((total + (shippingMethod?.price || 0)))}</span>
-          </div>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground">
+      
+      {/* 1. SECTION HEADER */}
+      <div className="flex items-center gap-2.5 pb-4 border-b border-border/60">
+        <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 text-primary border border-primary/10">
+          <CreditCard className="h-4 w-4" />
         </div>
+        <h2 className="text-xl font-extrabold tracking-tight">Metode Pembayaran</h2>
       </div>
 
-      <div className="flex gap-3 pt-4">
-        <Button variant="outline" onClick={onBack} disabled={isProcessing} className="flex-1">
-          Back
+      {/* 2. PAYMENT METHOD OPTIONS (RADIO GROUP) */}
+      <RadioGroup
+        value={selectedMethod}
+        onValueChange={(value) => setSelectedMethod(value as 'VA' | 'QRIS')}
+        className="space-y-3"
+        disabled={isProcessing}
+      >
+        {/* Opsi 1: Virtual Account */}
+        <label
+          htmlFor="payment-va"
+          className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all bg-card ${
+            selectedMethod === 'VA'
+              ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
+              : 'border-border/80 hover:border-muted-foreground/30 hover:bg-muted/30'
+          }`}
+        >
+          <div className="flex items-center gap-4">
+            <RadioGroupItem value="VA" id="payment-va" className="border-muted-foreground/40" />
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-muted rounded-lg text-muted-foreground">
+                <Building2 className="h-5 w-5" />
+              </div>
+              <div className="space-y-0.5">
+                <p className="font-bold text-sm tracking-tight">Virtual Account (Transfer Bank)</p>
+                <p className="text-xs text-muted-foreground font-light">BCA, Mandiri, BNI, BRI, Danamon</p>
+              </div>
+            </div>
+          </div>
+        </label>
+
+        {/* Opsi 2: QRIS */}
+        <label
+          htmlFor="payment-qris"
+          className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all bg-card ${
+            selectedMethod === 'QRIS'
+              ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
+              : 'border-border/80 hover:border-muted-foreground/30 hover:bg-muted/30'
+          }`}
+        >
+          <div className="flex items-center gap-4">
+            <RadioGroupItem value="QRIS" id="payment-qris" className="border-muted-foreground/40" />
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-muted rounded-lg text-muted-foreground">
+                <QrCode className="h-5 w-5" />
+              </div>
+              <div className="space-y-0.5">
+                <p className="font-bold text-sm tracking-tight">QRIS / Dompet Digital</p>
+                <p className="text-xs text-muted-foreground font-light">GoPay, OVO, Dana, LinkAja, ShopeePay</p>
+              </div>
+            </div>
+          </div>
+        </label>
+      </RadioGroup>
+
+      {/* 3. ORDER SUMMARY CARD */}
+      <Card className="border border-border bg-card/40 shadow-sm rounded-2xl">
+        <CardHeader className="p-4 pb-2">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <ReceiptText className="h-3.5 w-3.5" />
+            Ringkasan Pembayaran
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-4 pt-2 space-y-2.5 text-sm">
+          <div className="flex justify-between items-center text-muted-foreground">
+            <span className="font-light">Subtotal ({items.length} Barang)</span>
+            <span className="font-medium text-foreground">{formatPrice(total)}</span>
+          </div>
+          <div className="flex justify-between items-center text-muted-foreground">
+            <span className="font-light">Ongkos Kirim ({shippingMethod?.name || 'Belum dipilih'})</span>
+            <span className="font-medium text-foreground">{formatPrice(shippingCost)}</span>
+          </div>
+          
+          <Separator className="bg-border/60 my-1" />
+          
+          <div className="flex justify-between items-baseline pt-1">
+            <span className="font-bold text-foreground">Total Pembayaran</span>
+            <span className="text-lg font-extrabold text-primary tracking-tight">
+              {formatPrice(finalTotal)}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* SECURITY INDICATION BADGE */}
+      <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground font-light">
+        <ShieldCheck className="h-4 w-4 text-emerald-500" />
+        <span>Enkripsi SSL aman. Pembayaran Anda terlindungi oleh sistem payment gateway.</span>
+      </div>
+
+      {/* 4. FORM ACTION NAVIGATION */}
+      <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-border/40">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onBack}
+          disabled={isProcessing}
+          className="w-full sm:flex-1 font-semibold h-11 border-border rounded-xl text-xs text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Kembali
         </Button>
-        <Button type="submit" disabled={!selectedMethod || isProcessing} isLoading={isProcessing} className="flex-1">
-          Complete Payment
+        
+        <Button
+          type="submit"
+          disabled={!selectedMethod || isProcessing}
+          className="w-full sm:flex-1 font-bold h-11 rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all"
+        >
+          {isProcessing ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Memproses Transaksi...
+            </>
+          ) : (
+            'Selesaikan Pembayaran'
+          )}
         </Button>
       </div>
+
     </form>
   );
 };

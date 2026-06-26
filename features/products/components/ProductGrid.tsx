@@ -1,8 +1,3 @@
-/**
- * Product Grid Component
- * Display multiple products in a grid layout
- */
-
 'use client';
 
 import React from 'react';

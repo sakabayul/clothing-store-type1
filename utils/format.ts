@@ -2,6 +2,24 @@
  * Format Utilities
  * Helper functions for formatting data
  */
+export function capitalizeFirst(
+  value?: string
+): string {
+
+  if (!value) return "";
+
+  // Jika ada uppercase selain karakter pertama,
+  // jangan ubah
+  if (value !== value.toLowerCase()) {
+    return value;
+  }
+
+
+  return value.replace(
+    /\b\w/g,
+    (char) => char.toUpperCase()
+  );
+}
 
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat('id-ID', {

@@ -1,15 +1,15 @@
 [
   {
     "id": "p1",
-    "name": "T-Shirt Polos Premium",
+    "name": "T-Shirt Polos Premium, T-shirt bahan katun premium dengan berbagai varian warna dan ukuran.",
     "slug": "tshirt-polos-premium",
     "description": "T-shirt bahan katun premium dengan berbagai varian warna dan ukuran. Nyaman dipakai untuk aktivitas sehari-hari atau casual wear. Fabric berkualitas tinggi yang tahan lama dan mudah dirawat.",
     "price": 150000,
-    "discountPrice": 120000,
+    "discountPrice": 100000,
     "categories": ["tshirt", "basic"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/jv5t2vuzog3re5jldpp7.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/jlzhefjodnwyzklxjzas.webp"
     ],
     "colors": [
       { "color": "Putih", "hex": "#ffffff" },
@@ -52,8 +52,8 @@
     "discountPrice": 280000,
     "categories": ["jeans", "bottoms"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/cl7rm0xzksuagktz8utn.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
     "colors": [
       { "color": "Light Blue", "hex": "#add8e6" },
@@ -91,8 +91,8 @@
     "discountPrice": 200000,
     "categories": ["hoodie", "outerwear"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/r8rn0pvh8m43dvgb8jrt.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
     "colors": [
       { "color": "Gray", "hex": "#808080" },
@@ -129,8 +129,8 @@
     "price": 200000,
     "categories": ["chino", "bottoms"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
     "colors": [
       { "color": "Khaki", "hex": "#c3b091" },
@@ -168,8 +168,8 @@
     "discountPrice": 240000,
     "categories": ["shirt", "casual"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
     "colors": [
       { "color": "Red Check", "hex": "#ff0000" },
@@ -207,8 +207,250 @@
     "discountPrice": 320000,
     "categories": ["jacket", "outerwear"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/v1780843557/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+    ],
+    "colors": [
+      { "color": "Light Wash", "hex": "#87ceeb" },
+      { "color": "Medium Wash", "hex": "#4682b4" },
+      { "color": "Dark Wash", "hex": "#00008b" }
+    ],
+    "sizes": [
+      { "size": "S" },
+      { "size": "M" },
+      { "size": "L" },
+      { "size": "XL" }
+    ],
+    "variants": [
+      {"color": "Light Wash", "size": "S", "stock": 4},
+      {"color": "Light Wash", "size": "M", "stock": 6},
+      {"color": "Light Wash", "size": "L", "stock": 5},
+      {"color": "Light Wash", "size": "XL", "stock": 2},
+      {"color": "Medium Wash", "size": "S", "stock": 7},
+      {"color": "Medium Wash", "size": "M", "stock": 8},
+      {"color": "Medium Wash", "size": "L", "stock": 6},
+      {"color": "Medium Wash", "size": "XL", "stock": 4},
+      {"color": "Dark Wash", "size": "S", "stock": 5},
+      {"color": "Dark Wash", "size": "M", "stock": 7},
+      {"color": "Dark Wash", "size": "L", "stock": 8},
+      {"color": "Dark Wash", "size": "XL", "stock": 3}
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "p7",
+    "name": "T-Shirt Polos Premium",
+    "slug": "tshirt-polos-premium2",
+    "description": "T-shirt bahan katun premium dengan berbagai varian warna dan ukuran. Nyaman dipakai untuk aktivitas sehari-hari atau casual wear. Fabric berkualitas tinggi yang tahan lama dan mudah dirawat.",
+    "price": 150000,
+    "discountPrice": 120000,
+    "categories": ["tshirt", "basic"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-0_ob2yyq",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-1_om8jkm",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-2_cxizcn",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-3_euo90p",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-4_bnwdho",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-5_b8qbdw"
+    ],
+    "colors": [
+      { "color": "Putih", "hex": "#ffffff" },
+      { "color": "Hitam", "hex": "#000000" },
+      { "color": "Abu-abu", "hex": "#cccccc" },
+      { "color": "Navy", "hex": "#001f3f" }
+    ],
+    "sizes": [
+      { "size": "S" },
+      { "size": "M" },
+      { "size": "L" },
+      { "size": "XL" }
+    ],
+    "variants": [
+      {"color": "Putih", "size": "S", "stock": 10},
+      {"color": "Putih", "size": "M", "stock": 8},
+      {"color": "Putih", "size": "L", "stock": 6},
+      {"color": "Putih", "size": "XL", "stock": 4},
+      {"color": "Hitam", "size": "S", "stock": 12},
+      {"color": "Hitam", "size": "M", "stock": 10},
+      {"color": "Hitam", "size": "L", "stock": 5},
+      {"color": "Hitam", "size": "XL", "stock": 3},
+      {"color": "Abu-abu", "size": "S", "stock": 8},
+      {"color": "Abu-abu", "size": "M", "stock": 7},
+      {"color": "Abu-abu", "size": "L", "stock": 9},
+      {"color": "Abu-abu", "size": "XL", "stock": 6},
+      {"color": "Navy", "size": "S", "stock": 5},
+      {"color": "Navy", "size": "M", "stock": 9},
+      {"color": "Navy", "size": "L", "stock": 11},
+      {"color": "Navy", "size": "XL", "stock": 0}
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "p8",
+    "name": "Jeans Skinny Slim Fit",
+    "slug": "jeans-skinny-slim-fit2",
+    "description": "Jeans berkualitas dengan potongan skinny slim fit yang trendy. Bahan denim premium yang nyaman dan durable. Cocok untuk tampilan casual modern dengan styling fleksibel.",
+    "price": 350000,
+    "discountPrice": 280000,
+    "categories": ["jeans", "bottoms"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Jeans-0_lbwk2f",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Jeans-1_vy1hip"
+    ],
+    "colors": [
+      { "color": "Light Blue", "hex": "#add8e6" },
+      { "color": "Dark Blue", "hex": "#001f3f" },
+      { "color": "Black", "hex": "#000000" }
+    ],
+    "sizes": [
+      { "size": "S" },
+      { "size": "M" },
+      { "size": "L" },
+      { "size": "XL" }
+    ],
+    "variants": [
+      {"color": "Light Blue", "size": "S", "stock": 7},
+      {"color": "Light Blue", "size": "M", "stock": 9},
+      {"color": "Light Blue", "size": "L", "stock": 5},
+      {"color": "Light Blue", "size": "XL", "stock": 3},
+      {"color": "Dark Blue", "size": "S", "stock": 8},
+      {"color": "Dark Blue", "size": "M", "stock": 10},
+      {"color": "Dark Blue", "size": "L", "stock": 6},
+      {"color": "Dark Blue", "size": "XL", "stock": 4},
+      {"color": "Black", "size": "S", "stock": 6},
+      {"color": "Black", "size": "M", "stock": 8},
+      {"color": "Black", "size": "L", "stock": 7},
+      {"color": "Black", "size": "XL", "stock": 2}
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "p9",
+    "name": "Hoodie Oversized Casual",
+    "slug": "hoodie-oversized-casual2",
+    "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
+    "price": 250000,
+    "discountPrice": 200000,
+    "categories": ["hoodie", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-0_txy8n4",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-1_qzdoxl"
+    ],
+    "colors": [
+      { "color": "Gray", "hex": "#808080" },
+      { "color": "Black", "hex": "#000000" },
+      { "color": "Navy", "hex": "#001f3f" }
+    ],
+    "sizes": [
+      { "size": "S" },
+      { "size": "M" },
+      { "size": "L" },
+      { "size": "XL" }
+    ],
+    "variants": [
+      {"color": "Gray", "size": "S", "stock": 5},
+      {"color": "Gray", "size": "M", "stock": 8},
+      {"color": "Gray", "size": "L", "stock": 9},
+      {"color": "Gray", "size": "XL", "stock": 6},
+      {"color": "Black", "size": "S", "stock": 10},
+      {"color": "Black", "size": "M", "stock": 12},
+      {"color": "Black", "size": "L", "stock": 8},
+      {"color": "Black", "size": "XL", "stock": 5},
+      {"color": "Navy", "size": "S", "stock": 7},
+      {"color": "Navy", "size": "M", "stock": 9},
+      {"color": "Navy", "size": "L", "stock": 6},
+      {"color": "Navy", "size": "XL", "stock": 4}
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "p10",
+    "name": "Celana Chino Casual",
+    "slug": "celana-chino-casual",
+    "description": "Celana chino casual dengan model yang versatile dan comfortable. Cocok untuk berbagai acara dari casual hingga semi-formal. Material berkualitas yang breathable dan mudah dirawat.",
+    "price": 200000,
+    "categories": ["chino", "bottoms"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+    ],
+    "colors": [
+      { "color": "Khaki", "hex": "#c3b091" },
+      { "color": "Navy", "hex": "#001f3f" },
+      { "color": "Black", "hex": "#000000" }
+    ],
+    "sizes": [
+      { "size": "S" },
+      { "size": "M" },
+      { "size": "L" },
+      { "size": "XL" }
+    ],
+    "variants": [
+      {"color": "Khaki", "size": "S", "stock": 8},
+      {"color": "Khaki", "size": "M", "stock": 10},
+      {"color": "Khaki", "size": "L", "stock": 7},
+      {"color": "Khaki", "size": "XL", "stock": 5},
+      {"color": "Navy", "size": "S", "stock": 9},
+      {"color": "Navy", "size": "M", "stock": 11},
+      {"color": "Navy", "size": "L", "stock": 8},
+      {"color": "Navy", "size": "XL", "stock": 6},
+      {"color": "Black", "size": "S", "stock": 6},
+      {"color": "Black", "size": "M", "stock": 8},
+      {"color": "Black", "size": "L", "stock": 9},
+      {"color": "Black", "size": "XL", "stock": 4}
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "p11",
+    "name": "Shirt Flannel Premium",
+    "slug": "shirt-flannel-premium2",
+    "description": "Shirt flannel premium dengan kualitas bahan terbaik. Desain klasik yang cocok untuk casual wear atau layering. Pattern yang beragam dengan warna-warna yang menarik.",
+    "price": 300000,
+    "discountPrice": 240000,
+    "categories": ["shirt", "casual"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-1_ckuudi"
+    ],
+    "colors": [
+      { "color": "Red Check", "hex": "#ff0000" },
+      { "color": "Blue Check", "hex": "#0000ff" },
+      { "color": "Green Check", "hex": "#008000" }
+    ],
+    "sizes": [
+      { "size": "S" },
+      { "size": "M" },
+      { "size": "L" },
+      { "size": "XL" }
+    ],
+    "variants": [
+      {"color": "Red Check", "size": "S", "stock": 5},
+      {"color": "Red Check", "size": "M", "stock": 7},
+      {"color": "Red Check", "size": "L", "stock": 6},
+      {"color": "Red Check", "size": "XL", "stock": 3},
+      {"color": "Blue Check", "size": "S", "stock": 8},
+      {"color": "Blue Check", "size": "M", "stock": 9},
+      {"color": "Blue Check", "size": "L", "stock": 7},
+      {"color": "Blue Check", "size": "XL", "stock": 5},
+      {"color": "Green Check", "size": "S", "stock": 6},
+      {"color": "Green Check", "size": "M", "stock": 8},
+      {"color": "Green Check", "size": "L", "stock": 5},
+      {"color": "Green Check", "size": "XL", "stock": 2}
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "p12",
+    "name": "Jaket Denim Klasik",
+    "slug": "jaket-denim-klasik",
+    "description": "Jaket denim klasik dengan desain timeless yang selalu trendy. Bahan denim berkualitas tinggi yang tahan lama. Perfect untuk layering dan menciptakan berbagai style.",
+    "price": 400000,
+    "discountPrice": 320000,
+    "categories": ["jacket", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
     "colors": [
       { "color": "Light Wash", "hex": "#87ceeb" },

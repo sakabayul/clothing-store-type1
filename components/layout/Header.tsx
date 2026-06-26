@@ -1,48 +1,33 @@
 import Link from 'next/link';
-import { ShoppingBag, Heart, Search, User } from 'lucide-react';
+import { ShoppingBag, Heart, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { MobileMenu } from '../common/MobileMenu';
+import { NavbarSearch } from '@/features/search/NavbarSearch';
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex h-16 items-center justify-between">
         
         {/* Brand Logo */}
-        <div className="flex items-center gap-4 md:gap-8">
+        <div className="flex items-center gap-4 md:gap-8 flex-1">
           <MobileMenu />
 
           <Link href="/" className="text-xl font-bold tracking-tight text-primary">
             Toko Baju
           </Link>
-          
-          {/* Main Navigation (Desktop) */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link 
-              href="/products" 
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Products
-            </Link>
-          </nav>
         </div>
 
         {/* Search Bar (Operational UI) */}
-        <div className="hidden sm:flex max-w-xs w-full mx-4 relative items-center">
-          <Search className="absolute left-3 h-4 w-4 text-muted-foreground pointer-events-none" />
-          <Input 
-            type="search" 
-            placeholder="Cari pakaian favoritmu..." 
-            className="pl-9 h-9 bg-muted/50 focus-visible:ring-primary"
-          />
+        <div className="hidden md:block w-full max-w-md">
+          <NavbarSearch />
         </div>
 
         {/* Actions / Icons */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-1 items-center gap-2 justify-end">
           
           {/* Wishlist */}
-          <Button variant="ghost" size="icon" asChild className="relative text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="icon" asChild className="relative">
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground animate-pulse">
@@ -53,7 +38,7 @@ export function Header() {
           </Button>
 
           {/* Cart */}
-          <Button variant="ghost" size="icon" asChild className="relative text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="icon" asChild className="relative">
             <Link href="/cart">
               <ShoppingBag className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
@@ -64,7 +49,7 @@ export function Header() {
           </Button>
 
           {/* User Profile / Account */}
-          <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="icon" asChild>
             <Link href="/account">
               <User className="h-5 w-5" />
               <span className="sr-only">Account</span>
