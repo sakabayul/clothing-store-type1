@@ -48,14 +48,14 @@ export default function CartPage() {
       
       {/* Page Header Title */}
       <div className="flex items-center gap-3 mb-8 pb-4 border-b border-border/60">
-        <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary border border-primary/10">
+        <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-primary/10 text-primary border border-primary/10">
           <ShoppingCart className="h-5 w-5" />
         </div>
         <div className="flex items-baseline gap-2">
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
             Keranjang Belanja
           </h1>
-          <Badge variant="secondary" className="font-semibold text-xs text-muted-foreground bg-muted/80 px-2 py-0.5 rounded-md">
+          <Badge variant="secondary" className="font-semibold text-muted-foreground px-2 py-0.5">
             {totalUniqueItems} Produk
           </Badge>
         </div>

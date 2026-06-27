@@ -51,11 +51,11 @@ export default function WishlistPage() {
         <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-destructive/10 text-destructive border border-destructive/10">
           <Heart className="h-5 w-5 fill-current" />
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+        <div className="flex items-baseline gap-2">
+          <h1 className="text-xl md:text-3xl font-extrabold tracking-tight text-foreground">
             Wishlist Saya
           </h1>
-          <Badge variant="secondary" className="font-bold text-xs text-muted-foreground bg-muted/80 px-2 py-0.5 rounded-md w-fit">
+          <Badge variant="secondary" className="font-bold text-muted-foreground bg-muted/80 px-2 py-0.5 rounded-md w-fit">
             {totalItems} Produk Tersimpan
           </Badge>
         </div>

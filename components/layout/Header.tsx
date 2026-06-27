@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ShoppingBag, Heart, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MobileMenu } from '../common/MobileMenu';
-import { NavbarSearch } from '@/features/search/NavbarSearch';
+import { NavbarSearch } from '@/features/search';
 
 export function Header() {
   return (

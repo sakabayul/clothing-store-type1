@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { NavbarSearch } from '@/features/search/NavbarSearch';
+import { NavbarSearch } from '@/features/search';
 
 export function MobileMenu() {
   return (

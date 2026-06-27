@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';
 import { searchSchema } from './schema/search.schema';
 import { useSearchManager } from './hooks/useSearchManager';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent } from '@/components/ui';
 
 // Import Sub-Components Baru
 import { SearchForm } from './components/SearchForm';
