@@ -1,17 +1,18 @@
 'use client';
 
+import {
+  Badge, Button, Sheet, SheetContent,
+  SheetHeader, SheetTitle, SheetTrigger
+} from '@/components/ui';
+
 import { useMemo } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { Filter, PackageOpen, AlertCircle } from 'lucide-react';
 import { ProductGrid } from '@/features/products/components';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { useProductsInfinite } from '@/features/products/hooks/useProducts';
 import { useDebounce } from '@/hooks/useDebounce';
-import type { ProductFilterParams } from '@/models';
 import { ProductFilter } from '@/features/filters';
+import { useSearchParams } from 'next/navigation';
+import { useProductsInfinite } from '@/features/products/hooks/useProducts';
+import type { ProductFilterParams } from '@/models';
+import { Filter, PackageOpen, AlertCircle } from 'lucide-react';
 
 export function ProductPageClient() {
   const searchParams = useSearchParams();
@@ -25,8 +26,6 @@ export function ProductPageClient() {
       minPrice: searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : undefined,
       maxPrice: searchParams.get('maxPrice') ? parseInt(searchParams.get('maxPrice')!) : undefined,
       sortBy: (searchParams.get('sortBy') as ProductFilterParams["sortBy"]) || undefined,
-      page: searchParams.get('page') ? parseInt(searchParams.get('page')!) : 1,
-      limit: 12,
     };
   }, [searchParams]);
 
@@ -65,13 +64,9 @@ export function ProductPageClient() {
                 {activeFilters.search ? `Hasil Pencarian: "${activeFilters.search}"` : 'Semua Produk'}
               </h1>
               <div className="flex items-center gap-2 pt-0.5">
-                {isLoading ? (
-                  <Skeleton className="h-5 w-28 bg-muted" />
-                ) : (
-                  <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
-                    {hasProducts ? `${products.length} Produk ditampilkan` : '0 Produk ditemukan'}
-                  </Badge>
-                )}
+                <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
+                  {hasProducts ? `${products.length} Produk ditampilkan` : '0 Produk ditemukan'}
+                </Badge>
               </div>
             </div>
 
@@ -112,7 +107,7 @@ export function ProductPageClient() {
               <h3 className="font-bold text-foreground text-base">Produk Tidak Ditemukan</h3>
             </div>
           ) : (
-            <ProductGrid products={products} isLoading={isLoading} />
+            <ProductGrid products={products} isLoading={isLoading} lengthSkeletons={8} />
           )}
 
           {/* LOAD MORE BUTTON */}

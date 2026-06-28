@@ -20,26 +20,21 @@
     "sizes": [
       { "size": "S" },
       { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
+      { "size": "L" }
     ],
     "variants": [
       {"color": "Putih", "size": "S", "stock": 10},
       {"color": "Putih", "size": "M", "stock": 8},
       {"color": "Putih", "size": "L", "stock": 6},
-      {"color": "Putih", "size": "XL", "stock": 4},
       {"color": "Hitam", "size": "S", "stock": 12},
       {"color": "Hitam", "size": "M", "stock": 10},
       {"color": "Hitam", "size": "L", "stock": 5},
-      {"color": "Hitam", "size": "XL", "stock": 3},
       {"color": "Abu-abu", "size": "S", "stock": 8},
       {"color": "Abu-abu", "size": "M", "stock": 7},
       {"color": "Abu-abu", "size": "L", "stock": 9},
-      {"color": "Abu-abu", "size": "XL", "stock": 6},
       {"color": "Navy", "size": "S", "stock": 5},
       {"color": "Navy", "size": "M", "stock": 9},
-      {"color": "Navy", "size": "L", "stock": 11},
-      {"color": "Navy", "size": "XL", "stock": 0}
+      {"color": "Navy", "size": "L", "stock": 11}
     ],
     "rating": 4.8
   },

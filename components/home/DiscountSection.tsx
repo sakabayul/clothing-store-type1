@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui';
 import { ProductGrid } from '@/features/products/components';
 import { Percent, ArrowRight } from 'lucide-react';
 import { useTopDiscountProducts } from '@/features/products/hooks/useProducts';
 
 export const DiscountSection = () => {
-  const { data : discountSection= [] } = useTopDiscountProducts(4);
+  const { data : discountSection= [], isLoading } = useTopDiscountProducts(4);
+  
   return (
     <section>
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
@@ -33,7 +34,7 @@ export const DiscountSection = () => {
         </div>
 
         {/* Product Grid: Responsif & Presisi Operasional */}
-        <ProductGrid products={discountSection} />
+        <ProductGrid products={discountSection} isLoading={isLoading} />
 
       </div>
     </section>

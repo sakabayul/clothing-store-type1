@@ -1,21 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
 import Image from 'next/image';
-import { ShoppingBag, Heart, Star, Plus, Minus, ShieldCheck, Truck } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { formatPrice, getDiscountPercentage } from '@/utils';
-import { useCartStore, useWishlistStore } from '@/stores';
+
+import { useState } from 'react';
+import { useHydrated } from '@/hooks/use-hydrated';
 import type { Product, CartItem } from '@/models';
+import { Badge, Button, Separator } from '@/components/ui';
+import { useCartStore, useWishlistStore } from '@/stores';
+import { formatPrice, getDiscountPercentage } from '@/utils';
+import { ShoppingBag, Heart, Star, Plus, Minus, ShieldCheck, Truck } from 'lucide-react';
 
 interface ProductDetailProps {
   product: Product;
   onAddToCart?: () => void;
 }
 
-export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
+export function ProductDetail({ product }: ProductDetailProps) {
+  const mounted = useHydrated();
+
   // UX: Mengendalikan gambar aktif di galeri utama
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.color || '');
@@ -62,14 +64,6 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
       addToWishlist(product.id);
     }
   };
-
-  const [mounted, setMounted] = React.useState(false);
-  
-  // Efek ini hanya berjalan di sisi browser (klien) setelah mount
-  React.useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-2 sm:p-4 bg-background rounded-2xl">

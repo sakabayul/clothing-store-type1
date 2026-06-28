@@ -5,9 +5,17 @@ import Image from 'next/image';
 import { ArrowRight, Shirt } from 'lucide-react';
 import { Card } from '@/components/ui';
 import { useCategories } from '@/hooks';
+import { CategoriesSkeleton } from './skeleton/categories-skeleton'; // 👈 Import skeleton baru
 
 export function CategoriesSection() {
-  const { data: categories = [] } = useCategories();
+  // Ambil flag isLoading dari custom hook Anda
+  const { data: categories = [], isLoading } = useCategories();
+
+  // 🌟 UX Improvement: Tampilkan skeleton jika data sedang diambil
+  if (isLoading) {
+    return <CategoriesSkeleton />;
+  }
+
   return (
     <section>
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
@@ -41,11 +49,10 @@ export function CategoriesSection() {
                     />
                   </div>
                 ) : (
-                  /* Fallback jika gambar kategori absen */
                   <div className="absolute inset-0 bg-muted flex items-center justify-center text-muted-foreground" />
                 )}
 
-                {/* UI Overlay Scrim: Gradien gelap hanya di area bawah untuk memunculkan teks */}
+                {/* UI Overlay Scrim */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity duration-300" />
 
                 {/* Content Container (Bottom Aligned) */}
@@ -67,4 +74,4 @@ export function CategoriesSection() {
       </div>
     </section>
   );
-};
+}

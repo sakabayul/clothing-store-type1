@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProductDetail } from '@/features/products/components';
-import { getProductBySlug } from "@/features/products/services/productService";
+import { getProductBySlug } from "@/features/products/services/product.service";
 
 type Props = {
   params: Promise<{
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "Product Not Found",
     };
   }
-  console.log("keywords:", [product.name, ...(product.categories ?? [])])
+
   return {
-    title: `${product.name} | Your Store`,
+    title: `${product.name} | Toko Baju`,
     description: product.description ?? `Buy ${product.name} at the best price`,
     openGraph: {
       title: product.name,

@@ -1,20 +1,30 @@
 'use client';
 
-import React from 'react';
 import { ProductCard } from './ProductCard';
-import { LoadingSpinner } from '@/components/ui';
 import type { Product } from '@/models';
+import { ProductCardSkeleton } from './skeleton/ProductCardSkeleton';
 
 interface ProductGridProps {
   products: Product[];
+  lengthSkeletons?: number;
   isLoading?: boolean;
   error?: Error | null;
   onQuickView?: (product: Product) => void;
 }
 
-export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading = false, error, onQuickView }) => {
+export function ProductGrid ({ products, lengthSkeletons = 4, isLoading = false, error, onQuickView }: ProductGridProps) {
+  const skeletons = Array.from({ length: lengthSkeletons });
+
   if (isLoading) {
-    return <LoadingSpinner size="md" />;
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        {isLoading
+          ? skeletons.map((_, index) => <ProductCardSkeleton key={index} />)
+          : products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+      </div>
+    );
   }
 
   if (error) {

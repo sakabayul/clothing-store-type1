@@ -8,7 +8,7 @@ import { useProductsLimit } from '@/features/products/hooks/useProducts';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const ProductsSection = () => {
-  const { data: products = [] } = useProductsLimit(8);
+  const { data: products = [], isLoading } = useProductsLimit(8);
 
   return (
     <section>
@@ -44,7 +44,7 @@ export const ProductsSection = () => {
           </div>
 
           {/* Product Grid Renderer */}
-          <ProductGrid products={products} />
+          <ProductGrid products={products} isLoading={isLoading} />
         </div>
       </section>
   );

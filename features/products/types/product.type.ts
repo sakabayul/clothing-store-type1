@@ -34,10 +34,8 @@ export interface ProductFilterParams {
   minPrice?: number;
   maxPrice?: number;
   sizes?: string[];
-  colors?: string[];
-  minRating?: number;
+  colors?: string[]; //Belum ada
+  minRating?: number; //Belum ada
   sortBy?: string;
   search?: string;
-  page?: number;
-  limit?: number;
 }
