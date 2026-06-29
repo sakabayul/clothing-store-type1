@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
-import { formatPrice, capitalizeFirst } from '@/utils'; //Butuh Utils, buat saja file format.ts lalu taruh fungsi formatPrice dan capitalizeFirst
 import { SearchSuggestionResponse } from '../types/search.type';
+import { formatPrice, capitalizeFirst } from '@/utils'; //Butuh Utils, buat saja file format.ts lalu taruh fungsi formatPrice dan capitalizeFirst
 
 interface SearchSuggestionsProps {
   suggestions: SearchSuggestionResponse["suggestions"];

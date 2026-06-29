@@ -1,15 +1,15 @@
 import Link from 'next/link';
-import { Menu, Search, ShoppingBag, Heart, Home, Layers } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+
 import {
   Sheet,
-  SheetContent,
-  SheetHeader,
   SheetTitle,
+  SheetHeader,
+  SheetContent,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
 import { NavbarSearch } from '@/features/search';
+import { Menu, ShoppingBag, Heart, Home, Layers } from 'lucide-react';
 
 export function MobileMenu() {
   return (

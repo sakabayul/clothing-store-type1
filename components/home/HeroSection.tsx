@@ -47,7 +47,7 @@ const HERO_BANNERS = [
 export function HeroSection() {
   return (
     <section className="w-full">
-      <div className=" mx-auto">
+      <div className="mx-auto">
         <Carousel
           plugins={[
             Autoplay({

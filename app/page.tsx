@@ -3,21 +3,26 @@ import { HeroSection, CategoriesSection, DiscountSection, ProductsSection } from
 
 export default function Home() {
   return (
-    <div className="space-y-16">
+    <div>
       {/* Hero Section */}
-      <HeroSection />
+      <div className="min-h-[49vh] md:min-h-[55vh]">
+        <HeroSection />
+      </div>
 
       {/* Categories Section */}
-      <CategoriesSection />
+      <div className="min-h-[31vh] md:min-h-[33vh]">
+        <CategoriesSection />
+      </div>
 
       {/* Promo Section */}
       <PromoSection />
+      <div className='space-y-15'>
+        {/* Featured/Discount Products */}
+        <DiscountSection />
 
-      {/* Featured/Discount Products */}
-      <DiscountSection />
-
-      {/* All Products Section */}
-      <ProductsSection />
+        {/* All Products Section */}
+        <ProductsSection />
+      </div>
     </div>
   );
 }

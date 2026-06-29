@@ -1,15 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Heart, Star, Eye } from 'lucide-react';
-import { Card, CardContent, CardFooter } from '@/components/ui';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { formatPrice, getDiscountPercentage } from '@/utils';
-import { useWishlistStore } from '@/stores';
+
 import type { Product } from '@/models';
+import { Heart, Star, Eye } from 'lucide-react';
+import { useWishlistStore } from '@/stores';
+import { formatPrice, getDiscountPercentage } from '@/utils';
+import { Badge, Button, Card, CardContent, CardFooter } from '@/components/ui';
 
 interface ProductCardProps {
   product: Product;

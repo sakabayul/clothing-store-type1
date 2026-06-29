@@ -1,8 +1,3 @@
-/**
- * Category Query Hooks
- * TanStack Query hooks for category data fetching
- */
-
 import { useQuery } from '@tanstack/react-query';
 import type { Category } from '@/models';
 import categoriesData from '@/data/categories.json';

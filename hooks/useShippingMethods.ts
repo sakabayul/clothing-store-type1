@@ -1,8 +1,3 @@
-/**
- * Shipping Methods Query Hooks
- * TanStack Query hooks for shipping method data fetching
- */
-
 import { useQuery } from '@tanstack/react-query';
 import type { ShippingMethod } from '@/models';
 import shippingMethodsData from '@/data/shippingMethods.json';

@@ -1,11 +1,9 @@
-import type { Product } from '../types/product.type';
+import { Product, ProductFilterParams } from '@/models';
 import productsData from '@/data/products.json';
-import { ProductFilterParams, SizeVariant } from '../types/product.type';
-
+import { SizeVariant } from '@/models';
 
 // Simulate API delay
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
 
 export async function fetchProductsByIds(ids: string[]): Promise<Product[]> {
   await delay(300);
@@ -16,7 +14,6 @@ export async function fetchProductsByIds(ids: string[]): Promise<Product[]> {
       sizes: p.sizes.map((s) => ({ size: s.size as SizeVariant["size"] })),
     }));
 }
-
 
 export async function getProductBySlug(slug:string): Promise<Product | undefined> {
   await delay(300); // Simulate API response time
@@ -31,7 +28,6 @@ export async function getProductBySlug(slug:string): Promise<Product | undefined
 
 }
 
-
 export async function fetchProductsLimit(limit = 8): Promise<Product[]> {
   await delay(300); // Simulate API response time
 
@@ -40,6 +36,29 @@ export async function fetchProductsLimit(limit = 8): Promise<Product[]> {
   return products.slice(0, limit);
 }
 
+export async function fetchTopDiscountProducts(
+  limit = 4
+): Promise<Product[]> {
+
+  await delay(300);
+
+  const products = productsData as Product[];
+
+
+  const discountProducts = products
+    .filter(
+      (product) =>
+        product.discountPrice &&
+        product.discountPrice > 0
+    )
+    .sort(
+      (a, b) => a.discountPrice! - b.discountPrice!
+    )
+    .slice(0, limit);
+
+
+  return discountProducts;
+}
 
 export async function fetchProductsInfinite(
   page = 1,
@@ -164,29 +183,4 @@ export async function fetchProductsInfinite(
     data,
     nextPage: hasMore ? page + 1 : undefined,
   };
-}
-
-
-export async function fetchTopDiscountProducts(
-  limit = 4
-): Promise<Product[]> {
-
-  await delay(300);
-
-  const products = productsData as Product[];
-
-
-  const discountProducts = products
-    .filter(
-      (product) =>
-        product.discountPrice &&
-        product.discountPrice > 0
-    )
-    .sort(
-      (a, b) => a.discountPrice! - b.discountPrice!
-    )
-    .slice(0, limit);
-
-
-  return discountProducts;
 }

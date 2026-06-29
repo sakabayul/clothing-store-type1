@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ProductDetail } from '@/features/products/components';
-import { getProductBySlug } from "@/features/products/services/product.service";
+import { ProductDetailClient } from './ProductDetailClient';
+import { getProductBySlug } from '@/service/product.service';
 
 type Props = {
   params: Promise<{
@@ -45,9 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  
   const product = await getProductBySlug(slug);
-
 
   if (!product) {
     notFound();
@@ -58,7 +56,7 @@ export default async function ProductDetailPage({ params }: Props) {
       <Link href="/products" className="text-blue-600 hover:underline mb-6 inline-block">
         ← Back to Products
       </Link>
-      <ProductDetail product={product} />
+      <ProductDetailClient product={product} />
     </div>
   );
 }

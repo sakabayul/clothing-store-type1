@@ -1,13 +1,14 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import { Heart, ShoppingBag, HeartOff } from 'lucide-react';
-import { ProductGrid } from '@/features/products/components';
-import { useProductsByIds } from '@/features/products/hooks/useProducts';
+import { ProductGrid } from '@/features/products';
+import { useProductsByIds } from '@/hooks/useProducts';
 import { useWishlistStore } from '@/stores';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { ProductFilter } from '@/features/filters';
+import { MobileFilter } from '@/components/common/MobileFilter';
 
 export default function WishlistPage() {
   const { items: wishlistIds } = useWishlistStore();
@@ -44,28 +45,39 @@ export default function WishlistPage() {
 
   // 2. MAIN RENDER: WISHLIST CONTENT PAGE
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-6xl space-y-8">
-      
-      {/* Page Header Title */}
-      <div className="flex items-center gap-3 pb-5 border-b border-border/60">
-        <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-destructive/10 text-destructive border border-destructive/10">
-          <Heart className="h-5 w-5 fill-current" />
-        </div>
-        <div className="flex items-baseline gap-2">
-          <h1 className="text-xl md:text-3xl font-extrabold tracking-tight text-foreground">
-            Wishlist Saya
-          </h1>
-          <Badge variant="secondary" className="font-bold text-muted-foreground bg-muted/80 px-2 py-0.5 rounded-md w-fit">
-            {totalItems} Produk Tersimpan
-          </Badge>
-        </div>
-      </div>
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
+        {/* 1. FILTER DESKTOP (Tanpa Props State Lagi) */}
+        <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24">
+          <ProductFilter />
+        </aside>
 
-      {/* Product Grid Render */}
-      <div className="w-full">
-        <ProductGrid products={wishlistProducts} isLoading={isLoading} />
+        <main className="flex-1 min-w-0 w-full space-y-6">
+          {/* Page Header Title */}
+          <div className="flex items-center gap-3 pb-5 border-b border-border/60">
+            <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-destructive/10 text-destructive border border-destructive/10">
+              <Heart className="h-5 w-5 fill-current" />
+            </div>
+
+            <div className="flex items-baseline gap-2">
+              <h1 className="text-xl md:text-3xl font-extrabold tracking-tight text-foreground">
+                Wishlist Saya
+              </h1>
+              <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
+                {totalItems} Produk Tersimpan
+              </Badge>
+            </div>
+
+            {/* FILTER MOBILE TRIGGER */}
+            <MobileFilter />
+          </div>
+
+          {/* Product Grid Render */}
+          <div className="w-full">
+            <ProductGrid products={wishlistProducts} isLoading={isLoading} />
+          </div>
+        </main>
       </div>
-      
     </div>
   );
 }

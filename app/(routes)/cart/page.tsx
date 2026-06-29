@@ -1,13 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingBag, ArrowLeft, ShoppingCart } from 'lucide-react';
+
 import { useCartStore } from '@/stores';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui';
-import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
 import { CartItemRow, CartSummary } from '@/features/cart/components';
+import { ShoppingBag, ArrowLeft, ShoppingCart } from 'lucide-react';
+import { Badge, Button, Card, CardContent, Separator } from '@/components/ui';
 
 export default function CartPage() {
   const { items } = useCartStore();

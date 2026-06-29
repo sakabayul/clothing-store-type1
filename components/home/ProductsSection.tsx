@@ -3,8 +3,8 @@
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { ProductGrid } from '@/features/products/components';
-import { useProductsLimit } from '@/features/products/hooks/useProducts';
+import { ProductGrid } from '@/features/products';
+import { useProductsLimit } from '@/hooks/useProducts';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const ProductsSection = () => {

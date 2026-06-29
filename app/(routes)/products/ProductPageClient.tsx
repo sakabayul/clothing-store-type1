@@ -1,18 +1,15 @@
 'use client';
 
-import {
-  Badge, Button, Sheet, SheetContent,
-  SheetHeader, SheetTitle, SheetTrigger
-} from '@/components/ui';
-
 import { useMemo } from 'react';
-import { ProductGrid } from '@/features/products/components';
+import { ProductGrid } from '@/features/products';
 import { useDebounce } from '@/hooks/useDebounce';
+import { MobileFilter } from '@/components/common/MobileFilter';
+import { Badge, Button } from '@/components/ui';
 import { ProductFilter } from '@/features/filters';
 import { useSearchParams } from 'next/navigation';
-import { useProductsInfinite } from '@/features/products/hooks/useProducts';
+import { useProductsInfinite } from '@/hooks/useProducts';
 import type { ProductFilterParams } from '@/models';
-import { Filter, PackageOpen, AlertCircle } from 'lucide-react';
+import { PackageOpen, AlertCircle, Sparkles } from 'lucide-react';
 
 export function ProductPageClient() {
   const searchParams = useSearchParams();
@@ -58,38 +55,23 @@ export function ProductPageClient() {
 
         {/* 2. MAIN APP CONTENT AREA */}
         <main className="flex-1 min-w-0 w-full space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/60">
-            <div className="space-y-1">
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+          {/* Page Header Title */}
+          <div className="flex items-center gap-3 pb-5 border-b border-border/60">
+            <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary border border-destructive/10">
+              <Sparkles className="h-5 w-5 fill-current" />
+            </div>
+
+            <div className="flex items-baseline gap-2">
+              <h1 className="text-xl md:text-3xl font-extrabold tracking-tight text-foreground">
                 {activeFilters.search ? `Hasil Pencarian: "${activeFilters.search}"` : 'Semua Produk'}
               </h1>
-              <div className="flex items-center gap-2 pt-0.5">
-                <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
-                  {hasProducts ? `${products.length} Produk ditampilkan` : '0 Produk ditemukan'}
-                </Badge>
-              </div>
+              <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
+                {hasProducts ? `${products.length} Produk ditampilkan` : '0 Produk ditemukan'}
+              </Badge>
             </div>
 
             {/* FILTER MOBILE TRIGGER */}
-            <div className="lg:hidden flex items-center w-full sm:w-auto">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="outline" className="w-full sm:w-auto gap-2 font-medium h-10 border-border bg-card">
-                    <Filter className="h-4 w-4 text-muted-foreground" />
-                    Filter & Urutkan
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="left" className="w-[300px] sm:w-[360px] overflow-y-auto bg-background p-0 pt-4">
-                  <SheetHeader className="px-5 text-left pb-2">
-                    <SheetTitle className="text-base font-bold">Sesuaikan Pencarian</SheetTitle>
-                  </SheetHeader>
-                  <div className="px-1">
-                    {/* FILTER MOBILE (Tanpa Props State Lagi) */}
-                    <ProductFilter />
-                  </div>
-                </SheetContent>
-              </Sheet>
-            </div>
+            <MobileFilter />
           </div>
 
           {/* RENDER GRID DATA */}

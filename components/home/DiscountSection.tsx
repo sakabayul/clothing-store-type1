@@ -3,9 +3,9 @@
 import Link from 'next/link';
 
 import { Button } from '@/components/ui';
-import { ProductGrid } from '@/features/products/components';
+import { ProductGrid } from '@/features/products';
 import { Percent, ArrowRight } from 'lucide-react';
-import { useTopDiscountProducts } from '@/features/products/hooks/useProducts';
+import { useTopDiscountProducts } from '@/hooks/useProducts';
 
 export const DiscountSection = () => {
   const { data : discountSection= [], isLoading } = useTopDiscountProducts(4);
