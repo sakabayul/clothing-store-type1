@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ProductDetailClient } from './ProductDetailClient';
-import { getProductBySlug } from '@/service/product.service';
+import { ProductDetailClient } from '@/components/product-detail/ProductDetailClient';
+import { getProductBySlug, getProductsByCategories } from '@/service/product.service';
 
 type Props = {
   params: Promise<{
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
   const product = await getProductBySlug(slug);
-
+  
   if (!product) {
     return {
       title: "Product Not Found",
@@ -50,13 +50,19 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!product) {
     notFound();
   }
+  
+  const recommendedProducts = await getProductsByCategories(
+    product.categories, 
+    product.id,
+    4 // Ambil top 4 teratas yang paling sesuai kategorinya
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 py-8">
       <Link href="/products" className="text-blue-600 hover:underline mb-6 inline-block">
         ← Back to Products
       </Link>
-      <ProductDetailClient product={product} />
+      <ProductDetailClient product={product} recommendedProducts={recommendedProducts} />
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
             <Star className="h-3.5 w-3.5 fill-current mr-1" />
             {product.rating.toFixed(1)}
           </div>
-          <span className="text-xs text-muted-foreground">• Terjual secara profesional</span>
+          <span className="text-xs">• Terjual secara profesional</span>
         </div>
       </div>
 
@@ -39,11 +39,6 @@ export function ProductInfo({ product }: ProductInfoProps) {
         </div>
       </div>
 
-      {/* Deskripsi */}
-      <div className="space-y-1.5">
-        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Deskripsi Produk</h3>
-        <p className="text-sm text-muted-foreground leading-relaxed font-light">{product.description}</p>
-      </div>
     </div>
   );
 }

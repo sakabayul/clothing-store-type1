@@ -1,17 +1,23 @@
 export interface ColorVariant {
-  color: string;
+  name: string;
   hex: string;
-  image?: string;
-}
-
-export interface SizeVariant {
-  size: 'S' | 'M' | 'L' | 'XL';
 }
 
 export interface ProductVariant {
-  color: string;
+  id: string;
+  color: ColorVariant;
   size: string;
   stock: number;
+}
+
+export interface SizeGuideItem {
+  size: string;
+  lengthFromShoulder: number;
+  chest: number;
+  armhole: number;
+  sleeveOpening: number;
+  sleeveLength: number;
+  bottomWidth: number;
 }
 
 export interface Product {
@@ -23,9 +29,14 @@ export interface Product {
   discountPrice?: number;
   categories: string[];
   images: string[];
-  colors: ColorVariant[];
-  sizes: SizeVariant[];
   variants: ProductVariant[];
+  modelWearingSize: string;
+  modelHeight: number;
+  modelWeight: number;
+  infoCare: string[];
+  notes: string[];
+  sizeGuideTable: SizeGuideItem[];
+  sizeGuideImage: string;
   rating: number;
 }
 

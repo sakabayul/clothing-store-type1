@@ -11,31 +11,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/jv5t2vuzog3re5jldpp7.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/jlzhefjodnwyzklxjzas.webp"
     ],
-    "colors": [
-      { "color": "Putih", "hex": "#ffffff" },
-      { "color": "Hitam", "hex": "#000000" },
-      { "color": "Abu-abu", "hex": "#cccccc" },
-      { "color": "Navy", "hex": "#001f3f" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" }
-    ],
     "variants": [
-      {"color": "Putih", "size": "S", "stock": 10},
-      {"color": "Putih", "size": "M", "stock": 8},
-      {"color": "Putih", "size": "L", "stock": 6},
-      {"color": "Hitam", "size": "S", "stock": 12},
-      {"color": "Hitam", "size": "M", "stock": 10},
-      {"color": "Hitam", "size": "L", "stock": 5},
-      {"color": "Abu-abu", "size": "S", "stock": 8},
-      {"color": "Abu-abu", "size": "M", "stock": 7},
-      {"color": "Abu-abu", "size": "L", "stock": 9},
-      {"color": "Navy", "size": "S", "stock": 5},
-      {"color": "Navy", "size": "M", "stock": 9},
-      {"color": "Navy", "size": "L", "stock": 11}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.8
   },
   {
@@ -50,31 +59,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/cl7rm0xzksuagktz8utn.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Light Blue", "hex": "#add8e6" },
-      { "color": "Dark Blue", "hex": "#001f3f" },
-      { "color": "Black", "hex": "#000000" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Light Blue", "size": "S", "stock": 7},
-      {"color": "Light Blue", "size": "M", "stock": 9},
-      {"color": "Light Blue", "size": "L", "stock": 5},
-      {"color": "Light Blue", "size": "XL", "stock": 3},
-      {"color": "Dark Blue", "size": "S", "stock": 8},
-      {"color": "Dark Blue", "size": "M", "stock": 10},
-      {"color": "Dark Blue", "size": "L", "stock": 6},
-      {"color": "Dark Blue", "size": "XL", "stock": 4},
-      {"color": "Black", "size": "S", "stock": 6},
-      {"color": "Black", "size": "M", "stock": 8},
-      {"color": "Black", "size": "L", "stock": 7},
-      {"color": "Black", "size": "XL", "stock": 2}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.6
   },
   {
@@ -89,31 +107,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/r8rn0pvh8m43dvgb8jrt.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Gray", "hex": "#808080" },
-      { "color": "Black", "hex": "#000000" },
-      { "color": "Navy", "hex": "#001f3f" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Gray", "size": "S", "stock": 5},
-      {"color": "Gray", "size": "M", "stock": 8},
-      {"color": "Gray", "size": "L", "stock": 9},
-      {"color": "Gray", "size": "XL", "stock": 6},
-      {"color": "Black", "size": "S", "stock": 10},
-      {"color": "Black", "size": "M", "stock": 12},
-      {"color": "Black", "size": "L", "stock": 8},
-      {"color": "Black", "size": "XL", "stock": 5},
-      {"color": "Navy", "size": "S", "stock": 7},
-      {"color": "Navy", "size": "M", "stock": 9},
-      {"color": "Navy", "size": "L", "stock": 6},
-      {"color": "Navy", "size": "XL", "stock": 4}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.7
   },
   {
@@ -127,31 +154,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Khaki", "hex": "#c3b091" },
-      { "color": "Navy", "hex": "#001f3f" },
-      { "color": "Black", "hex": "#000000" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Khaki", "size": "S", "stock": 8},
-      {"color": "Khaki", "size": "M", "stock": 10},
-      {"color": "Khaki", "size": "L", "stock": 7},
-      {"color": "Khaki", "size": "XL", "stock": 5},
-      {"color": "Navy", "size": "S", "stock": 9},
-      {"color": "Navy", "size": "M", "stock": 11},
-      {"color": "Navy", "size": "L", "stock": 8},
-      {"color": "Navy", "size": "XL", "stock": 6},
-      {"color": "Black", "size": "S", "stock": 6},
-      {"color": "Black", "size": "M", "stock": 8},
-      {"color": "Black", "size": "L", "stock": 9},
-      {"color": "Black", "size": "XL", "stock": 4}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.5
   },
   {
@@ -166,31 +202,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Red Check", "hex": "#ff0000" },
-      { "color": "Blue Check", "hex": "#0000ff" },
-      { "color": "Green Check", "hex": "#008000" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Red Check", "size": "S", "stock": 5},
-      {"color": "Red Check", "size": "M", "stock": 7},
-      {"color": "Red Check", "size": "L", "stock": 6},
-      {"color": "Red Check", "size": "XL", "stock": 3},
-      {"color": "Blue Check", "size": "S", "stock": 8},
-      {"color": "Blue Check", "size": "M", "stock": 9},
-      {"color": "Blue Check", "size": "L", "stock": 7},
-      {"color": "Blue Check", "size": "XL", "stock": 5},
-      {"color": "Green Check", "size": "S", "stock": 6},
-      {"color": "Green Check", "size": "M", "stock": 8},
-      {"color": "Green Check", "size": "L", "stock": 5},
-      {"color": "Green Check", "size": "XL", "stock": 2}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.9
   },
   {
@@ -205,31 +250,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Light Wash", "hex": "#87ceeb" },
-      { "color": "Medium Wash", "hex": "#4682b4" },
-      { "color": "Dark Wash", "hex": "#00008b" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Light Wash", "size": "S", "stock": 4},
-      {"color": "Light Wash", "size": "M", "stock": 6},
-      {"color": "Light Wash", "size": "L", "stock": 5},
-      {"color": "Light Wash", "size": "XL", "stock": 2},
-      {"color": "Medium Wash", "size": "S", "stock": 7},
-      {"color": "Medium Wash", "size": "M", "stock": 8},
-      {"color": "Medium Wash", "size": "L", "stock": 6},
-      {"color": "Medium Wash", "size": "XL", "stock": 4},
-      {"color": "Dark Wash", "size": "S", "stock": 5},
-      {"color": "Dark Wash", "size": "M", "stock": 7},
-      {"color": "Dark Wash", "size": "L", "stock": 8},
-      {"color": "Dark Wash", "size": "XL", "stock": 3}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.7
   },
   {
@@ -248,36 +302,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-4_bnwdho",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-5_b8qbdw"
     ],
-    "colors": [
-      { "color": "Putih", "hex": "#ffffff" },
-      { "color": "Hitam", "hex": "#000000" },
-      { "color": "Abu-abu", "hex": "#cccccc" },
-      { "color": "Navy", "hex": "#001f3f" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Putih", "size": "S", "stock": 10},
-      {"color": "Putih", "size": "M", "stock": 8},
-      {"color": "Putih", "size": "L", "stock": 6},
-      {"color": "Putih", "size": "XL", "stock": 4},
-      {"color": "Hitam", "size": "S", "stock": 12},
-      {"color": "Hitam", "size": "M", "stock": 10},
-      {"color": "Hitam", "size": "L", "stock": 5},
-      {"color": "Hitam", "size": "XL", "stock": 3},
-      {"color": "Abu-abu", "size": "S", "stock": 8},
-      {"color": "Abu-abu", "size": "M", "stock": 7},
-      {"color": "Abu-abu", "size": "L", "stock": 9},
-      {"color": "Abu-abu", "size": "XL", "stock": 6},
-      {"color": "Navy", "size": "S", "stock": 5},
-      {"color": "Navy", "size": "M", "stock": 9},
-      {"color": "Navy", "size": "L", "stock": 11},
-      {"color": "Navy", "size": "XL", "stock": 0}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.8
   },
   {
@@ -292,31 +350,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Jeans-0_lbwk2f",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Jeans-1_vy1hip"
     ],
-    "colors": [
-      { "color": "Light Blue", "hex": "#add8e6" },
-      { "color": "Dark Blue", "hex": "#001f3f" },
-      { "color": "Black", "hex": "#000000" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Light Blue", "size": "S", "stock": 7},
-      {"color": "Light Blue", "size": "M", "stock": 9},
-      {"color": "Light Blue", "size": "L", "stock": 5},
-      {"color": "Light Blue", "size": "XL", "stock": 3},
-      {"color": "Dark Blue", "size": "S", "stock": 8},
-      {"color": "Dark Blue", "size": "M", "stock": 10},
-      {"color": "Dark Blue", "size": "L", "stock": 6},
-      {"color": "Dark Blue", "size": "XL", "stock": 4},
-      {"color": "Black", "size": "S", "stock": 6},
-      {"color": "Black", "size": "M", "stock": 8},
-      {"color": "Black", "size": "L", "stock": 7},
-      {"color": "Black", "size": "XL", "stock": 2}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.6
   },
   {
@@ -331,31 +398,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-0_txy8n4",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-1_qzdoxl"
     ],
-    "colors": [
-      { "color": "Gray", "hex": "#808080" },
-      { "color": "Black", "hex": "#000000" },
-      { "color": "Navy", "hex": "#001f3f" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Gray", "size": "S", "stock": 5},
-      {"color": "Gray", "size": "M", "stock": 8},
-      {"color": "Gray", "size": "L", "stock": 9},
-      {"color": "Gray", "size": "XL", "stock": 6},
-      {"color": "Black", "size": "S", "stock": 10},
-      {"color": "Black", "size": "M", "stock": 12},
-      {"color": "Black", "size": "L", "stock": 8},
-      {"color": "Black", "size": "XL", "stock": 5},
-      {"color": "Navy", "size": "S", "stock": 7},
-      {"color": "Navy", "size": "M", "stock": 9},
-      {"color": "Navy", "size": "L", "stock": 6},
-      {"color": "Navy", "size": "XL", "stock": 4}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.7
   },
   {
@@ -369,31 +445,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Khaki", "hex": "#c3b091" },
-      { "color": "Navy", "hex": "#001f3f" },
-      { "color": "Black", "hex": "#000000" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Khaki", "size": "S", "stock": 8},
-      {"color": "Khaki", "size": "M", "stock": 10},
-      {"color": "Khaki", "size": "L", "stock": 7},
-      {"color": "Khaki", "size": "XL", "stock": 5},
-      {"color": "Navy", "size": "S", "stock": 9},
-      {"color": "Navy", "size": "M", "stock": 11},
-      {"color": "Navy", "size": "L", "stock": 8},
-      {"color": "Navy", "size": "XL", "stock": 6},
-      {"color": "Black", "size": "S", "stock": 6},
-      {"color": "Black", "size": "M", "stock": 8},
-      {"color": "Black", "size": "L", "stock": 9},
-      {"color": "Black", "size": "XL", "stock": 4}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.5
   },
   {
@@ -408,31 +493,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-1_ckuudi"
     ],
-    "colors": [
-      { "color": "Red Check", "hex": "#ff0000" },
-      { "color": "Blue Check", "hex": "#0000ff" },
-      { "color": "Green Check", "hex": "#008000" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Red Check", "size": "S", "stock": 5},
-      {"color": "Red Check", "size": "M", "stock": 7},
-      {"color": "Red Check", "size": "L", "stock": 6},
-      {"color": "Red Check", "size": "XL", "stock": 3},
-      {"color": "Blue Check", "size": "S", "stock": 8},
-      {"color": "Blue Check", "size": "M", "stock": 9},
-      {"color": "Blue Check", "size": "L", "stock": 7},
-      {"color": "Blue Check", "size": "XL", "stock": 5},
-      {"color": "Green Check", "size": "S", "stock": 6},
-      {"color": "Green Check", "size": "M", "stock": 8},
-      {"color": "Green Check", "size": "L", "stock": 5},
-      {"color": "Green Check", "size": "XL", "stock": 2}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.9
   },
   {
@@ -447,31 +541,40 @@
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
       "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
     ],
-    "colors": [
-      { "color": "Light Wash", "hex": "#87ceeb" },
-      { "color": "Medium Wash", "hex": "#4682b4" },
-      { "color": "Dark Wash", "hex": "#00008b" }
-    ],
-    "sizes": [
-      { "size": "S" },
-      { "size": "M" },
-      { "size": "L" },
-      { "size": "XL" }
-    ],
     "variants": [
-      {"color": "Light Wash", "size": "S", "stock": 4},
-      {"color": "Light Wash", "size": "M", "stock": 6},
-      {"color": "Light Wash", "size": "L", "stock": 5},
-      {"color": "Light Wash", "size": "XL", "stock": 2},
-      {"color": "Medium Wash", "size": "S", "stock": 7},
-      {"color": "Medium Wash", "size": "M", "stock": 8},
-      {"color": "Medium Wash", "size": "L", "stock": 6},
-      {"color": "Medium Wash", "size": "XL", "stock": 4},
-      {"color": "Dark Wash", "size": "S", "stock": 5},
-      {"color": "Dark Wash", "size": "M", "stock": 7},
-      {"color": "Dark Wash", "size": "L", "stock": 8},
-      {"color": "Dark Wash", "size": "XL", "stock": 3}
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
     ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "rating": 4.7
   }
 ]

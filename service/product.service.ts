@@ -1,18 +1,15 @@
 import { Product, ProductFilterParams } from '@/models';
 import productsData from '@/data/products.json';
-import { SizeVariant } from '@/models';
 
 // Simulate API delay
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function fetchProductsByIds(ids: string[]): Promise<Product[]> {
-  await delay(300);
-  return (productsData as unknown as Product[])
-    .filter((p) => ids.includes(p.id))
-    .map((p) => ({
-      ...p,
-      sizes: p.sizes.map((s) => ({ size: s.size as SizeVariant["size"] })),
-    }));
+  await delay(300); // Menyinkronkan response time API simulation
+  
+  const products = productsData as Product[];
+
+  return products.filter((p) => ids.includes(p.id));
 }
 
 export async function getProductBySlug(slug:string): Promise<Product | undefined> {
@@ -26,6 +23,28 @@ export async function getProductBySlug(slug:string): Promise<Product | undefined
       product.slug === slug
   );
 
+}
+
+export async function getProductsByCategories(
+  categories: string[], 
+  excludeProductId: string,
+  limit: number = 4
+): Promise<Product[]> {
+  await delay(200); // Simulasi waktu respon API
+  
+  const products = productsData as Product[];
+
+  return products
+    .filter((product) => product.id !== excludeProductId) // 1. Ambil produk selain produk utama saat ini
+    .map((product) => {
+      const productCategories = product.categories || [];
+      // 2. Hitung jumlah kesesuaian kategori (Intersection Count)
+      const score = productCategories.filter((cat) => categories.includes(cat)).length;
+      return { ...product, score };
+    })
+    .filter((product) => product.score > 0) // 3. Hanya ambil yang minimal punya 1 kategori yang sama
+    .sort((a, b) => b.score - a.score)     // 4. URUTKAN: Score tertinggi/paling sesuai tampil PERTAMA
+    .slice(0, limit);                       // 5. Batasi jumlah output demi performa UI (Default: 4)
 }
 
 export async function fetchProductsLimit(limit = 8): Promise<Product[]> {
@@ -122,8 +141,9 @@ export async function fetchProductsInfinite(
    */
   if (filters?.sizes && filters.sizes.length > 0) {
     filteredProducts = filteredProducts.filter((product) =>
-      product.sizes?.some(item =>
-        filters.sizes!.includes(item.size)
+      // Memeriksa apakah ada salah satu varian produk yang ukurannya cocok dengan filter yang dipilih
+      product.variants?.some((variant) => 
+        filters.sizes!.includes(variant.size)
       )
     );
   }

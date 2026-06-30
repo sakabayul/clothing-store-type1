@@ -9,6 +9,7 @@ import { Heart, Star, Eye } from 'lucide-react';
 import { useWishlistStore } from '@/stores';
 import { formatPrice, getDiscountPercentage } from '@/utils';
 import { Badge, Button, Card, CardContent, CardFooter } from '@/components/ui';
+import { useHydrated } from '@/hooks/use-hydrated';
 
 interface ProductCardProps {
   product: Product;
@@ -16,6 +17,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
+  const mounted = useHydrated();
   const { isInWishlist, addItem, removeItem } = useWishlistStore();
   const inWishlist = isInWishlist(product.id);
   const discountPercent = getDiscountPercentage(product.price, product.discountPrice);
@@ -64,12 +66,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
                 size="icon"
                 onClick={handleWishlistToggle}
                 className={`h-8 w-8 rounded-full shadow-sm border border-border/40 transition-transform duration-200 active:scale-95 pointer-events-auto ${
-                  inWishlist 
+                  mounted && inWishlist 
                     ? 'bg-background text-destructive hover:bg-background hover:text-destructive' 
                     : 'bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Heart className={`h-4 w-4 ${inWishlist ? 'fill-current' : ''}`} />
+                <Heart className={`h-4 w-4 ${mounted && inWishlist ? 'fill-current' : ''}`} />
                 <span className="sr-only">Add to wishlist</span>
               </Button>
             </div>

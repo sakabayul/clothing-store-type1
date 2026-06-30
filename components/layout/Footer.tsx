@@ -17,8 +17,8 @@ export function Footer() {
               <Truck className="h-6 w-6" />
             </div>
             <div>
-              <h5 className="font-semibold text-sm">Gratis Ongkir</h5>
-              <p className="text-xs text-muted-foreground">Minimal transaksi Rp 500.000</p>
+              <h5 className="font-semibold">Gratis Ongkir</h5>
+              <p className="text-sm">Minimal transaksi Rp 500.000</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -26,8 +26,8 @@ export function Footer() {
               <RotateCcw className="h-6 w-6" />
             </div>
             <div>
-              <h5 className="font-semibold text-sm">14 Hari Pengembalian</h5>
-              <p className="text-xs text-muted-foreground">Garansi ukuran tidak pas atau cacat</p>
+              <h5 className="font-semibold">14 Hari Pengembalian</h5>
+              <p className="text-sm">Garansi ukuran tidak pas atau cacat</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -35,8 +35,8 @@ export function Footer() {
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <h5 className="font-semibold text-sm">Pembayaran Aman</h5>
-              <p className="text-xs text-muted-foreground">Enkripsi SSL & Payment Gateway resmi</p>
+              <h5 className="font-semibold">Pembayaran Aman</h5>
+              <p className="text-sm">Enkripsi SSL & Payment Gateway resmi</p>
             </div>
           </div>
         </div>
@@ -51,7 +51,7 @@ export function Footer() {
             <Link href="/" className="text-xl font-bold tracking-tight text-primary">
               Toko Baju
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm leading-relaxed">
               Menyediakan koleksi pakaian fashion terkini dengan kualitas premium dan harga yang tetap terjangkau.
             </p>
             <div className="space-y-2 pt-2">
@@ -60,7 +60,7 @@ export function Footer() {
               </h5>
               <form className="flex max-w-sm items-center gap-2" onSubmit={(e) => e.preventDefault()}>
                 <div className="relative flex-1">
-                  <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                   <Input
                     type="email" 
                     placeholder="Alamat email Anda" 
@@ -78,19 +78,19 @@ export function Footer() {
           <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div className="space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Customer Service</h4>
-              <ul className="space-y-2.5 text-sm text-muted-foreground">
-                <li><Link href="/contact" className="transition-colors hover:text-primary">Contact Us</Link></li>
-                <li><Link href="/faqs" className="transition-colors hover:text-primary">FAQs</Link></li>
-                <li><Link href="/returns" className="transition-colors hover:text-primary">Returns & Exchanges</Link></li>
+              <ul className="space-y-2.5 text-sm">
+                <li><Link href="/contact">Contact Us</Link></li>
+                <li><Link href="/#">FAQs</Link></li>
+                <li><Link href="/#">Returns & Exchanges</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Information</h4>
-              <ul className="space-y-2.5 text-sm text-muted-foreground">
-                <li><Link href="/privacy" className="transition-colors hover:text-primary">Privacy Policy</Link></li>
-                <li><Link href="/terms" className="transition-colors hover:text-primary">Terms & Conditions</Link></li>
-                <li><Link href="/shipping" className="transition-colors hover:text-primary">Shipping Info</Link></li>
+              <ul className="space-y-2.5 text-sm">
+                <li><Link href="/#">Privacy Policy</Link></li>
+                <li><Link href="/#">Terms & Conditions</Link></li>
+                <li><Link href="/#">Shipping Info</Link></li>
               </ul>
             </div>
 

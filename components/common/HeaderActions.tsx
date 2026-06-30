@@ -44,7 +44,7 @@ export function HeaderActions() {
 
       {/* User Profile */}
       <Button variant="ghost" size="icon" asChild>
-        <Link href="/account">
+        <Link href="/login">
           <User className="h-5 w-5" />
           <span className="sr-only">Account</span>
         </Link>

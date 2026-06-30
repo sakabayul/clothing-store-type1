@@ -1,8 +1,3 @@
-/**
- * Cart Model
- * Defines cart-related types and interfaces
- */
-
 export interface CartItem {
   id: string; // product id
   name: string;

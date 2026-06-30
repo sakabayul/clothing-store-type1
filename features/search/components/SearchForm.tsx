@@ -29,6 +29,7 @@ export function SearchForm({
         />
         {value && !isLoading && (
           <Button
+            type="button" 
             variant="ghost"
             onClick={() => onChange("")}
             className="absolute right-0 top-1"
