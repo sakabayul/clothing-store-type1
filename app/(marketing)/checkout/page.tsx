@@ -68,7 +68,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-10 space-y-8 bg-background text-foreground">
+    <div className="container mx-auto max-w-3xl px-4 py-30 space-y-8 bg-background text-foreground">
       
       {/* 2. OPERASIONAL PROFESSIONAL STEPPER INDICATOR */}
       <div className="w-full bg-card border border-border p-4 md:p-6 rounded-2xl shadow-sm">

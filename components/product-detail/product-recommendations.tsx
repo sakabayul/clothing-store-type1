@@ -12,7 +12,6 @@ interface ProductRecommendationsProps {
 }
 
 export function ProductRecommendations({ products }: ProductRecommendationsProps) {
-  console.log("products",products)
   return (
     <div className="w-full mt-16 border-t border-border/60 pt-12 space-y-6">
       <div className="flex items-center justify-between">

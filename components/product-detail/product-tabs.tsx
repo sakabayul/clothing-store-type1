@@ -138,7 +138,6 @@ export function ProductTabs({
                   alt="Panduan Pengukuran Pakaian"
                   fill
                   className="object-contain opacity-85 mix-blend-multiply dark:mix-blend-normal"
-                  priority
                 />
               </div>
             </div>

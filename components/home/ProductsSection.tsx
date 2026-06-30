@@ -11,7 +11,7 @@ export const ProductsSection = () => {
   const { data: products = [], isLoading } = useProductsLimit(8);
 
   return (
-    <section>
+    <section className="mb-20">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
           
           {/* Header Section Container */}

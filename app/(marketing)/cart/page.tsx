@@ -16,7 +16,7 @@ export default function CartPage() {
   // 1. CONDITION RENDER: EMPTY STATE (Keranjang Belanja Kosong)
   if (totalUniqueItems === 0) {
     return (
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
+      <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
         <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-2xl bg-muted/20 gap-5 shadow-sm">
           <div className="p-5 bg-background border border-border/80 rounded-2xl text-muted-foreground shadow-sm">
             <ShoppingBag className="h-10 w-10 text-primary" />
@@ -42,7 +42,7 @@ export default function CartPage() {
 
   // 2. MAIN RENDER: CART PAGE CONTENT
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-6xl">
+    <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
       
       {/* Page Header Title */}
       <div className="flex items-center gap-3 mb-8 pb-4 border-b border-border/60">

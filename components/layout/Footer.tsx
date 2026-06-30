@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-border bg-muted/30 text-foreground">
+    <footer className="border-t border-border bg-muted/30 text-foreground">
       {/* Top Section: Trust Badges / Value Proposition */}
       <div className="border-b border-border bg-muted/50">
         <div className="container mx-auto grid grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8 text-center sm:text-left">
@@ -80,17 +80,17 @@ export function Footer() {
               <h4 className="text-sm font-semibold text-foreground">Customer Service</h4>
               <ul className="space-y-2.5 text-sm">
                 <li><Link href="/contact">Contact Us</Link></li>
-                <li><Link href="/#">FAQs</Link></li>
-                <li><Link href="/#">Returns & Exchanges</Link></li>
+                <li><Link href="/info?tab=faqs">FAQs</Link></li>
+                <li><Link href="/info?tab=returns">Returns & Exchanges</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Information</h4>
               <ul className="space-y-2.5 text-sm">
-                <li><Link href="/#">Privacy Policy</Link></li>
-                <li><Link href="/#">Terms & Conditions</Link></li>
-                <li><Link href="/#">Shipping Info</Link></li>
+                <li><Link href="/info?tab=privacy">Privacy Policy</Link></li>
+                <li><Link href="/info?tab=terms">Terms & Conditions</Link></li>
+                <li><Link href="/info?tab=shipping">Shipping Info</Link></li>
               </ul>
             </div>
 

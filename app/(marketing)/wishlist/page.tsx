@@ -19,7 +19,7 @@ export default function WishlistPage() {
   // 1. CONDITION RENDER: EMPTY STATE (Wishlist Kosong)
   if (totalItems === 0) {
     return (
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
+      <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
         <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-2xl bg-muted/20 gap-5 shadow-sm">
           <div className="p-5 bg-background border border-border/80 rounded-2xl text-muted-foreground shadow-sm">
             <HeartOff className="h-10 w-10 text-muted-foreground/80" />
@@ -45,7 +45,7 @@ export default function WishlistPage() {
 
   // 2. MAIN RENDER: WISHLIST CONTENT PAGE
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* 1. FILTER DESKTOP (Tanpa Props State Lagi) */}
         <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24">

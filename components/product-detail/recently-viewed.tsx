@@ -46,7 +46,7 @@ export function RecentlyViewed({ currentProduct }: RecentlyViewedProps) {
   if (recentProducts.length === 0) return null;
 
   return (
-    <div className="w-full mt-16 border-t border-border/60 pt-12 space-y-6">
+    <div className="w-full my-16 border-t border-border/60 pt-12 space-y-6">
       {/* Title Header */}
       <div className="space-y-1">
         <div className='flex flex-row items-center gap-2'>
