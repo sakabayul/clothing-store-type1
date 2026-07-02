@@ -1,0 +1,17 @@
+// types/voucher.ts
+export type VoucherType = 'DISCOUNT' | 'FREE_SHIPPING' | 'CASHBACK';
+
+export interface Voucher {
+  id: string;
+  code: string; // Kode unik untuk klaim manual (misal: "ZORASUMMER")
+  title: string;
+  description: string;
+  type: VoucherType;
+  value: number; // Nilai potongan (bisa nominal Rupiah atau persentase, e.g. 15 untuk 15%)
+  isPercentage: boolean;
+  minSpend: number; // Minimum belanja yang dibutuhkan
+  maxDiscount?: number; // Batas maksimum potongan (khusus persentase)
+  expiredAt: string; // ISO Date String kedaluwarsa
+  isClaimed: boolean; // Menandakan voucher sudah disimpan ke akun user
+  isUsed: boolean;
+}

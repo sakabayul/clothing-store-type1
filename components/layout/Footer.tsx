@@ -88,8 +88,8 @@ export function Footer() {
             <div className="space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Information</h4>
               <ul className="space-y-2.5 text-sm">
-                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=privacy">Privacy Policy</Link></li>
-                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=terms">Terms & Conditions</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=privacy">Kebijakan Privasi</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=terms">Syarat & Ketentuan</Link></li>
                 <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=shipping">Shipping Info</Link></li>
               </ul>
             </div>

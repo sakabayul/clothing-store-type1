@@ -3,7 +3,7 @@ import { ProfileForm } from '@/components/account/ProfileForm';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Informasi Akun | Toko Baju Profesional',
+  title: 'Informasi Akun | ZoraStudio',
   description: 'Atur data diri, alamat pengiriman, dan keamanan akun Anda.',
 };
 
