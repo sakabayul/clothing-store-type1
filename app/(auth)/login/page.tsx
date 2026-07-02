@@ -1,5 +1,6 @@
 import { LoginForm } from '@/components/auth/login-form';
 import Link from 'next/link';
+import { Shirt } from 'lucide-react';
 
 export default function LoginPage() {
   return (
@@ -10,8 +11,13 @@ export default function LoginPage() {
         
         {/* Logo/Brand Toko */}
         <div className="flex flex-col items-center text-center space-y-2">
-          <Link href="/" className="text-2xl font-extrabold tracking-tight text-primary">
-            Toko Baju
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
+              <Shirt className="h-5 w-5" />
+            </div>
+            <span className="font-black text-lg tracking-tight uppercase">
+              Zora<span className="text-primary">Studio</span>
+            </span>
           </Link>
         </div>
 

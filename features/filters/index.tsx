@@ -11,6 +11,7 @@ import { FilterSort } from './components/filter-sort';
 import { FilterPrice } from './components/filter-price';
 import { FilterCategories } from './components/filter-categories';
 import { FilterSizes } from './components/filter-sizes';
+import { FilterGender } from './components/filter-gender';
 
 export function ProductFilter() {
   const maxPrice = 500000;
@@ -21,6 +22,7 @@ export function ProductFilter() {
   // Parsing values langsung dari URL
   const currentSearch = searchParams.get('search') || '';
   const currentSortBy = searchParams.get('sortBy') || 'all';
+  const currentGender = searchParams.get('gender') || 'all';
   const currentMinPrice = searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : 0;
   const currentMaxPrice = searchParams.get('maxPrice') ? parseInt(searchParams.get('maxPrice')!) : maxPrice;
   const currentCategories = searchParams.get('categories')?.split(',') || [];
@@ -73,11 +75,18 @@ export function ProductFilter() {
       <Separator className="bg-border/60" />
       <FilterSearch value={currentSearch} onChange={(val) => updateURL('search', val)} />
 
+
+      <Separator className="bg-border/60" />
+      <FilterGender value={currentGender} onChange={(val) => updateURL('gender', val)} />
+
+
       <Separator className="bg-border/60" />
       <FilterSort value={currentSortBy} onChange={(val) => updateURL('sortBy', val === 'all' ? undefined : val)} />
 
+
       <Separator className="bg-border/60" />
       <FilterPrice minPrice={currentMinPrice} maxPrice={currentMaxPrice} limitMaxPrice={maxPrice} onCommit={handlePriceCommit} />
+
 
       {categories.length > 0 && (
         <>
@@ -86,8 +95,10 @@ export function ProductFilter() {
         </>
       )}
 
+
       <Separator className="bg-border/60" />
       <FilterSizes selectedSizes={currentSizes} onChange={handleSizeToggle} />
+
 
       <Separator className="bg-border/60" />
       <Button

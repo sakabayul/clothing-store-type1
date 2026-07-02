@@ -99,7 +99,7 @@ export function HeroSection() {
                       <Button
                         size="lg"
                         asChild
-                        className="group px-6 h-12 shadow-lg active:scale-95 transition-all duration-200"
+                        className="group px-6 h-12 shadow-lg bg-background !text-primary hover:bg-primary hover:!text-primary-foreground active:scale-95 transition-all duration-500"
                       >
                         <Link href={slide.ctaLink} className="gap-2">
                           {slide.ctaText}
@@ -115,8 +115,8 @@ export function HeroSection() {
           </CarouselContent>
 
           {/* Navigasi Tombol Manual (Hanya muncul saat kursor diarahkan ke area carousel di layar besar) */}
-          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-background/80 hover:bg-background border-border" />
-          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-background/80 hover:bg-background border-border" />
+          <CarouselPrevious className="absolute left-4 -translate-y-1/2 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-background/80 hover:bg-background border-border" />
+          <CarouselNext className="absolute right-4 -translate-y-1/2 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-background/80 hover:bg-background border-border" />
         </Carousel>
       </div>
     </section>

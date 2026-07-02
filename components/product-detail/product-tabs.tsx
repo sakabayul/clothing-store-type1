@@ -137,6 +137,7 @@ export function ProductTabs({
                   src={sizeGuideImage}
                   alt="Panduan Pengukuran Pakaian"
                   fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
                   className="object-contain opacity-85 mix-blend-multiply dark:mix-blend-normal"
                 />
               </div>

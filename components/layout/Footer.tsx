@@ -79,18 +79,18 @@ export function Footer() {
             <div className="space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Customer Service</h4>
               <ul className="space-y-2.5 text-sm">
-                <li><Link href="/contact">Contact Us</Link></li>
-                <li><Link href="/info?tab=faqs">FAQs</Link></li>
-                <li><Link href="/info?tab=returns">Returns & Exchanges</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/contact">Contact Us</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=faqs">FAQs</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=returns">Returns & Exchanges</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-semibold text-foreground">Information</h4>
               <ul className="space-y-2.5 text-sm">
-                <li><Link href="/info?tab=privacy">Privacy Policy</Link></li>
-                <li><Link href="/info?tab=terms">Terms & Conditions</Link></li>
-                <li><Link href="/info?tab=shipping">Shipping Info</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=privacy">Privacy Policy</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=terms">Terms & Conditions</Link></li>
+                <li className="hover:text-primary/50 transition-all duration-300 ease-in-out"><Link href="/info?tab=shipping">Shipping Info</Link></li>
               </ul>
             </div>
 

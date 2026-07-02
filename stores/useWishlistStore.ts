@@ -1,8 +1,3 @@
-/**
- * Wishlist Store
- * Manages wishlist state using Zustand with localStorage persistence
- */
-
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 

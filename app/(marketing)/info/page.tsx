@@ -1,14 +1,8 @@
-'use client';
-
-import { useSearchParams } from 'next/navigation';
-import { Separator } from '@/components/ui/separator';
-import { ContactHero } from '@/components/customer-service/contact-hero';
 import { InfoTabs } from '@/components/customer-service/info-tabs';
+import { Separator } from '@/components/ui';
+import { ContactHero } from '@/components/customer-service/contact-hero';
 
 export default function CustomerServicePage() {
-  const searchParams = useSearchParams();
-  const defaultTab = searchParams.get('tab') || 'faqs';
-
   return (
     <div className="container mx-auto px-4 py-10 max-w-6xl space-y-10 min-h-screen bg-background">
       {/* HEADER SECTION */}
@@ -23,7 +17,7 @@ export default function CustomerServicePage() {
 
       <ContactHero />
       <Separator className="bg-border/60" />
-      <InfoTabs defaultTab={defaultTab} />
+      <InfoTabs />
     </div>
   );
 }

@@ -6,9 +6,8 @@ import { ProductDetailClient } from '@/components/product-detail/ProductDetailCl
 import { getProductBySlug, getProductsByCategories } from '@/service/product.service';
 
 type Props = {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -43,10 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ]
   };
 }
-export default async function ProductDetailPage({ params }: Props) {
+export default async function ProductDetailPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const resolvedSearchParams = await searchParams;
+  
+  const variantId = typeof resolvedSearchParams.variant === 'string' 
+  ? resolvedSearchParams.variant 
+  : undefined;
   const product = await getProductBySlug(slug);
-
+  
   if (!product) {
     notFound();
   }
@@ -62,7 +66,7 @@ export default async function ProductDetailPage({ params }: Props) {
       <Link href="/products" className="text-blue-600 hover:underline mb-6 inline-block">
         ← Back to Products
       </Link>
-      <ProductDetailClient product={product} recommendedProducts={recommendedProducts} />
+      <ProductDetailClient product={product} recommendedProducts={recommendedProducts} initialVariantId={variantId} />
     </div>
   );
 }

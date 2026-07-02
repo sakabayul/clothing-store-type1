@@ -1,23 +1,24 @@
 'use client';
 
-import { useMemo } from 'react';
 import { ProductGrid } from '@/features/products';
 import { useDebounce } from '@/hooks/useDebounce';
 import { MobileFilter } from '@/components/common/MobileFilter';
 import { Badge, Button } from '@/components/ui';
 import { ProductFilter } from '@/features/filters';
 import { useSearchParams } from 'next/navigation';
+import { useMemo, Suspense } from 'react';
 import { useProductsInfinite } from '@/hooks/useProducts';
 import type { ProductFilterParams } from '@/models';
 import { PackageOpen, AlertCircle, Sparkles } from 'lucide-react';
 
-export function ProductPageClient() {
+function ProductPageClientInner() {
   const searchParams = useSearchParams();
 
   // Membaca seluruh nilai dari URL secara real-time untuk dialirkan ke server backend API
   const activeFilters = useMemo<ProductFilterParams>(() => {
     return {
       search: searchParams.get('search') || undefined,
+      gender: searchParams.get('gender') || 'all',
       categories: searchParams.get('categories')?.split(',') || [],
       sizes: searchParams.get('sizes')?.split(',') || [],
       minPrice: searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : undefined,
@@ -109,5 +110,17 @@ export function ProductPageClient() {
         </main>
       </div>
     </div>
+  );
+}
+
+export function ProductPageClient() {
+  return (
+    <Suspense fallback={
+      <div className="w-full flex justify-center py-12 text-sm text-muted-foreground animate-pulse">
+        Memuat informasi...
+      </div>
+    }>
+      <ProductPageClientInner />
+    </Suspense>
   );
 }

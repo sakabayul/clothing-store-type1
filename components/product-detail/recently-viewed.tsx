@@ -29,7 +29,7 @@ export function RecentlyViewed({ currentProduct }: RecentlyViewedProps) {
     list.unshift(currentProduct);
 
     // 4. Batasi maksimal penyimpanan (misal simpan max 10 data di storage, tapi di UI tampil 4)
-    const trimmedList = list.slice(0, 10);
+    const trimmedList = list.slice(0, 5);
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(trimmedList));
 
     // 5. Untuk keperluan UI di bagian bawah produk aktif, filter keluar currentProduct 

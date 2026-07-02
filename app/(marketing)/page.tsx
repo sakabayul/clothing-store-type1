@@ -1,5 +1,5 @@
 import { PromoSection } from '@/components/home/PromoSection';
-import { HeroSection, CategoriesSection, DiscountSection, ProductsSection } from '@/components/home';
+import { HeroSection, CategoriesSection, DiscountSection, ProductsSection, GenderBannerSection } from '@/components/home';
 
 export default function Home() {
   return (
@@ -14,8 +14,12 @@ export default function Home() {
         <CategoriesSection />
       </div>
 
+      {/* Gender Split Banner Section */}
+      <GenderBannerSection />
+
       {/* Promo Section */}
       <PromoSection />
+
       <div className='space-y-15'>
         {/* Featured/Discount Products */}
         <DiscountSection />

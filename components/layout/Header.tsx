@@ -1,7 +1,9 @@
 import Link from 'next/link';
+
+import { Shirt } from 'lucide-react';
 import { MobileMenu } from '../common/MobileMenu';
 import { NavbarSearch } from '@/features/search';
-import { HeaderActions } from '../common/HeaderActions'; // 👈 Import sub-komponen client tadi
+import { HeaderActions } from '../common/HeaderActions';
 
 export function Header() {
   return (
@@ -12,8 +14,13 @@ export function Header() {
         <div className="flex items-center gap-4 md:gap-8 flex-1">
           <MobileMenu />
 
-          <Link href="/" className="text-xl font-bold tracking-tight text-primary">
-            Toko Baju
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
+              <Shirt className="h-5 w-5" />
+            </div>
+            <span className="font-black text-lg tracking-tight uppercase">
+              Zora<span className="text-primary">Studio</span>
+            </span>
           </Link>
         </div>
 

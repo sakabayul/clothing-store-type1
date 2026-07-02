@@ -18,7 +18,7 @@ interface CheckoutShippingFormProps {
 export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNext, onBack }) => {
   const { shippingMethod, setShippingMethod, setStep } = useCheckoutStore();
   const { data: shippingMethods = [], isLoading } = useShippingMethods();
-  const [selectedId, setSelectedId] = React.useState<string | undefined>(shippingMethod?.id);
+  const [selectedId, setSelectedId] = React.useState<string | undefined>(shippingMethod?.id || "");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNe
       onNext?.();
     }
   };
-
+  
   return (
     <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground">
       
@@ -117,7 +117,7 @@ export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNe
           type="button"
           variant="outline"
           onClick={onBack}
-          className="w-full sm:flex-1 font-semibold h-11 border-border rounded-xl text-xs text-muted-foreground hover:text-foreground"
+          className="w-full sm:flex-1 h-11 text-primary hover:text-foreground"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Kembali

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
+import { useState, useEffect, useTransition } from 'react';
 import { useHydrated } from '@/hooks/use-hydrated';
 import type { Product, CartItem } from '@/models';
 import { Badge, Button, Separator } from '@/components/ui';
@@ -17,14 +18,20 @@ import { RecentlyViewed } from './recently-viewed';
 interface ProductDetailProps {
   product: Product;
   recommendedProducts: Product[];
+  initialVariantId?: string;
 }
 
-export function ProductDetailClient({ product, recommendedProducts }: ProductDetailProps) {
+export function ProductDetailClient({ product, recommendedProducts, initialVariantId }: ProductDetailProps) {
   const mounted = useHydrated();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [, startTransition] = useTransition();
 
-  // 1. STATE MANAGEMENT: Menyesuaikan pengambilan nama warna dari struktur objek baru (product.variants[0].color.name)
-  const [selectedColor, setSelectedColor] = useState(product.variants[0]?.color.name || '');
-  const [selectedSize, setSelectedSize] = useState(product.variants[0]?.size || 'S');
+  // 1. INITIAL STATE RESOLVER: Cari varian default berdasarkan URL query (?variant=) jika ada
+  const initialVariant = product.variants.find((v) => v.id === initialVariantId) || product.variants[0];
+
+  const [selectedColor, setSelectedColor] = useState(initialVariant?.color.name || '');
+  const [selectedSize, setSelectedSize] = useState(initialVariant?.size || 'S');
   const [quantity, setQuantity] = useState(1);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
 
@@ -33,16 +40,32 @@ export function ProductDetailClient({ product, recommendedProducts }: ProductDet
   const { isInWishlist, addItem: addToWishlist, removeItem: removeFromWishlist } = useWishlistStore();
   const inWishlist = isInWishlist(product.id);
 
-  // 2. DERIVING VARIANT STATE: Menyesuaikan pencarian varian aktif berdasarkan properti `v.color.name`
+  // 2. DERIVING VARIANT STATE: Cari varian yang aktif saat ini berdasarkan kombinasi warna & ukuran
   const currentVariant = product.variants.find(
     (v) => v.color.name === selectedColor && v.size === selectedSize
   );
   const maxStock = currentVariant?.stock || 0;
   const isStockAvailable = maxStock > 0;
 
+  // 3. SYNCHRONIZE URL PARAMETER: Perbarui URL (?variant=ID) secara otomatis ketika kombinasi varian berubah
+  useEffect(() => {
+    if (currentVariant?.id) {
+      startTransition(() => {
+        router.replace(`${pathname}?variant=${currentVariant.id}`, { scroll: false });
+      });
+    }
+  }, [currentVariant?.id, pathname, router]);
+
   const handleColorChange = (colorName: string) => {
     setSelectedColor(colorName);
     setQuantity(1);
+    
+    // Auto-select ukuran pertama yang tersedia untuk warna baru ini jika ukuran saat ini kosong/stok habis
+    const matchWithSameSize = product.variants.find((v) => v.color.name === colorName && v.size === selectedSize);
+    if (!matchWithSameSize || matchWithSameSize.stock === 0) {
+      const firstAvailable = product.variants.find((v) => v.color.name === colorName && v.stock > 0);
+      if (firstAvailable) setSelectedSize(firstAvailable.size);
+    }
   };
 
   const handleSizeChange = (size: string) => {
@@ -56,6 +79,8 @@ export function ProductDetailClient({ product, recommendedProducts }: ProductDet
 
     const cartItem: CartItem = {
       id: product.id,
+      slug: product.slug,
+      variantId: currentVariant?.id,
       name: product.name,
       image: product.images[0],
       price: product.price,
@@ -67,7 +92,6 @@ export function ProductDetailClient({ product, recommendedProducts }: ProductDet
     };
 
     await new Promise((resolve) => setTimeout(resolve, 600));
-
     addToCart(cartItem);
 
     toast.success('Berhasil Ditambahkan', {
@@ -204,7 +228,7 @@ export function ProductDetailClient({ product, recommendedProducts }: ProductDet
         </div>
       </div>
 
-      {/* 3. DETAIL & SIZE GUIDE TABS: Menggunakan pemetaan data langsung dari objek `product` JSON baru Anda */}
+      {/* DETAIL & SIZE GUIDE TABS */}
       <ProductTabs
         description={product.description}
         modelWearingSize={product.modelWearingSize}
@@ -216,10 +240,7 @@ export function ProductDetailClient({ product, recommendedProducts }: ProductDet
         sizeGuideImage={product.sizeGuideImage}
       />
 
-      {/* Barang Serupa untuk Dibeli */}
       <ProductRecommendations products={recommendedProducts} />
-
-      {/* Barang Baru-baru ini dilihat */}
       <RecentlyViewed currentProduct={product} />
     </>
   );

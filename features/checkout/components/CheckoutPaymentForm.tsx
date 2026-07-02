@@ -182,7 +182,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
           variant="outline"
           onClick={onBack}
           disabled={isProcessing}
-          className="w-full sm:flex-1 font-semibold h-11 border-border rounded-xl text-xs text-muted-foreground hover:text-foreground"
+          className="w-full sm:flex-1 h-11 text-primary hover:text-foreground"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Kembali

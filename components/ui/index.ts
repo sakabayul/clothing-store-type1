@@ -22,3 +22,4 @@ export * from './sonner';
 export * from './tabs';
 export * from './textarea';
 export * from './table';
+export * from './toggle-group';

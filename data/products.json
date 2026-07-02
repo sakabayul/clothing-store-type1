@@ -1,15 +1,16 @@
 [
   {
     "id": "p1",
-    "name": "T-Shirt Polos Premium",
-    "slug": "tshirt-polos-premium",
+    "name": "T-Shirt Polos Premium Man",
+    "slug": "tshirt-polos-premium-man",
     "description": "T-shirt bahan katun premium dengan berbagai varian warna dan ukuran. Nyaman dipakai untuk aktivitas sehari-hari atau casual wear. Fabric berkualitas tinggi yang tahan lama dan mudah dirawat.",
     "price": 150000,
     "discountPrice": 100000,
     "categories": ["tshirt", "basic"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/jv5t2vuzog3re5jldpp7.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/jlzhefjodnwyzklxjzas.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Shirt-2_q13dj6",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino2_xcoidb",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Shirt-1_te0zbi"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -45,19 +46,20 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
     "rating": 4.8
   },
   {
     "id": "p2",
-    "name": "Jeans Skinny Slim Fit",
-    "slug": "jeans-skinny-slim-fit",
+    "name": "Jeans Skinny Slim Fit Man",
+    "slug": "jeans-skinny-slim-fit-man",
     "description": "Jeans berkualitas dengan potongan skinny slim fit yang trendy. Bahan denim premium yang nyaman dan durable. Cocok untuk tampilan casual modern dengan styling fleksibel.",
     "price": 350000,
     "discountPrice": 280000,
     "categories": ["jeans", "bottoms"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/cl7rm0xzksuagktz8utn.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Jeans-2_at0fyp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Jeans-1_rgo8oh"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -93,19 +95,20 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
     "rating": 4.6
   },
   {
     "id": "p3",
-    "name": "Hoodie Oversized Casual",
-    "slug": "hoodie-oversized-casual",
+    "name": "Hoodie Oversized Casual Man",
+    "slug": "hoodie-oversized-casual-man",
     "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
     "price": 250000,
     "discountPrice": 200000,
     "categories": ["hoodie", "outerwear"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/r8rn0pvh8m43dvgb8jrt.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-2_karjth",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-1_wtsd1h"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -141,18 +144,19 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
     "rating": 4.7
   },
   {
     "id": "p4",
-    "name": "Celana Chino Casual",
-    "slug": "celana-chino-casual",
+    "name": "Celana Chino Casual Man",
+    "slug": "celana-chino-casual-man",
     "description": "Celana chino casual dengan model yang versatile dan comfortable. Cocok untuk berbagai acara dari casual hingga semi-formal. Material berkualitas yang breathable dan mudah dirawat.",
     "price": 200000,
     "categories": ["chino", "bottoms"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino1_p98ecc",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino2_xcoidb"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -188,6 +192,7 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
     "rating": 4.5
   },
   {
@@ -199,8 +204,9 @@
     "discountPrice": 240000,
     "categories": ["shirt", "casual"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-1_ckuudi",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino2_xcoidb"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -236,19 +242,20 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
     "rating": 4.9
   },
   {
     "id": "p6",
-    "name": "Jaket Denim Klasik",
-    "slug": "jaket-denim-klasik",
+    "name": "Jaket Denim Klasik Women",
+    "slug": "jaket-denim-klasik-women",
     "description": "Jaket denim klasik dengan desain timeless yang selalu trendy. Bahan denim berkualitas tinggi yang tahan lama. Perfect untuk layering dan menciptakan berbagai style.",
     "price": 400000,
     "discountPrice": 320000,
     "categories": ["jacket", "outerwear"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Denim-1_hi2jav",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Denim-2_jgtz9m"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -284,12 +291,13 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
     "rating": 4.7
   },
   {
     "id": "p7",
-    "name": "T-Shirt Polos Premium",
-    "slug": "tshirt-polos-premium2",
+    "name": "T-Shirt Polos Premium Women",
+    "slug": "tshirt-polos-premium-women",
     "description": "T-shirt bahan katun premium dengan berbagai varian warna dan ukuran. Nyaman dipakai untuk aktivitas sehari-hari atau casual wear. Fabric berkualitas tinggi yang tahan lama dan mudah dirawat.",
     "price": 150000,
     "discountPrice": 120000,
@@ -336,12 +344,13 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
     "rating": 4.8
   },
   {
     "id": "p8",
-    "name": "Jeans Skinny Slim Fit",
-    "slug": "jeans-skinny-slim-fit2",
+    "name": "Jeans Skinny Slim Fit Women",
+    "slug": "jeans-skinny-slim-fit-women",
     "description": "Jeans berkualitas dengan potongan skinny slim fit yang trendy. Bahan denim premium yang nyaman dan durable. Cocok untuk tampilan casual modern dengan styling fleksibel.",
     "price": 350000,
     "discountPrice": 280000,
@@ -384,12 +393,13 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
     "rating": 4.6
   },
   {
     "id": "p9",
-    "name": "Hoodie Oversized Casual",
-    "slug": "hoodie-oversized-casual2",
+    "name": "Hoodie Oversized Casual Women",
+    "slug": "hoodie-oversized-casual-women",
     "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
     "price": 250000,
     "discountPrice": 200000,
@@ -432,18 +442,20 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
     "rating": 4.7
   },
   {
     "id": "p10",
-    "name": "Celana Chino Casual",
-    "slug": "celana-chino-casual",
-    "description": "Celana chino casual dengan model yang versatile dan comfortable. Cocok untuk berbagai acara dari casual hingga semi-formal. Material berkualitas yang breathable dan mudah dirawat.",
+    "name": "Hoodie Oversized Casual",
+    "slug": "hoodie-oversized-casual",
+    "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
     "price": 200000,
-    "categories": ["chino", "bottoms"],
+    "categories": ["hoodie", "outerwear"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-1_wtsd1h",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-2_karjth",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-1_qzdoxl"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -479,12 +491,13 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "semua",
     "rating": 4.5
   },
   {
     "id": "p11",
-    "name": "Shirt Flannel Premium",
-    "slug": "shirt-flannel-premium2",
+    "name": "Shirt Flannel Premium Man",
+    "slug": "shirt-flannel-premium-man",
     "description": "Shirt flannel premium dengan kualitas bahan terbaik. Desain klasik yang cocok untuk casual wear atau layering. Pattern yang beragam dengan warna-warna yang menarik.",
     "price": 300000,
     "discountPrice": 240000,
@@ -527,19 +540,20 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
     "rating": 4.9
   },
   {
     "id": "p12",
-    "name": "Jaket Denim Klasik",
-    "slug": "jaket-denim-klasik",
+    "name": "Jaket Denim Klasik Man",
+    "slug": "jaket-denim-klasik-man",
     "description": "Jaket denim klasik dengan desain timeless yang selalu trendy. Bahan denim berkualitas tinggi yang tahan lama. Perfect untuk layering dan menciptakan berbagai style.",
     "price": 400000,
     "discountPrice": 320000,
     "categories": ["jacket", "outerwear"],
     "images": [
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp",
-      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/vfkfumgw7nysdzb5xuvy.webp"
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Denim-Jacket-1_rrw0bz",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Denim-Jacket-2_m7zn1t"
     ],
     "variants": [
       {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
@@ -575,6 +589,7 @@
       { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
     ],
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
     "rating": 4.7
   }
 ]

@@ -1,5 +1,9 @@
+'use client';
+
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui';
 import { HelpCircle, RefreshCw, Truck, ShieldCheck, FileText } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 // Import sub-contents
 import { FaqsContent } from './tab-contents/faqs-content';
@@ -8,11 +12,10 @@ import { ShippingContent } from './tab-contents/shipping-content';
 import { PrivacyContent } from './tab-contents/privacy-content';
 import { TermsContent } from './tab-contents/terms-content';
 
-interface InfoTabsProps {
-  defaultTab: string;
-}
+function InfoTabsInner() {
+  const searchParams = useSearchParams();
+  const defaultTab = searchParams.get('tab') || 'faqs';
 
-export function InfoTabs({ defaultTab }: InfoTabsProps) {
   return (
     <Tabs defaultValue={defaultTab} key={defaultTab} className="w-full">
       <div className="flex justify-start md:justify-center mb-8 w-full overflow-x-auto no-scrollbar scroll-smooth">
@@ -60,5 +63,17 @@ export function InfoTabs({ defaultTab }: InfoTabsProps) {
         <TermsContent />
       </TabsContent>
     </Tabs>
+  );
+}
+
+export function InfoTabs() {
+  return (
+    <Suspense fallback={
+      <div className="w-full flex justify-center py-12 text-sm text-muted-foreground animate-pulse">
+        Memuat informasi...
+      </div>
+    }>
+      <InfoTabsInner />
+    </Suspense>
   );
 }

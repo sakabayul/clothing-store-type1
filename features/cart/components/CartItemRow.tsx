@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { Plus, Minus, Trash2 } from 'lucide-react';
 import { formatPrice } from '@/utils';
@@ -35,6 +36,8 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
     }
   };
 
+  const productDetailUrl = `/products/${item.slug}${item.variantId ? `?variant=${item.variantId}` : ''}`;
+
   return (
     <div className="flex flex-col sm:flex-row items-start gap-4 w-full bg-card py-2 text-foreground">
       
@@ -52,9 +55,12 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
       {/* 2. INFORMASI DETAIL & KONTROL KUANTITAS */}
       <div className="flex-1 space-y-2.5 w-full">
         <div className="space-y-0.5">
-          <h4 className="font-bold text-sm sm:text-base tracking-tight leading-tight line-clamp-2 text-foreground">
+          <Link 
+            href={productDetailUrl} 
+            className="font-bold text-sm sm:text-base !text-primary hover:!text-muted-foreground transition-colors block tracking-tight line-clamp-1"
+          >
             {item.name}
-          </h4>
+          </Link>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
             <span className="capitalize">{item.color}</span>
             <span>•</span>

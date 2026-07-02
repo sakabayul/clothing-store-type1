@@ -37,6 +37,7 @@ export interface Product {
   notes: string[];
   sizeGuideTable: SizeGuideItem[];
   sizeGuideImage: string;
+  gender: string;
   rating: number;
 }
 
@@ -51,4 +52,5 @@ export interface ProductFilterParams {
   search?: string;
   page?: number;
   limit?: number;
+  gender?: string;
 }

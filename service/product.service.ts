@@ -119,6 +119,19 @@ export async function fetchProductsInfinite(
 
 
   /**
+   * GENDER (Tambahan Baru)
+   */
+  if (filters?.gender && filters.gender !== 'all') {
+    const targetGender = filters.gender.toLowerCase();
+    
+    filteredProducts = filteredProducts.filter((product) => 
+      // Memeriksa properti gender produk (pastikan di model Product Anda ada field 'gender')
+      product.gender?.toLowerCase() === targetGender
+    );
+  }
+
+
+  /**
    * PRICE
    */
   if (filters?.minPrice !== undefined) {
