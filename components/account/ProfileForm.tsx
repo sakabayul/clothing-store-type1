@@ -1,13 +1,10 @@
 'use client';
 
+import { toast } from 'sonner';
 import React, { useState } from 'react';
 import { Save, ShieldCheck } from 'lucide-react';
 import { RiEyeLine, RiEyeOffLine } from 'react-icons/ri';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Separator } from '@/components/ui/separator';
+import { Button, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, Input, Label } from '@/components/ui';
 
 // 1. DATA STRUCTURE DEFINITION (PRODUCTION BUILD READY)
 interface UserProfileData {
@@ -42,14 +39,20 @@ export function ProfileForm() {
     e.preventDefault();
     setIsSavingProfile(true);
     // Masuk ke API Endpoint PATCH/PUT /api/user/profile
-    setTimeout(() => setIsSavingProfile(false), 800);
+    setTimeout(() => {
+      setIsSavingProfile(false)
+      toast.success('Berhasil Simpan Informasi.');
+    }, 800);
   };
 
   const handleUpdatePassword = (e: React.FormEvent) => {
     e.preventDefault();
     setIsUpdatingPassword(true);
     // Masuk ke API Endpoint POST /api/user/change-password
-    setTimeout(() => setIsUpdatingPassword(false), 800);
+    setTimeout(() => {
+      setIsUpdatingPassword(false)
+      toast.success('Berhasil Update Password.');
+    }, 800);
   };
 
   return (
@@ -66,7 +69,7 @@ export function ProfileForm() {
               id="firstName" 
               value={profileData.firstName} 
               onChange={(e) => setProfileData({...profileData, firstName: e.target.value})}
-              className="rounded-xl h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
+              className="h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
               required 
             />
           </div>
@@ -76,7 +79,7 @@ export function ProfileForm() {
               id="lastName" 
               value={profileData.lastName} 
               onChange={(e) => setProfileData({...profileData, lastName: e.target.value})}
-              className="rounded-xl h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
+              className="h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
               required 
             />
           </div>
@@ -90,7 +93,7 @@ export function ProfileForm() {
               type="email" 
               value={profileData.email} 
               onChange={(e) => setProfileData({...profileData, email: e.target.value})}
-              className="rounded-xl h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
+              className="h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
               required 
             />
           </div>
@@ -101,7 +104,7 @@ export function ProfileForm() {
               type="tel" 
               value={profileData.phone} 
               onChange={(e) => setProfileData({...profileData, phone: e.target.value})}
-              className="rounded-xl h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
+              className="h-11 border-border/80 text-sm focus-visible:ring-primary/20" 
               required 
             />
           </div>
@@ -114,10 +117,10 @@ export function ProfileForm() {
               value={profileData.genderPreference} 
               onValueChange={(val: 'men' | 'women') => setProfileData({...profileData, genderPreference: val})}
             >
-              <SelectTrigger id="gender" className="h-11 rounded-xl border-border/80 text-sm">
+              <SelectTrigger id="gender" className="h-11 border-border/80 text-sm">
                 <SelectValue placeholder="Pilih gaya" />
               </SelectTrigger>
-              <SelectContent className="rounded-xl">
+              <SelectContent>
                 <SelectItem value="men" className="text-sm">Koleksi Pria (Men)</SelectItem>
                 <SelectItem value="women" className="text-sm">Koleksi Wanita (Women)</SelectItem>
               </SelectContent>
@@ -130,10 +133,10 @@ export function ProfileForm() {
               value={profileData.sizePreference} 
               onValueChange={(val: 's' | 'm' | 'l' | 'xl') => setProfileData({...profileData, sizePreference: val})}
             >
-              <SelectTrigger id="sizePreference" className="h-11 rounded-xl border-border/80 text-sm">
+              <SelectTrigger id="sizePreference" className="h-11 border-border/80 text-sm">
                 <SelectValue placeholder="Pilih ukuran dominan" />
               </SelectTrigger>
-              <SelectContent className="rounded-xl">
+              <SelectContent>
                 <SelectItem value="s" className="text-sm">S (Small)</SelectItem>
                 <SelectItem value="m" className="text-sm">M (Medium)</SelectItem>
                 <SelectItem value="l" className="text-sm">L (Large)</SelectItem>
@@ -144,7 +147,7 @@ export function ProfileForm() {
         </div>
 
         <div className="flex justify-end pt-2">
-          <Button type="submit" disabled={isSavingProfile} className="w-full sm:w-auto h-11 px-6 rounded-xl font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-md">
+          <Button type="submit" disabled={isSavingProfile} className="w-full sm:w-auto h-10 px-3 font-bold !text-sm uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-md">
             <Save className="h-4 w-4 mr-2" />
             {isSavingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}
           </Button>
@@ -170,7 +173,7 @@ export function ProfileForm() {
                 id="currentPass" 
                 type={showCurrentPass ? "text" : "password"} 
                 placeholder="••••••••" 
-                className="rounded-xl h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest" 
+                className="h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest" 
                 required
               />
               <button 
@@ -191,7 +194,7 @@ export function ProfileForm() {
                   id="newPass" 
                   type={showNewPass ? "text" : "password"} 
                   placeholder="Minimal 8 karakter" 
-                  className="rounded-xl h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest" 
+                  className="h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest" 
                   required
                 />
                 <button 
@@ -211,7 +214,7 @@ export function ProfileForm() {
                   id="confirmPass" 
                   type={showConfirmPass ? "text" : "password"} 
                   placeholder="Ulangi kata sandi baru" 
-                  className="rounded-xl h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest" 
+                  className="h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest" 
                   required
                 />
                 <button 
@@ -226,7 +229,7 @@ export function ProfileForm() {
           </div>
 
           <div className="flex justify-end pt-2">
-            <Button type="submit" disabled={isUpdatingPassword} variant="outline" className="w-full sm:w-auto h-11 px-6 rounded-xl font-bold text-xs uppercase tracking-wider border-border text-muted-foreground hover:text-foreground">
+            <Button type="submit" disabled={isUpdatingPassword} variant="outline" className="w-full sm:w-auto h-10 px-3 font-bold !text-sm uppercase tracking-wider border-border text-foreground hover:text-muted-foreground">
               {isUpdatingPassword ? 'Memproses...' : 'Ubah Kata Sandi'}
             </Button>
           </div>

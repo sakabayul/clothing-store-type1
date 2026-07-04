@@ -40,6 +40,11 @@ export function formatDate(date: string | Date): string {
   }).format(dateObj);
 }
 
+export function getYear(date: string | Date): string {
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  return dateObj.getFullYear().toString();
+}
+
 export function generateOrderId(): string {
   return `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
 }

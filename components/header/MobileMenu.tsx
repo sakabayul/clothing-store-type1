@@ -10,8 +10,15 @@ import {
 import { Button } from '@/components/ui/button';
 import { NavbarSearch } from '@/features/search';
 import { Menu, ShoppingBag, Heart, Home, Layers } from 'lucide-react';
+import { getYear } from '@/utils';
 
-export function MobileMenu() {
+interface MobileMenuProps {
+  profileName: string;
+  ownerName: string;
+  updatedAt: string;
+}
+
+export function MobileMenu({ profileName, ownerName, updatedAt }: MobileMenuProps) {
   return (
     <Sheet>
       {/* Tombol Trigger Hamburger - Hanya muncul di layar mobile/tablet (< md) */}
@@ -27,7 +34,7 @@ export function MobileMenu() {
           {/* Header Drawer */}
           <SheetHeader className="text-left border-b border-border pb-4">
             <SheetTitle className="text-xl font-bold text-primary">
-              Toko Baju
+              { profileName }
             </SheetTitle>
           </SheetHeader>
 
@@ -70,8 +77,8 @@ export function MobileMenu() {
         </div>
 
         {/* Footer di dalam Drawer (Opsional, untuk info/akun) */}
-        <div className="border-t border-border pt-4 text-xs text-muted-foreground text-center">
-          © 2026 Toko Baju Modern.
+        <div className="border-t border-border py-4 text-xs text-muted-foreground text-center">
+          © { getYear(updatedAt) } | All Rights Reserved | { ownerName }.
         </div>
       </SheetContent>
     </Sheet>

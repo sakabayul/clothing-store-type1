@@ -1,0 +1,56 @@
+{
+  "id": "usr_01JAB9TW23R8F6",
+  "username": "zenkun",
+  "email": "zen@example.com",
+  "phone": "+6281234567890",
+
+  "status": "active",
+  "role": "customer",
+
+  "profile": {
+    "firstName": "Zen",
+    "lastName": "Kun",
+    "fullName": "Zen Kun",
+    "gender": "male",
+    "birthday": "2001-05-21",
+    "avatar": "https://cdn.example.com/avatar/zen.jpg",
+    "bio": null
+  },
+
+  "membership": {
+    "level": "gold",
+    "points": 1350,
+    "totalSpent": 5500000,
+    "joinedAt": "2024-01-15T09:20:00Z"
+  },
+
+  "security": {
+    "emailVerified": true,
+    "phoneVerified": true,
+    "twoFactorEnabled": false,
+    "lastLogin": "2026-07-03T08:15:20Z",
+    "loginProvider": "google"
+  },
+
+  "preferences": {
+    "language": "id",
+    "currency": "IDR",
+    "newsletter": true,
+    "marketingEmail": false,
+    "darkMode": false
+  },
+
+  "statistics": {
+    "totalOrders": 42,
+    "completedOrders": 40,
+    "canceledOrders": 2,
+    "wishlistCount": 18,
+    "reviewCount": 12
+  },
+  
+  "metadata": {
+    "createdAt": "2024-01-15T09:20:00Z",
+    "updatedAt": "2026-07-03T08:15:20Z",
+    "deletedAt": null
+  }
+}

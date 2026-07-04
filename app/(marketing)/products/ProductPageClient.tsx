@@ -2,7 +2,7 @@
 
 import { ProductGrid } from '@/features/products';
 import { useDebounce } from '@/hooks/useDebounce';
-import { MobileFilter } from '@/components/common/MobileFilter';
+import { MobileFilter } from '@/features/filters/components/MobileFilter';
 import { Badge, Button } from '@/components/ui';
 import { ProductFilter } from '@/features/filters';
 import { useSearchParams } from 'next/navigation';

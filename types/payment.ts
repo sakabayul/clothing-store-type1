@@ -1,4 +1,3 @@
-// types/payment.ts
 export type PaymentType = 'CREDIT_CARD' | 'E_WALLET' | 'BANK_TRANSFER';
 
 export interface SavedPayment {

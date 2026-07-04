@@ -1,9 +1,7 @@
-'use client';
-
 import React from 'react';
-import Link from 'next/link';
 
-import { Header } from '@/components/layout';
+import { Toaster } from '@/components/ui';
+import { Header, FooterDashboard } from '@/components/layout';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -22,17 +20,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       </div>
 
       {/* MINIMALIST FOOTER KHUSUS DASHBOARD */}
-      <footer className="w-full border-t border-border/60 bg-card py-6">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-light">
-          <p>© {new Date().getFullYear()} ZoraStudio. Hak Cipta Dilindungi.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/info?tab=terms" className="hover:text-foreground transition-colors">Syarat & Ketentuan</Link>
-            <Link href="/info?tab=privacy" className="hover:text-foreground transition-colors">Kebijakan Privasi</Link>
-            <Link href="/contact" className="hover:text-foreground transition-colors">Bantuan</Link>
-          </div>
-        </div>
-      </footer>
-
+      <FooterDashboard />
+      
+      {/* TOASTER untuk menampilkan pesan sukses / error */}
+      <Toaster position="top-center" richColors />
     </div>
   );
 }

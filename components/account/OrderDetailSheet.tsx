@@ -25,6 +25,7 @@ import {
   XCircle
 } from 'lucide-react';
 import { Order, OrderStatus } from '@/types/order';
+import { toast } from 'sonner';
 
 interface OrderDetailSheetProps {
   order: Order;
@@ -59,6 +60,7 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
   // Fitur Salin No Resi / Invoice Instan
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
+    toast.success('Berhasil copy to clipboard.');
     // Anda bisa menyambungkannya dengan Shadcn toast() jika sudah dipasang
   };
 
@@ -72,13 +74,13 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
       {/* Tombol pemicu yang fleksibel dari komponen induk */}
       <SheetTrigger asChild>
         {triggerButton || (
-          <Button variant="outline" size="sm" className="h-9 rounded-xl text-xs font-semibold border-border text-muted-foreground hover:text-foreground">
+          <Button variant="outline" size="sm" className="h-9 text-xs font-semibold border-border text-muted-foreground hover:text-foreground">
             Detail Pesanan
           </Button>
         )}
       </SheetTrigger>
 
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto no-scrollbar rounded-l-2xl border-l border-border/60 bg-card p-6 text-foreground">
+      <SheetContent className="w-full sm:max-w-lg overflow-y-auto no-scrollbar rounded-l-xl border-l border-border/60 bg-card p-6 text-foreground">
         <SheetHeader className="space-y-1 text-left">
           <div className="flex items-center gap-2 text-xs text-muted-foreground font-light">
             <Receipt className="h-3.5 w-3.5" />
@@ -95,10 +97,10 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
         <div className="mt-6 space-y-6">
           
           {/* 1. STATUS & NO INVOICE BOX */}
-          <div className="p-4 bg-muted/30 border border-border/50 rounded-xl space-y-3">
+          <div className="p-4 bg-muted/30 border border-border/50 rounded-lg space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs text-muted-foreground font-light">Status Pesanan</span>
-              <Badge variant="outline" className={`font-semibold text-[10px] uppercase tracking-wider py-1 px-2.5 rounded-lg ${statusInfo.className}`}>
+              <Badge variant="outline" className={`font-semibold text-[10px] uppercase tracking-wider py-1 px-2.5 ${statusInfo.className}`}>
                 <StatusIcon className="h-3 w-3 mr-1 shrink-0" />
                 {statusInfo.text}
               </Badge>
@@ -123,8 +125,8 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
             </h3>
             <div className="space-y-3">
               {order.items.map((item) => (
-                <div key={item.id} className="flex gap-4 p-3 rounded-xl border border-border/40 bg-background/50">
-                  <div className="relative h-14 w-14 rounded-lg overflow-hidden border border-border/60 bg-muted shrink-0">
+                <div key={item.id} className="flex gap-4 p-3 rounded-lg border border-border/40 bg-background/50">
+                  <div className="relative h-14 w-14 rounded-md overflow-hidden border border-border/60 bg-muted shrink-0">
                     <Image src={item.image} alt={item.name} fill className="object-cover" sizes="56px" />
                   </div>
                   <div className="min-w-0 flex-1 space-y-0.5">

@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { Voucher, VoucherType } from '@/types/voucher';
 import { Badge, Button, Card, CardContent, Tabs, TabsList, TabsTrigger, Input } from '@/components/ui';
 import { Ticket, Truck, Percent, Coins, Calendar, Copy, Check, Search, AlertCircle } from 'lucide-react';
+import { toast } from 'sonner';
 
 const DUMMY_VOUCHERS: Voucher[] = [
   {
@@ -93,7 +94,10 @@ export function VoucherContent() {
   const handleCopyCode = (id: string, code: string) => {
     navigator.clipboard.writeText(code);
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1500);
+    setTimeout(() => {
+      setCopiedId(null)
+      toast.success('Berhasil Simpan Voucher.');
+    }, 1500);
   };
 
   // 💥 FILTER ENGINE: Menghitung status kedaluwarsa secara real-time
@@ -111,34 +115,34 @@ export function VoucherContent() {
   }, [vouchers, activeTab]);
 
   return (
-    <div className="space-y-6 text-foreground bg-background">
+    <div className="space-y-6 text-foreground">
       
       {/* Header Halaman */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-border/60">
         <div className="space-y-0.5">
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Voucher Saya</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground font-light">
+          <p className="text-xs sm:text-sm text-foreground">
             Gunakan voucher keuntungan ganda untuk menghemat total tagihan belanja fashion Anda.
           </p>
         </div>
       </div>
 
       {/* BOX FORM KLAIM VOUCHER MANUAL */}
-      <Card className="border border-border/60 rounded-2xl bg-card shadow-xs">
+      <Card className="border border-border/60 bg-card shadow-xs">
         <CardContent className="p-4 sm:p-5 space-y-3">
-          <label htmlFor="claim-code" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Punya Kode Voucher Khusus?</label>
+          <label htmlFor="claim-code" className="text-xs font-bold uppercase tracking-wide text-foreground">Punya Kode Voucher Khusus?</label>
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input 
                 id="claim-code"
-                placeholder="Masukkan kode promo (Contoh: ZORASUMMER)" 
+                placeholder="Masukkan kode promo (Contoh: DWSSUMMER)" 
                 value={claimCode}
                 onChange={(e) => setClaimCode(e.target.value.toUpperCase())}
-                className="pl-10 h-11 rounded-xl border-border/80 text-sm uppercase font-mono tracking-wider focus-visible:ring-primary/20"
+                className="pl-10 h-11 border-border/80 text-sm uppercase font-mono tracking-wider focus-visible:ring-primary/20"
               />
             </div>
-            <Button size="sm" className="h-11 px-5 rounded-xl font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm shrink-0">
+            <Button size="sm" className="h-11 px-5 font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm shrink-0">
               Klaim
             </Button>
           </div>
@@ -147,16 +151,16 @@ export function VoucherContent() {
 
       {/* FILTER TABS */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid grid-cols-3 bg-muted/60 p-1 rounded-xl w-full sm:w-[380px] h-10">
-          <TabsTrigger value="available" className="text-xs font-semibold rounded-lg">Tersedia</TabsTrigger>
-          <TabsTrigger value="used" className="text-xs font-semibold rounded-lg">Terpakai</TabsTrigger>
-          <TabsTrigger value="expired" className="text-xs font-semibold rounded-lg">Kedaluwarsa</TabsTrigger>
+        <TabsList className="w-full sm:w-[380px] px-2 py-6">
+          <TabsTrigger value="available" className="text-xs font-semibold p-4">Tersedia</TabsTrigger>
+          <TabsTrigger value="used" className="text-xs font-semibold p-4">Terpakai</TabsTrigger>
+          <TabsTrigger value="expired" className="text-xs font-semibold p-4">Kedaluwarsa</TabsTrigger>
         </TabsList>
       </Tabs>
 
       {/* RENDER LIST KARTU VOUCHER (Desain Kupon Sobek Kuping) */}
       {filteredVouchers.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-border/80 rounded-2xl bg-muted/10">
+        <div className="text-center py-16 border border-dashed border-border/80 rounded-xl bg-muted">
           <Ticket className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
           <p className="text-sm font-medium text-muted-foreground">Tidak ada voucher dalam kategori ini.</p>
         </div>
@@ -170,7 +174,7 @@ export function VoucherContent() {
             return (
               <Card 
                 key={voucher.id} 
-                className={`border rounded-2xl overflow-hidden bg-card flex transition-all relative ${
+                className={`border overflow-hidden bg-card flex transition-all relative ${
                   isInactive ? 'opacity-60 saturate-50 border-border/40' : 'border-border/60 hover:border-border/100 shadow-xs'
                 }`}
               >
@@ -193,13 +197,13 @@ export function VoucherContent() {
                 <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
                   <div className="space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-extrabold text-sm sm:text-base tracking-tight text-foreground truncate max-w-[150px] sm:max-w-[180px]">
+                      <h3 className="font-extrabold text-sm sm:text-base tracking-tight text-foreground truncate max-w-[150px] sm:max-w-[300px]">
                         {voucher.title}
                       </h3>
                       {!isInactive && (
                         <button 
                           onClick={() => handleCopyCode(voucher.id, voucher.code)}
-                          className="text-[10px] font-mono font-bold bg-muted hover:bg-muted/80 text-muted-foreground border border-border/80 px-2 py-0.5 rounded flex items-center gap-1 transition-colors group shrink-0"
+                          className="cursor-pointer text-[10px] font-mono font-bold bg-muted hover:bg-muted/80 text-muted-foreground border border-border/80 px-2 py-0.5 rounded flex items-center gap-1 transition-colors group shrink-0"
                         >
                           {copiedId === voucher.id ? (
                             <>
@@ -208,21 +212,21 @@ export function VoucherContent() {
                             </>
                           ) : (
                             <>
-                              <Copy className="h-2.5 w-2.5 text-muted-foreground/80 group-hover:text-foreground" />
+                              <Copy className="h-2.5 w-2.5 text-foreground group-hover:text-foreground" />
                               <span>{voucher.code}</span>
                             </>
                           )}
                         </button>
                       )}
                     </div>
-                    <p className="text-xs text-muted-foreground font-light line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-foreground line-clamp-2 leading-relaxed">
                       {voucher.description}
                     </p>
                   </div>
 
                   {/* SISI BAWAH KARTU: Tanda Proteksi Minimum Pembelian & Tanggal */}
                   <div className="pt-3 border-t border-border/40 flex flex-wrap items-center justify-between gap-2 text-[10px]">
-                    <div className="text-muted-foreground font-light space-y-0.5">
+                    <div className="text-primary font-light space-y-0.5">
                       <p>Min. Belanja: <span className="font-bold text-foreground">{formatIDR(voucher.minSpend)}</span></p>
                       {voucher.maxDiscount && (
                         <p>Maks. Potongan: <span className="font-bold text-foreground">{formatIDR(voucher.maxDiscount)}</span></p>
@@ -230,7 +234,7 @@ export function VoucherContent() {
                     </div>
                     
                     {/* Badge Kadaluwarsa */}
-                    <div className="flex items-center gap-1 text-muted-foreground font-medium">
+                    <div className="flex items-center gap-1 text-primary font-medium">
                       <Calendar className="h-3 w-3" />
                       <span>
                         {new Date(voucher.expiredAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: '2-digit' })}

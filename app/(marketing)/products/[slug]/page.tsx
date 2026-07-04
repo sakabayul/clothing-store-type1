@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProductDetailClient } from '@/components/product-detail/ProductDetailClient';
-import { getProductBySlug, getProductsByCategories } from '@/service/product.service';
+import { getProductBySlug, getProductsByCategories } from '@/services/product.service';
 
 type Props = {
   params: Promise<{ slug: string }>;

@@ -1,9 +1,8 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import { User, ShoppingBag, MapPin, CreditCard, Ticket, LogOut, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui';
 
 interface AccountSidebarProps {
   currentMenu: 'profile' | 'orders' | 'addresses' | 'payments' | 'vouchers';
@@ -23,7 +22,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
       {/* =========================================================================
           1. VERSION MOBILE & TABLET (Tampilan Bawah / Bottom Grid Navigation - < lg)
           ========================================================================= */}
-      <div className="block lg:hidden w-full bg-card border border-border/60 rounded-2xl p-3 shadow-xs mb-4">
+      <div className="block lg:hidden w-full bg-card border border-border/60 rounded-lg p-3 shadow-xs mb-4">
         {/* Grid Menu untuk Akurasi Jempol */}
         <nav className="grid grid-cols-5 gap-1">
           {menuItems.map((item) => {
@@ -34,7 +33,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`flex flex-col items-center justify-center pt-2.5 pb-2 px-1 rounded-xl transition-all duration-200 text-center ${
+                className={`flex flex-col items-center justify-center pt-2.5 pb-2 px-1 rounded-md transition-all duration-200 text-center ${
                   isActive
                     ? 'bg-primary !text-primary-foreground shadow-xs'
                     : 'text-muted-foreground hover:bg-muted/80 hover:text-foreground'
@@ -54,9 +53,9 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
       {/* =========================================================================
           2. VERSION DESKTOP (Tampilan Sidebar Klasik Profesional - >= lg)
           ========================================================================= */}
-      <div className="hidden lg:block w-full bg-card border border-border/60 p-4 rounded-2xl shadow-xs sticky top-24">
-        <div className="px-3.5 py-2 text-[10px] font-black uppercase tracking-wider text-muted-foreground/60">
-          Dashboard Pembeli
+      <div className="hidden lg:block w-full bg-card border border-border/60 p-4 rounded-lg shadow-xs sticky top-24">
+        <div className="px-3.5 py-2 text-sm font-black uppercase tracking-wider text-foreground">
+          Dashboard
         </div>
         
         <nav className="mt-2 space-y-1">
@@ -68,7 +67,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold tracking-tight transition-all group ${
+                className={`flex items-center justify-between px-3.5 py-3 rounded-md text-sm font-semibold tracking-tight transition-all group ${
                   isActive
                     ? 'bg-primary !text-primary-foreground shadow-sm shadow-primary/10'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -90,7 +89,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
           <Button
             variant="ghost"
             type="button"
-            className="w-full flex items-center justify-start gap-3 h-11 px-3.5 rounded-xl text-xs font-semibold text-destructive hover:text-destructive hover:bg-destructive/5 transition-all"
+            className="w-full flex items-center justify-start gap-3 h-11 px-3.5 rounded-md text-xs font-semibold text-destructive hover:text-destructive hover:bg-destructive/5 transition-all"
           >
             <LogOut className="h-4 w-4 shrink-0" />
             <span>Keluar Akun</span>

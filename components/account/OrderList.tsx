@@ -117,11 +117,11 @@ export function OrderList() {
       {/* FILTER CONTROL PANEL */}
       <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full md:w-auto">
-          <TabsList className="grid grid-cols-4 bg-muted/60 p-1 rounded-xl w-full md:w-[480px] h-10">
-            <TabsTrigger value="all" className="text-xs font-semibold rounded-lg">Semua</TabsTrigger>
-            <TabsTrigger value="ongoing" className="text-xs font-semibold rounded-lg">Berjalan</TabsTrigger>
-            <TabsTrigger value="completed" className="text-xs font-semibold rounded-lg">Selesai</TabsTrigger>
-            <TabsTrigger value="cancelled" className="text-xs font-semibold rounded-lg">Batal</TabsTrigger>
+          <TabsList className="bg-muted w-full md:w-[480px] px-2 py-6">
+            <TabsTrigger value="all" className="text-xs font-semibold p-4">Semua</TabsTrigger>
+            <TabsTrigger value="ongoing" className="text-xs font-semibold p-4">Berjalan</TabsTrigger>
+            <TabsTrigger value="completed" className="text-xs font-semibold p-4">Selesai</TabsTrigger>
+            <TabsTrigger value="cancelled" className="text-xs font-semibold p-4">Batal</TabsTrigger>
           </TabsList>
         </Tabs>
 
@@ -132,14 +132,14 @@ export function OrderList() {
             placeholder="Cari nomor invoice / produk..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 h-10 rounded-xl border-border/80 text-xs focus-visible:ring-primary/20"
+            className="pl-10 h-10 border-border/80 text-xs focus-visible:ring-primary/20"
           />
         </div>
       </div>
 
       {/* RENDER KARTU PESANAN */}
       {filteredOrders.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-border/80 rounded-2xl bg-muted/10">
+        <div className="text-center py-16 border border-dashed border-border/80 rounded-lg bg-muted">
           <Package className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
           <p className="text-sm font-medium text-muted-foreground">Tidak ada riwayat transaksi yang cocok.</p>
         </div>
@@ -152,7 +152,7 @@ export function OrderList() {
             const extraItemsCount = order.items.length - 1;
 
             return (
-              <Card key={order.id} className="border border-border/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 bg-card">
+              <Card key={order.id} className="border border-border/60 overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 bg-card">
                 <CardContent className="p-0">
                   
                   {/* Card Header */}
@@ -165,7 +165,7 @@ export function OrderList() {
                     </div>
                     
                     {/* Status Badge */}
-                    <Badge variant="outline" className={`font-semibold text-[10px] uppercase tracking-wider py-1 px-2.5 rounded-lg ${statusConfig.className}`}>
+                    <Badge variant="outline" className={`font-semibold text-[10px] uppercase tracking-wider py-1 px-2.5 ${statusConfig.className}`}>
                       <StatusIcon className="h-3 w-3 mr-1 shrink-0" />
                       {statusConfig.text}
                     </Badge>
@@ -174,7 +174,7 @@ export function OrderList() {
                   {/* Card Body - Main Item Preview */}
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-4">
-                      <div className="relative h-16 w-16 rounded-xl overflow-hidden border border-border/60 bg-muted shrink-0">
+                      <div className="relative h-16 w-16 rounded-lg overflow-hidden border border-border/60 bg-muted shrink-0">
                         <Image 
                           src={firstItem.image} 
                           alt={firstItem.name} 
@@ -228,12 +228,12 @@ export function OrderList() {
                       <OrderDetailSheet 
                         order={order} 
                         triggerButton={
-                          <Button variant="outline" size="sm" className="h-9 rounded-xl text-xs font-semibold border-border text-muted-foreground hover:text-foreground w-1/2 sm:w-auto">
+                          <Button variant="outline" size="sm" className="h-9 text-xs font-semibold border-border text-foreground hover:text-foreground w-1/2 sm:w-auto">
                             Detail Pesanan
                           </Button>
                         }
                       />
-                      <Button size="sm" className="h-9 rounded-xl text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm w-1/2 sm:w-auto">
+                      <Button size="sm" className="h-9 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm w-1/2 sm:w-auto">
                         Beli Lagi
                       </Button>
                     </div>

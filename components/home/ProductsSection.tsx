@@ -44,7 +44,7 @@ export const ProductsSection = () => {
           </div>
 
           {/* Product Grid Renderer */}
-          <ProductGrid products={products} isLoading={isLoading} />
+          <ProductGrid products={products} isLoading={isLoading} lengthSkeletons={8} />
         </div>
       </section>
   );

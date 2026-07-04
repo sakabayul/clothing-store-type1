@@ -1,9 +1,8 @@
-// types/voucher.ts
 export type VoucherType = 'DISCOUNT' | 'FREE_SHIPPING' | 'CASHBACK';
 
 export interface Voucher {
   id: string;
-  code: string; // Kode unik untuk klaim manual (misal: "ZORASUMMER")
+  code: string; // Kode unik untuk klaim manual (misal: "DWSSUMMER")
   title: string;
   description: string;
   type: VoucherType;

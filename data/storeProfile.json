@@ -1,0 +1,86 @@
+{
+  "id": "store_01JYJXPK9M6TR0",
+  "name": "DWS Fashion",
+  "slug": "dws-fashion",
+  "description": "Toko busana yang khusus menjual pakaian premium untuk pria dan wanita. Menyediakan koleksi pakaian fashion terkini dengan kualitas premium dan harga yang tetap terjangkau.",
+  
+  "logo": {
+    "url": "https://cdn.example.com/logo.png",
+    "alt": "DWS Fashion Logo"
+  },
+  "favicon": {
+    "url": "https://cdn.example.com/favicon.ico",
+    "alt": "DWS Favicon"
+  },
+  "coverImage": {
+    "url": "https://cdn.example.com/banner.jpg",
+    "alt": "Store Banner"
+  },
+
+  "contact": {
+    "email": "support@dwsfashion.com",
+    "phone": "+62-812-3456-7890",
+    "whatsapp": "+62-812-3456-7890",
+    "website": "https://dwsfashion.com",
+    "customerServiceHours": "08:00 - 20:00 WIB"
+  },
+
+  "address": {
+    "province": "Jawa Barat",
+    "city": "Bandung",
+    "district": "Coblong",
+    "subDistrict": "Dago",
+    "postalCode": "40135",
+    "address": "Jl. Ir. H. Juanda No. 100",
+    "latitude": -6.889,
+    "longitude": 107.610
+  },
+
+  "business": {
+    "ownerName": "Saka Bayu",
+    "companyName": "DWS Studio Indonesia",
+    "taxId": "12.345.678.9-123.000",
+    "businessLicense": "NIB123456789",
+    "establishedYear": 2024
+  },
+
+  "socialMedia": {
+    "instagram": "https://instagram.com",
+    "facebook": "https://facebook.com",
+    "tiktok": "https://tiktok.com",
+    "youtube": null,
+    "twitter": null
+  },
+
+  "seo": {
+    "metaTitle": "DWS Fashion | Premium Clothing Store",
+    "metaDescription": "Belanja pakaian premium pria dan wanita dengan kualitas terbaik.",
+    "keywords": [
+      "fashion",
+      "baju",
+      "kaos",
+      "hoodie",
+      "celana"
+    ],
+    "ogImage": "https://cdn.example.com/og-image.jpg"
+  },
+
+  "settings": {
+    "currency": "IDR",
+    "timezone": "Asia/Jakarta",
+    "language": "id",
+    "maintenanceMode": false,
+    "allowGuestCheckout": true,
+    "allowWishlist": true,
+    "allowReview": true,
+    "showOutOfStock": false,
+    "minimumOrderAmount": 0,
+    "freeShippingMinimum": 250000
+  },
+
+  "metadata": {
+    "createdAt": "2026-07-03T10:00:00Z",
+    "updatedAt": "2026-07-03T10:00:00Z",
+    "deletedAt": null
+  }
+}
