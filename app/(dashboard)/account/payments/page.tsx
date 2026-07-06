@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PaymentMethodsContent } from '@/components/account/PaymentMethodsContent';
+import { PaymentMethodsContent } from '@/components/account/payment/PaymentMethodsContent';
 
 import MainContent from '@/components/common/MainContent';
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AddressBookContent } from '@/components/account/AddressBookContent';
+import { AddressBookContent } from '@/components/account/address/AddressBookContent';
 
 import MainContent from '@/components/common/MainContent';
 

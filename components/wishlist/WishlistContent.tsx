@@ -1,19 +1,18 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+
 import { ProductGrid } from '@/features/products';
+import { Badge, Button } from '@/components/ui';
+import { WishlistFilter } from './WishlistFilter';
 import { useProductsByIds } from '@/hooks/useProducts';
 import { useWishlistStore } from '@/stores';
+import { useState, useMemo } from 'react';
 import { Heart, ShoppingBag, HeartOff } from 'lucide-react';
-import { WishlistFilter } from './WishlistFilter';
 
 export function WishlistContent() {
   const { items: wishlistIds } = useWishlistStore();
   const { data: allWishlistProducts = [], isLoading } = useProductsByIds(wishlistIds);
-  console.log("wishlistIds:", wishlistIds)
 
   // State filter internal (tidak perlu merusak URL params)
   const [gender, setGender] = useState('all');
@@ -81,7 +80,7 @@ export function WishlistContent() {
 
         {/* PRODUCT SECTION */}
         <main className="flex-1 min-w-0 w-full space-y-6">
-          <div className="flex items-center gap-3 pb-5 border-b border-border/60">
+          <div className="flex items-center gap-3 pb-5 border-b border-border">
             <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-destructive/10 text-destructive border border-destructive/10">
               <Heart className="h-5 w-5 fill-current" />
             </div>

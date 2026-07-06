@@ -55,7 +55,7 @@ export function AccountSidebar() {
           ========================================================================= */}
       <div className="hidden lg:block w-full bg-card border border-border/60 p-4 rounded-lg shadow-sm sticky top-24">
         <div className="px-3.5 py-2 text-sm font-black uppercase tracking-wider text-foreground">
-          Dashboard
+          Informasi
         </div>
         
         <nav className="mt-2 space-y-1">

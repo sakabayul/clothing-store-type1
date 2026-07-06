@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ProfilePage() {
   return (
     <MainContent>
-      <div className="space-y-0.5 pb-6 border-b border-border/60">
+      <div className="space-y-0.5 pb-6 border-b border-border">
         <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Informasi Akun</h1>
         <p className="text-xs sm:text-sm text-foreground">
           Perbarui data personal, alamat email, dan pengaturan keamanan password Anda di sini.

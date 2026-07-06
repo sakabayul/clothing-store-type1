@@ -147,7 +147,7 @@ export function ProductTabs({
             <div className="lg:col-span-7 border border-border/80 rounded-xl bg-card shadow-sm overflow-hidden">
               <Table>
                 <TableHeader className="bg-muted/50">
-                  <TableRow className="border-b border-border/80">
+                  <TableRow className="border-b border-border">
                     <TableHead className="font-bold text-center w-14 text-foreground text-xs uppercase tracking-wider">Size</TableHead>
                     <TableHead className="font-bold text-center text-foreground text-xs">Length From Shoulder</TableHead>
                     <TableHead className="font-bold text-center text-foreground text-xs">Chest</TableHead>
@@ -159,7 +159,7 @@ export function ProductTabs({
                 </TableHeader>
                 <TableBody>
                   {sizeGuideData.map((row) => (
-                    <TableRow key={row.size} className="border-b border-border/40 text-center hover:bg-muted/30">
+                    <TableRow key={row.size} className="border-b border-border text-center hover:bg-muted/30">
                       <TableCell className="font-bold text-primary text-sm bg-muted/20">{row.size}</TableCell>
                       <TableCell className="text-sm">{row.lengthFromShoulder} cm</TableCell>
                       <TableCell className="text-sm">{row.chest} cm</TableCell>

@@ -45,7 +45,7 @@ export default function CartPage() {
     <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
       
       {/* Page Header Title */}
-      <div className="flex items-center gap-3 mb-8 pb-4 border-b border-border/60">
+      <div className="flex items-center gap-3 mb-8 pb-4 border-b border-border">
         <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-primary/10 text-primary border border-primary/10">
           <ShoppingCart className="h-5 w-5" />
         </div>

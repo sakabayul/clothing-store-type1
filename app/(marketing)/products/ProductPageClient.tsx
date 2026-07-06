@@ -57,7 +57,7 @@ function ProductPageClientInner() {
         {/* 2. MAIN APP CONTENT AREA */}
         <main className="flex-1 min-w-0 w-full space-y-6">
           {/* Page Header Title */}
-          <div className="flex items-center gap-3 pb-5 border-b border-border/60">
+          <div className="flex items-center gap-3 pb-5 border-b border-border">
             <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary border border-destructive/10">
               <Sparkles className="h-5 w-5 fill-current" />
             </div>

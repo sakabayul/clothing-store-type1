@@ -14,7 +14,7 @@ export const DiscountSection = () => {
     <section>
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
         {/* Section Header: UI Kontemporer dengan Akselerasi Tindakan */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-border/60">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-border">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-destructive font-semibold text-sm tracking-wider uppercase">
               <Percent className="h-4 w-4 animate-bounce" />

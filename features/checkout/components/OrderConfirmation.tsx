@@ -1,28 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
 import Link from 'next/link';
+
 import { 
-  CheckCircle2, 
-  Calendar, 
-  Hash, 
-  Wallet, 
-  AlertTriangle, 
-  Copy, 
-  Check, 
-  ShoppingBag, 
-  Home, 
-  Truck, 
-  MapPin, 
-  Receipt 
+  CheckCircle2, Calendar, Hash, Wallet, AlertTriangle, 
+  Copy, Check, ShoppingBag, Home, Truck, MapPin, Receipt 
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
-import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { formatPrice, formatDate } from '@/utils';
+import {
+  Alert, AlertDescription, AlertTitle, Badge, Button,
+  Card, CardContent, CardHeader, CardTitle, Separator,
+} from '@/components/ui';
+
+import React, { useState } from 'react';
 import { useCheckoutStore } from '@/stores';
+import { formatPrice, formatDate } from '@/utils';
 
 export const OrderConfirmation: React.FC = () => {
   const { order } = useCheckoutStore();
@@ -145,7 +136,7 @@ export const OrderConfirmation: React.FC = () => {
 
       {/* 5. ORDER SUMMARY & DETAILS CONTAINER */}
       <Card className="border border-border bg-card shadow-sm rounded-2xl">
-        <CardHeader className="p-6 pb-4 border-b border-border/60">
+        <CardHeader className="p-6 pb-4 border-b border-border">
           <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
             <Receipt className="h-4 w-4 text-muted-foreground" />
             Rincian Pembelian

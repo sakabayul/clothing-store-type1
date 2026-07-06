@@ -1,14 +1,12 @@
 'use client';
 
 import React from 'react';
-import { MapPin, ArrowRight, Loader2, User, Phone, Home } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
+
+import type { Address } from '@/models';
 import { addressSchema } from '../schema/checkout.schema';
 import { useCheckoutStore } from '@/stores';
-import type { Address } from '@/models';
+import { Button, Input, Label, Separator } from '@/components/ui';
+import { MapPin, ArrowRight, Loader2, User, Phone, Home } from 'lucide-react';
 
 interface CheckoutAddressFormProps {
   onNext?: () => void;
@@ -78,7 +76,7 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
     <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground max-w-2xl mx-auto">
       
       {/* HEADER SECTION */}
-      <div className="flex items-center gap-2.5 pb-4 border-b border-border/60">
+      <div className="flex items-center gap-2.5 pb-4 border-b border-border">
         <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 text-primary border border-primary/10">
           <MapPin className="h-4 w-4" />
         </div>

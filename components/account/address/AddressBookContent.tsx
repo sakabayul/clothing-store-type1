@@ -73,7 +73,7 @@ export function AddressBookContent() {
   return (
     <div className="space-y-6">
       {/* Header Halaman */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b-2 border-border/60">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-border">
         <div className="space-y-0.5">
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Buku Alamat</h1>
           <p className="text-xs sm:text-sm text-foreground">
@@ -89,7 +89,7 @@ export function AddressBookContent() {
               Tambah Alamat
             </Button>
           </DialogTrigger>
-          <DialogContent className="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar border border-border/60 bg-card p-6 text-foreground">
+          <DialogContent onInteractOutside={(e) => { e.preventDefault() }} className="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar border border-border/60 bg-card p-6 text-foreground">
             <DialogHeader className="text-left space-y-1">
               <DialogTitle className="text-lg font-black tracking-tight uppercase">
                 {editingAddress ? 'Ubah Alamat' : 'Tambah Alamat Baru'}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { VoucherContent } from '@/components/account/VoucherContent';
+import { VoucherContent } from '@/components/account/voucher/VoucherContent';
 
 import MainContent from '@/components/common/MainContent';
 

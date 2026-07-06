@@ -2,21 +2,17 @@
 
 import React from 'react';
 import { 
-  CreditCard, 
-  ArrowLeft, 
-  Loader2, 
-  QrCode, 
-  Building2, 
-  ReceiptText,
-  ShieldCheck 
+  CreditCard, ArrowLeft, Loader2, QrCode, 
+  Building2, ReceiptText, ShieldCheck,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
-import { Separator } from '@/components/ui/separator';
+import {
+  Button, Card, CardContent, CardHeader, CardTitle,
+  RadioGroup, RadioGroupItem, Separator
+} from '@/components/ui';
+
+import type { Order } from '@/models';
 import { generateOrderId, formatPrice } from '@/utils';
 import { useCheckoutStore, useCartStore } from '@/stores';
-import type { Order } from '@/models';
 
 interface CheckoutPaymentFormProps {
   onNext?: () => void;
@@ -79,7 +75,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
     <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground">
       
       {/* 1. SECTION HEADER */}
-      <div className="flex items-center gap-2.5 pb-4 border-b border-border/60">
+      <div className="flex items-center gap-2.5 pb-4 border-b border-border">
         <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 text-primary border border-primary/10">
           <CreditCard className="h-4 w-4" />
         </div>

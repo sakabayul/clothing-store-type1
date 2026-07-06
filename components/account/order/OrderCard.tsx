@@ -37,7 +37,7 @@ export function OrderCard({ order }: OrderCardProps) {
       <CardContent className="p-0">
         
         {/* Atas: Identitas Invoice */}
-        <div className="p-4 bg-muted/70 border-b border-border/50 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="p-4 bg-muted/70 border-b border-border flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-bold text-foreground tracking-tight">{order.invoiceNumber}</span>
             <span className="text-foreground">

@@ -1,14 +1,15 @@
 'use client';
 
 import React from 'react';
-import { Truck, ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardContent } from '@/components/ui';
 import { formatPrice } from '@/utils';
 import { useCheckoutStore } from '@/stores';
+import { Card, CardContent } from '@/components/ui';
 import { useShippingMethods } from '@/hooks';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Truck, ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 
 interface CheckoutShippingFormProps {
   onNext?: () => void;
@@ -36,7 +37,7 @@ export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNe
     <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground">
       
       {/* HEADER JUDUL */}
-      <div className="flex items-center gap-2.5 pb-4 border-b border-border/60">
+      <div className="flex items-center gap-2.5 pb-4 border-b border-border">
         <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 text-primary border border-primary/10">
           <Truck className="h-4 w-4" />
         </div>
