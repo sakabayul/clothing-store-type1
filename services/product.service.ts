@@ -14,9 +14,7 @@ export async function fetchProductsByIds(ids: string[]): Promise<Product[]> {
 
 export async function getProductBySlug(slug:string): Promise<Product | undefined> {
   await delay(300); // Simulate API response time
-  const products =
-    productsData as Product[];
-
+  const products = productsData as Product[];
 
   return products.find(
     product =>

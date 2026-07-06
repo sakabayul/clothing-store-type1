@@ -1,0 +1,50 @@
+[
+  {
+    "id": "addr_1",
+    "userId": "usr_01JAB9TW23R8F6",
+    "label": "Rumah Utama",
+    "receiverName": "Alex Morgan",
+    "phone": "081234567890",
+    "provinceId": "31",
+    "cityId": "3174",
+    "districtId": "317401",
+    "subdistrictId": "3174011001",
+    "postalCode": "12920",
+    "fullAddress": "Apartemen Setiabudi SkyGarden, Tower Sky, Lantai 18, Unit 1805. Jl. Rasuna Said Kav. 62",
+    "notes": "Titip di lobi depan jika tidak ada di tempat",
+    "isDefault": true,
+    "type": "HOME"
+  },
+  {
+    "id": "addr_2",
+    "userId": "usr_01JAB9TW23R8F6",
+    "label": "Kantor Menara Sudirman",
+    "receiverName": "Alex Morgan (GA Dept)",
+    "phone": "081299998888",
+    "provinceId": "31", 
+    "cityId": "3174",  
+    "districtId": "317402",
+    "subdistrictId": "3174021002",
+    "postalCode": "12190",
+    "fullAddress": "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
+    "notes": "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24",
+    "isDefault": false,
+    "type": "OFFICE"
+  },
+  {
+    "id": "addr_3",
+    "userId": "usr_01JAB9TW23R8F7",
+    "label": "Kantor Menara Sudirman",
+    "receiverName": "Alex Morgan (GA Dept)",
+    "phone": "081299998888",
+    "provinceId": "31", 
+    "cityId": "3174",  
+    "districtId": "317402",
+    "subdistrictId": "3174021002",
+    "postalCode": "12190",
+    "fullAddress": "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
+    "notes": "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24",
+    "isDefault": false,
+    "type": "OFFICE"
+  }
+]

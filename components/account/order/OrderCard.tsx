@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 import { formatPrice } from '@/utils';
 import { OrderDetailSheet } from './OrderDetailSheet';
-import { Order, OrderStatus } from '@/types/order';
+import { Order, OrderStatus } from '@/models/order.model';
 import { Badge, Button, Card, CardContent } from '@/components/ui';
 import { Clock, Package, Truck, CheckCircle2, XCircle } from 'lucide-react';
 

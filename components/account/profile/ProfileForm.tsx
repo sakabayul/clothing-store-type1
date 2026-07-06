@@ -1,23 +1,24 @@
-'use client';
-
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/components/ui';
 import { SecurityForm } from './SecurityForm';
+import { getUserProfile } from '@/services/user.service';
 import { PersonalInfoForm } from './PersonalInfoForm';
 import type { PersonalInfoFormValues } from '@/schemas/personal.schema';
 
-const DUMMY_USER_PROFILE: PersonalInfoFormValues = {
-  firstName: "Alex",
-  lastName: "Morgan",
-  email: "alex.morgan@email.com",
-  phone: "081234567890",
-  genderPreference: "men",
-  sizePreference: "l"
-};
+const storeProfile = await getUserProfile();
 
 export function ProfileForm() {
+  const DATA: PersonalInfoFormValues = {
+    firstName: storeProfile.profile.firstName,
+    lastName: storeProfile.profile.lastName,
+    email: storeProfile.email,
+    phone: storeProfile.phone,
+    genderPreference: storeProfile.profile.genderPreference,
+    sizePreference: storeProfile.profile.sizePreference
+  };
+
   return (
     <div className="space-y-8 text-foreground bg-background">
-      <PersonalInfoForm initialData={DUMMY_USER_PROFILE} />
+      <PersonalInfoForm initialData={DATA} />
       <Separator className="bg-border/60" />
       <SecurityForm />
     </div>

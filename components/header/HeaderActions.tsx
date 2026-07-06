@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ShoppingBag, Heart, User } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui';
 import { useWishlistStore, useCartStore } from '@/stores';
 import { useHydrated } from '@/hooks/use-hydrated';
 

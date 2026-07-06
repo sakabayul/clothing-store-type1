@@ -2,67 +2,13 @@
 
 import { toast } from 'sonner';
 import { Ticket } from 'lucide-react';
-import { Voucher } from '@/types/voucher';
 import { VoucherCardItem } from './VoucherCardItem';
 import { VoucherClaimForm } from './VoucherClaimForm';
 import { useState, useMemo } from 'react';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui';
+import { getVoucher } from '@/services/voucher.service';
 
-const vouchers: Voucher[] = [
-  {
-    id: "vouch_1",
-    code: "ZORANEW2026",
-    title: "Diskon Pengguna Baru",
-    description: "Potongan harga khusus untuk koleksi pakaian formal dan gaun pesta.",
-    type: "DISCOUNT",
-    value: 50000,
-    isPercentage: false,
-    minSpend: 250000,
-    expiredAt: "2026-08-31T23:59:59Z",
-    isClaimed: true,
-    isUsed: false
-  },
-  {
-    id: "vouch_2",
-    code: "FREESHIPZORA",
-    title: "Gratis Ongkir Super Hemat",
-    description: "Potongan biaya pengiriman kilat ke seluruh wilayah Indonesia tanpa batas berat.",
-    type: "FREE_SHIPPING",
-    value: 20000,
-    isPercentage: false,
-    minSpend: 150000,
-    expiredAt: "2026-07-25T23:59:59Z",
-    isClaimed: true,
-    isUsed: false
-  },
-  {
-    id: "vouch_3",
-    code: "CASHBACKFEST",
-    title: "Cashback Spesial Gajian 15%",
-    description: "Dapatkan cashback berupa koin loyalitas yang bisa ditukarkan pada pembelian baju berikutnya.",
-    type: "CASHBACK",
-    value: 15,
-    isPercentage: true,
-    minSpend: 500000,
-    maxDiscount: 75000,
-    expiredAt: "2026-07-10T23:59:59Z",
-    isClaimed: true,
-    isUsed: false
-  },
-  {
-    id: "vouch_4",
-    code: "ZORAHOLIDAY",
-    title: "Diskon Kilat Liburan Akhir Pekan",
-    description: "Promo potongan harga seragam kemeja pantai dan aksesoris fashion.",
-    type: "DISCOUNT",
-    value: 100000,
-    isPercentage: false,
-    minSpend: 600000,
-    expiredAt: "2026-06-01T23:59:59Z",
-    isClaimed: true,
-    isUsed: false
-  }
-];
+const vouchers = await getVoucher();
 
 export function VoucherContent() {
   const [activeTab, setActiveTab] = useState<string>('available');

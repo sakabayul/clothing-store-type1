@@ -9,8 +9,8 @@ export const personalInfoSchema = z.object({
     .min(10, { message: 'Nomor telepon minimal 10 digit' })
     .max(15, { message: 'Nomor telepon maksimal 15 digit' })
     .regex(/^[0-9]+$/, { message: 'Nomor telepon hanya boleh berisi angka' }),
-  genderPreference: z.enum(['men', 'women'], 'Silakan pilih preferensi gaya'),
-  sizePreference: z.enum(['s', 'm', 'l', 'xl'], 'Silakan pilih ukuran'),
+  genderPreference: z.enum(['men', 'women', "other"], 'Silakan pilih preferensi gaya'),
+  sizePreference: z.enum(['s', 'm', 'l', 'xl', "xxl"], 'Silakan pilih ukuran'),
 });
 
 // Infer tipe data TypeScript otomatis dari Zod Schema

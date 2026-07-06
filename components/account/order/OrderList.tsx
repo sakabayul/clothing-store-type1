@@ -1,6 +1,6 @@
 'use client';
 
-import { Order } from '@/types/order';
+import { Order } from '@/models/order.model';
 import { OrderCard } from './OrderCard';
 import { OrderEmptyState } from './OrderEmptyState';
 import { useState, useMemo } from 'react';

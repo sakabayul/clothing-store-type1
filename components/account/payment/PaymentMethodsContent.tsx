@@ -10,38 +10,10 @@ import { SavedPayment } from '@/types/payment';
 import { AddPaymentForm } from './AddPaymentForm';
 import { PaymentCardItem } from './PaymentCardItem';
 import { Plus, ShieldCheck } from 'lucide-react';
+import { findPaymentByUserId } from '@/services/user.service';
 
-const INITIAL_PAYMENTS: SavedPayment[] = [
-  {
-    id: "pay_1",
-    type: "CREDIT_CARD",
-    providerName: "Visa",
-    accountNumberMasked: "•••• •••• •••• 8824",
-    accountHolderName: "Alex Morgan",
-    expiryDate: "12/28",
-    isDefault: true,
-    metadata: { cardBrand: "visa" }
-  },
-  {
-    id: "pay_2",
-    type: "CREDIT_CARD",
-    providerName: "Mastercard",
-    accountNumberMasked: "•••• •••• •••• 4311",
-    accountHolderName: "Alex Morgan",
-    expiryDate: "05/29",
-    isDefault: false,
-    metadata: { cardBrand: "mastercard" }
-  },
-  {
-    id: "pay_3",
-    type: "E_WALLET",
-    providerName: "GoPay",
-    accountNumberMasked: "0812 •••• 7890",
-    accountHolderName: "Alex Morgan",
-    isDefault: false,
-    metadata: { walletIconColor: "text-blue-500" }
-  }
-];
+const userId = 'usr_01JAB9TW23R8F6';
+const INITIAL_PAYMENTS = await findPaymentByUserId(userId);
 
 export function PaymentMethodsContent() {
   const [payments, setPayments] = useState<SavedPayment[]>(INITIAL_PAYMENTS);

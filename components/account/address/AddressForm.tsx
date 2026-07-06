@@ -6,7 +6,7 @@ import {
   SelectValue
 } from '@/components/ui';
 
-import { Address } from '@/types/address';
+import { UserAddress } from "@/models/user.model";
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 
@@ -14,7 +14,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { addressFormSchema, type AddressFormValues } from '@/schemas/address.schema';
 
 interface AddressFormProps {
-  initialData: Address | null;
+  initialData: UserAddress | null;
   onSuccess: () => void;
 }
 
@@ -174,14 +174,14 @@ export function AddressForm({ initialData, onSuccess }: AddressFormProps) {
           variant="outline" 
           onClick={onSuccess} 
           disabled={isSubmitting}
-          className="h-11 px-5 text-xs font-semibold text-muted-foreground border-border hover:text-foreground"
+          className="h-11 px-5 !text-xs font-semibold text-foreground border-border hover:text-muted-foreground"
         >
           Batal
         </Button>
         <Button 
           type="submit" 
           disabled={isSubmitting} 
-          className="h-11 px-6 font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
+          className="h-11 px-6 font-bold !text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
         >
           {isSubmitting ? 'Menyimpan...' : 'Simpan Alamat'}
         </Button>

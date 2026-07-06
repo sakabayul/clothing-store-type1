@@ -114,10 +114,10 @@ export async function Footer() {
       {/* 3. BOTTOM SECTION: COPYRIGHT & GATEWAY ICONS */}
       <div className="border-t border-border bg-muted/50 py-6">
         <div className="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-          <p className="text-[11px] text-muted-foreground font-light">
+          <p className="text-[11px] text-foreground">
             &copy; {getYear(storeProfile.metadata.updatedAt) || "2026"} {storeProfile.business.companyName || "Toko Baju Online"}. Hak Cipta Dilindungi.
           </p>
-          <div className="flex items-center gap-2.5 text-muted-foreground/60">
+          <div className="flex items-center gap-2.5 text-foreground">
             <span className="text-[9px] font-bold uppercase tracking-wider mr-1">We Accept:</span>
             <FaCcVisa className="h-4 w-6 transition-colors hover:text-foreground" />
             <FaCcMastercard className="h-4 w-6 transition-colors hover:text-foreground" />

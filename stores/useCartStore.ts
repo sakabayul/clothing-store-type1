@@ -1,8 +1,3 @@
-/**
- * Cart Store
- * Manages cart state using Zustand with localStorage persistence
- */
-
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CartItem, Cart } from '../models';

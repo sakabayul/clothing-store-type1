@@ -6,48 +6,19 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from '@/components/ui';
 
-import { Address } from '@/types/address';
 import { useState } from 'react';
+import { UserAddress } from "@/models/user.model";
 import { AddressForm } from './AddressForm';
 import { Plus, MoreVertical, Edit2, Trash2, Check, Home, Briefcase } from 'lucide-react';
+import { findAddressByUserId } from '@/services/user.service';
 
-const INITIAL_ADDRESSES: Address[] = [
-  {
-    id: "addr_1",
-    label: "Rumah Utama",
-    receiverName: "Alex Morgan",
-    phone: "081234567890",
-    provinceId: "31", // DKI Jakarta
-    cityId: "3174",  // Jakarta Selatan
-    districtId: "317401", // Setiabudi
-    subdistrictId: "3174011001", // Karet
-    postalCode: "12920",
-    fullAddress: "Apartemen Setiabudi SkyGarden, Tower Sky, Lantai 18, Unit 1805. Jl. Rasuna Said Kav. 62",
-    notes: "Titip di lobi depan jika tidak ada di tempat",
-    isDefault: true,
-    type: "HOME"
-  },
-  {
-    id: "addr_2",
-    label: "Kantor Menara Sudirman",
-    receiverName: "Alex Morgan (GA Dept)",
-    phone: "081299998888",
-    provinceId: "31", 
-    cityId: "3174",  
-    districtId: "317402", // Kebayoran Baru
-    subdistrictId: "3174021002", // Senayan
-    postalCode: "12190",
-    fullAddress: "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
-    notes: "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24",
-    isDefault: false,
-    type: "OFFICE"
-  }
-];
+const userId = 'usr_01JAB9TW23R8F6';
+const INITIAL_ADDRESSES = await findAddressByUserId(userId);
 
 export function AddressBookContent() {
-  const [addresses, setAddresses] = useState<Address[]>(INITIAL_ADDRESSES);
+  const [addresses, setAddresses] = useState<UserAddress[]>(INITIAL_ADDRESSES);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingAddress, setEditingAddress] = useState<Address | null>(null);
+  const [editingAddress, setEditingAddress] = useState<UserAddress | null>(null);
 
   const handleSetDefault = (id: string) => {
     setAddresses(prev => prev.map(addr => ({
@@ -60,7 +31,7 @@ export function AddressBookContent() {
     setAddresses(prev => prev.filter(addr => addr.id !== id));
   };
 
-  const handleOpenEdit = (address: Address) => {
+  const handleOpenEdit = (address: UserAddress) => {
     setEditingAddress(address);
     setIsDialogOpen(true);
   };
@@ -112,10 +83,10 @@ export function AddressBookContent() {
           return (
             <Card 
               key={address.id} 
-              className={`py-0 border transition-all relative overflow-hidden bg-card ${
+              className={`py-0 border transition-all relative overflow-hidden bg-card shadow-sm hover:shadow-md ${
                 address.isDefault 
-                  ? 'border-primary shadow-sm ring-1 ring-primary/20' 
-                  : 'border-border/60 shadow-xs hover:border-border'
+                  ? 'border-primary ring-1 ring-primary/20' 
+                  : 'border-border/60 hover:border-border'
               }`}
             >
               <CardContent className="p-5 space-y-4">
@@ -142,7 +113,7 @@ export function AddressBookContent() {
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="border border-border/60 bg-card text-foreground">
+                    <DropdownMenuContent align="end" className="w-full border border-border/60 bg-card text-foreground">
                       <DropdownMenuItem onClick={() => handleOpenEdit(address)} className="text-xs font-semibold gap-2 cursor-pointer focus:bg-muted/60">
                         <Edit2 className="h-3.5 w-3.5 text-muted-foreground" /> Ubah Alamat
                       </DropdownMenuItem>

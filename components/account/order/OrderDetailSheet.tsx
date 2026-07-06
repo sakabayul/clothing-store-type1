@@ -24,7 +24,7 @@ import {
   Clock,
   XCircle
 } from 'lucide-react';
-import { Order, OrderStatus } from '@/types/order';
+import { Order, OrderStatus } from '@/models/order.model';
 import { toast } from 'sonner';
 
 interface OrderDetailSheetProps {

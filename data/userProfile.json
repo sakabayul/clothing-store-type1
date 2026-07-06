@@ -11,9 +11,10 @@
     "firstName": "Zen",
     "lastName": "Kun",
     "fullName": "Zen Kun",
-    "gender": "male",
+    "genderPreference": "men",
+    "sizePreference": "xl",
     "birthday": "2001-05-21",
-    "avatar": "https://cdn.example.com/avatar/zen.jpg",
+    "avatar": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Denim-Jacket-1_rrw0bz",
     "bio": null
   },
 

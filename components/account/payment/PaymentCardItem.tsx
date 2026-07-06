@@ -32,10 +32,10 @@ const renderCardIcon = (payment: SavedPayment) => {
 export function PaymentCardItem({ payment, onSetDefault, onDelete }: PaymentCardItemProps) {
   return (
     <Card 
-      className={`border transition-all overflow-hidden bg-card ${
+      className={`py-0 border transition-all overflow-hidden bg-card shadow-sm hover:shadow-md ${
         payment.isDefault 
-          ? 'border-primary shadow-sm ring-1 ring-primary/20' 
-          : 'border-border/60 shadow-xs hover:border-border'
+          ? 'border-primary ring-1 ring-primary/20' 
+          : 'border-border/60 hover:border-border'
       }`}
     >
       <CardContent className="p-5 flex items-start justify-between gap-4">

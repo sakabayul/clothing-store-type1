@@ -1,8 +1,3 @@
-/**
- * Order Model
- * Defines order and checkout-related types and interfaces
- */
-
 import type { CartItem } from './cart';
 
 export interface Address {

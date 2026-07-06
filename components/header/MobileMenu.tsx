@@ -1,16 +1,13 @@
 import Link from 'next/link';
 
 import {
-  Sheet,
-  SheetTitle,
-  SheetHeader,
-  SheetContent,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
+  Button, Sheet, SheetTitle, SheetHeader,
+  SheetContent, SheetTrigger,
+} from '@/components/ui';
+
+import { getYear } from '@/utils';
 import { NavbarSearch } from '@/features/search';
 import { Menu, ShoppingBag, Heart, Home, Layers } from 'lucide-react';
-import { getYear } from '@/utils';
 
 interface MobileMenuProps {
   profileName: string;

@@ -3,7 +3,7 @@
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { Badge, Card } from '@/components/ui';
-import { Voucher, VoucherType } from '@/types/voucher';
+import { Voucher, VoucherType } from '@/models/voucher.model';
 import { Truck, Percent, Coins, Calendar, Copy, Check, AlertCircle } from 'lucide-react';
 
 interface VoucherCardItemProps {
@@ -53,8 +53,8 @@ export function VoucherCardItem({ voucher, activeTab }: VoucherCardItemProps) {
 
   return (
     <Card 
-      className={`pb-0 border overflow-hidden bg-card flex transition-all relative ${
-        isInactive ? 'opacity-60 saturate-50 border-border/40' : 'border-border/60 hover:border-border/100 shadow-xs'
+      className={`pb-0 border overflow-hidden bg-card flex transition-all relative shadow-sm hover:shadow-md ${
+        isInactive ? 'opacity-60 saturate-50 border-border/40' : 'border-border/60 hover:border-border/100'
       }`}
     >
       {/* SISI KIRI KUPON: Visual Badge Identitas */}

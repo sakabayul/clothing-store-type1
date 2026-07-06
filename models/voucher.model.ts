@@ -10,7 +10,10 @@ export interface Voucher {
   isPercentage: boolean;
   minSpend: number; // Minimum belanja yang dibutuhkan
   maxDiscount?: number; // Batas maksimum potongan (khusus persentase)
+  startAt?: string;
   expiredAt: string; // ISO Date String kedaluwarsa
+  quota?: number;
   isClaimed: boolean; // Menandakan voucher sudah disimpan ke akun user
   isUsed: boolean;
+  isActive?: boolean;
 }
