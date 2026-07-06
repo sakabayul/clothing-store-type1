@@ -1,16 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { Plus, MoreVertical, Edit2, Trash2, Check, Home, Briefcase } from 'lucide-react';
-import { Badge, Button, Card, CardContent, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { AddressForm } from './AddressForm';
+import { 
+  Badge, Button, Card, CardContent, Dialog, DialogContent, 
+  DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from '@/components/ui';
+
 import { Address } from '@/types/address';
+import { useState } from 'react';
+import { AddressForm } from './AddressForm';
+import { Plus, MoreVertical, Edit2, Trash2, Check, Home, Briefcase } from 'lucide-react';
 
 const INITIAL_ADDRESSES: Address[] = [
   {
@@ -74,10 +73,10 @@ export function AddressBookContent() {
   return (
     <div className="space-y-6">
       {/* Header Halaman */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-border/60">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b-2 border-border/60">
         <div className="space-y-0.5">
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Buku Alamat</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground font-light">
+          <p className="text-xs sm:text-sm text-foreground">
             Simpan beberapa alamat alternatif untuk mempermudah pengiriman pesanan baju kerja atau kado Anda.
           </p>
         </div>
@@ -85,17 +84,17 @@ export function AddressBookContent() {
         {/* Dialog Pemicu Tambah Alamat Baru */}
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button onClick={handleOpenAdd} size="sm" className="h-10 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm self-start sm:self-auto">
+            <Button onClick={handleOpenAdd} size="sm" className="h-10 px-4 font-bold !text-xs uppercase tracking-wider bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm self-start sm:self-auto">
               <Plus className="h-4 w-4 mr-2" />
               Tambah Alamat
             </Button>
           </DialogTrigger>
-          <DialogContent className="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar rounded-2xl border border-border/60 bg-card p-6 text-foreground">
+          <DialogContent className="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar border border-border/60 bg-card p-6 text-foreground">
             <DialogHeader className="text-left space-y-1">
               <DialogTitle className="text-lg font-black tracking-tight uppercase">
                 {editingAddress ? 'Ubah Alamat' : 'Tambah Alamat Baru'}
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground font-light">
+              <DialogDescription className="text-xs text-foreground">
                 Pastikan rincian nama jalan, nomor rumah, dan kode pos diisi dengan akurat demi kelancaran kurir logistik.
               </DialogDescription>
             </DialogHeader>
@@ -113,7 +112,7 @@ export function AddressBookContent() {
           return (
             <Card 
               key={address.id} 
-              className={`border rounded-2xl transition-all relative overflow-hidden bg-card ${
+              className={`py-0 border transition-all relative overflow-hidden bg-card ${
                 address.isDefault 
                   ? 'border-primary shadow-sm ring-1 ring-primary/20' 
                   : 'border-border/60 shadow-xs hover:border-border'
@@ -130,7 +129,7 @@ export function AddressBookContent() {
                     )}
                     <span className="font-extrabold text-sm text-foreground tracking-tight">{address.label}</span>
                     {address.isDefault && (
-                      <Badge className="bg-primary/10 text-primary hover:bg-primary/10 border-transparent text-[10px] font-bold rounded-md px-1.5 py-0.5">
+                      <Badge className="bg-primary/10 text-primary hover:bg-primary/10 border-transparent text-[10px] font-bold px-1.5 py-0.5">
                         Utama
                       </Badge>
                     )}
@@ -139,11 +138,11 @@ export function AddressBookContent() {
                   {/* Dropdown Menu Titik Tiga */}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="rounded-xl border border-border/60 bg-card text-foreground">
+                    <DropdownMenuContent align="end" className="border border-border/60 bg-card text-foreground">
                       <DropdownMenuItem onClick={() => handleOpenEdit(address)} className="text-xs font-semibold gap-2 cursor-pointer focus:bg-muted/60">
                         <Edit2 className="h-3.5 w-3.5 text-muted-foreground" /> Ubah Alamat
                       </DropdownMenuItem>
@@ -164,14 +163,14 @@ export function AddressBookContent() {
                 {/* Tengah: Nama Penerima & Info Kontak */}
                 <div className="space-y-1">
                   <p className="text-sm font-bold text-foreground tracking-tight">{address.receiverName}</p>
-                  <p className="text-xs text-muted-foreground font-light">{address.phone}</p>
+                  <p className="text-xs text-foreground">{address.phone}</p>
                 </div>
 
                 {/* Bawah: Deskripsi Alamat Lengkap */}
-                <div className="text-xs space-y-1.5 leading-relaxed text-muted-foreground font-light">
-                  <p className="line-clamp-3">{address.fullAddress}, {address.postalCode}</p>
+                <div className="text-xs space-y-1.5 leading-relaxed text-foreground pr-5">
+                  <p className="truncate">{address.fullAddress}, {address.postalCode}</p>
                   {address.notes && (
-                    <p className="text-[11px] text-amber-600 bg-amber-500/5 border border-amber-500/10 px-2.5 py-1 rounded-lg italic">
+                    <p className="text-[11px] text-amber-600 bg-amber-500/5 border border-amber-500/10 px-2.5 py-1 rounded-lg italic truncate">
                       Catatan: {address.notes}
                     </p>
                   )}

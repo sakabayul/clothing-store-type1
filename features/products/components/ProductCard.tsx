@@ -39,7 +39,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
   return (
     <Link href={`/products/${product.slug}`} className="group block h-full">
-      <Card className="pt-0 gap-3 overflow-hidden flex flex-col h-full border border-border transition-all duration-300 hover:shadow-md hover:border-muted-foreground/30 rounded-xl relative">
+      <Card className="pt-0 gap-3 overflow-hidden flex flex-col h-full border border-border transition-all duration-300 hover:shadow-md hover:border-muted-foreground/30 relative">
         
         {/* Product Image Container */}
         <div className="relative w-full aspect-[4/5] bg-muted overflow-hidden">

@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { User, ShoppingBag, MapPin, CreditCard, Ticket, LogOut, ChevronRight } from 'lucide-react';
+
 import { Button } from '@/components/ui';
+import { usePathname } from 'next/navigation'; 
+import { User, ShoppingBag, MapPin, CreditCard, Ticket, LogOut, ChevronRight } from 'lucide-react';
 
-interface AccountSidebarProps {
-  currentMenu: 'profile' | 'orders' | 'addresses' | 'payments' | 'vouchers';
-}
+export function AccountSidebar() {
+  const pathname = usePathname(); 
 
-export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
   const menuItems = [
     { id: 'profile', name: 'Profil', fullName: 'Info Akun', href: '/account/profile', icon: User },
     { id: 'orders', name: 'Pesanan', fullName: 'Pesanan Saya', href: '/account/orders', icon: ShoppingBag },
@@ -27,7 +27,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
         <nav className="grid grid-cols-5 gap-1">
           {menuItems.map((item) => {
             const Icon = item.icon;
-            const isActive = currentMenu === item.id;
+            const isActive = pathname === item.href;
             
             return (
               <Link
@@ -53,7 +53,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
       {/* =========================================================================
           2. VERSION DESKTOP (Tampilan Sidebar Klasik Profesional - >= lg)
           ========================================================================= */}
-      <div className="hidden lg:block w-full bg-card border border-border/60 p-4 rounded-lg shadow-xs sticky top-24">
+      <div className="hidden lg:block w-full bg-card border border-border/60 p-4 rounded-lg shadow-sm sticky top-24">
         <div className="px-3.5 py-2 text-sm font-black uppercase tracking-wider text-foreground">
           Dashboard
         </div>
@@ -61,7 +61,7 @@ export function AccountSidebar({ currentMenu }: AccountSidebarProps) {
         <nav className="mt-2 space-y-1">
           {menuItems.map((item) => {
             const Icon = item.icon;
-            const isActive = currentMenu === item.id;
+            const isActive = pathname === item.href;
             
             return (
               <Link
