@@ -4,6 +4,7 @@ import { getUserProfile } from '@/services/user.service';
 import { PersonalInfoForm } from './PersonalInfoForm';
 import type { PersonalInfoFormValues } from '@/schemas/personal.schema';
 
+
 const storeProfile = await getUserProfile();
 
 export function ProfileForm() {

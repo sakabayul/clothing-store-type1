@@ -6,6 +6,7 @@ import { Badge, Card } from '@/components/ui';
 import { Voucher, VoucherType } from '@/models/voucher.model';
 import { Truck, Percent, Coins, Calendar, Copy, Check, AlertCircle } from 'lucide-react';
 
+
 interface VoucherCardItemProps {
   voucher: Voucher;
   activeTab: string;

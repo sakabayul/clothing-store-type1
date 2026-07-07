@@ -6,7 +6,7 @@ import { useHydrated } from '@/hooks/use-hydrated';
 import { RecentlyViewed } from './recently-viewed';
 import { ProductRecommendations } from './product-recommendations';
 import { useRouter, usePathname } from 'next/navigation';
-import type { Product, OrderItem } from '@/models';
+import type { Product, CartItem } from '@/models';
 import { Badge, Button, Separator } from '@/components/ui';
 import { useCartStore, useWishlistStore } from '@/stores';
 import { useState, useEffect, useTransition } from 'react';
@@ -87,7 +87,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
       setIsAddingToCart(true);
 
       // 2. Pembuatan Data Payload
-      const cartItem: OrderItem = {
+      const cartItem: CartItem = {
         id: `${product.id}-${selectedColor}-${selectedSize}`, // Rekomendasi: ID Unik kombinasi varian
         productId: product.id,
         name: product.name,

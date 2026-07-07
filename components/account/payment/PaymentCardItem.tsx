@@ -9,6 +9,7 @@ import { SavedPayment } from '@/models/payment.model';
 import { RiVisaLine, RiMastercardLine } from 'react-icons/ri';
 import { CreditCard, MoreVertical, Trash2, Check, Wallet } from 'lucide-react';
 
+
 interface PaymentCardItemProps {
   payment: SavedPayment;
   onSetDefault: (id: string) => void;

@@ -1,23 +1,28 @@
 'use client';
 
 import { 
-  Badge, Button, Card, CardContent, Dialog, DialogContent, 
-  DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+  Badge, Button, Card, CardContent,
+  Dialog, DialogContent, DialogDescription,
+  DialogHeader, DialogTitle, DialogTrigger,
+  DropdownMenu, DropdownMenuContent,
+  DropdownMenuItem, DropdownMenuTrigger,
 } from '@/components/ui';
+import {
+  Plus, MoreVertical, Edit2, Trash2,
+  Check, Home, Briefcase, Loader2
+} from 'lucide-react';
 
-import { useState, useEffect } from 'react';
-import { UserAddress } from "@/models/user.model";
+import { Address } from '@/models/address.model';
 import { AddressForm } from './AddressForm';
-import { Plus, MoreVertical, Edit2, Trash2, Check, Home, Briefcase, Loader2 } from 'lucide-react';
 import { findUserAddresses } from '@/features/checkout/services/checkout.service';
+import { useState, useEffect } from 'react';
 
 export function AddressBookContent() {
   // 1. Inisialisasi state dengan array kosong dan buat state loading
-  const [addresses, setAddresses] = useState<UserAddress[]>([]);
+  const [addresses, setAddresses] = useState<Address[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingAddress, setEditingAddress] = useState<UserAddress | null>(null);
+  const [editingAddress, setEditingAddress] = useState<Address | null>(null);
 
   // 2. Ambil data secara asinkronus di dalam useEffect saat komponen dimuat
   useEffect(() => {
@@ -46,7 +51,7 @@ export function AddressBookContent() {
     setAddresses(prev => prev.filter(addr => addr.id !== id));
   };
 
-  const handleOpenEdit = (address: UserAddress) => {
+  const handleOpenEdit = (address: Address) => {
     setEditingAddress(address);
     setIsDialogOpen(true);
   };

@@ -2,30 +2,20 @@
 
 import React from 'react';
 import Image from 'next/image';
+
+import {
+  Badge, Button, Sheet, SheetContent,
+  SheetDescription, SheetHeader, SheetTitle,
+  SheetTrigger, Separator,
+} from '@/components/ui';
 import { 
-  Sheet, 
-  SheetContent, 
-  SheetDescription, 
-  SheetHeader, 
-  SheetTitle, 
-  SheetTrigger 
-} from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { 
-  Package, 
-  MapPin, 
-  CreditCard, 
-  Receipt, 
-  Truck, 
-  Copy,
-  CheckCircle2,
-  Clock,
-  XCircle
+  Package, MapPin, CreditCard, Receipt,
+  Truck, Copy, CheckCircle2, Clock, XCircle
 } from 'lucide-react';
-import { Order, OrderStatus } from '@/models/order.model';
+
 import { toast } from 'sonner';
+import { Order, OrderStatus } from '@/models/order.model';
+
 
 interface OrderDetailSheetProps {
   order: Order;

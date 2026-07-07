@@ -3,10 +3,10 @@
 import { 
   Button, Label, Input, Textarea, Select, 
   SelectContent, SelectItem, SelectTrigger,
-  SelectValue
+  SelectValue,
 } from '@/components/ui';
 
-import { UserAddress } from "@/models/user.model";
+import { Address } from '@/models/address.model';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 
@@ -14,7 +14,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { addressFormSchema, type AddressFormValues } from '@/schemas/address.schema';
 
 interface AddressFormProps {
-  initialData: UserAddress | null;
+  initialData: Address | null;
   onSuccess: () => void;
 }
 

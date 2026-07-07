@@ -6,6 +6,7 @@ import { Button } from '@/components/ui';
 import { usePathname } from 'next/navigation'; 
 import { User, ShoppingBag, MapPin, CreditCard, Ticket, LogOut, ChevronRight } from 'lucide-react';
 
+
 export function AccountSidebar() {
   const pathname = usePathname(); 
 

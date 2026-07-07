@@ -9,6 +9,7 @@ import { Button, Input, Label } from '@/components/ui';
 import { RiEyeLine, RiEyeOffLine } from 'react-icons/ri';
 import { securitySchema, type SecurityFormValues } from '@/schemas/personal.schema';
 
+
 export function SecurityForm() {
   const [showCurrentPass, setShowCurrentPass] = useState(false);
   const [showNewPass, setShowNewPass] = useState(false);

@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui';
 import { AccountSidebar } from '@/components/account/AccountSidebar';
 import { Header, FooterDashboard } from '@/components/layout';
 
+
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }

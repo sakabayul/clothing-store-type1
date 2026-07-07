@@ -9,8 +9,9 @@ import { useState } from 'react';
 import { SavedPayment } from '@/models/payment.model';
 import { AddPaymentForm } from './AddPaymentForm';
 import { PaymentCardItem } from './PaymentCardItem';
-import { Plus, ShieldCheck } from 'lucide-react';
 import { findUserPayment } from '@/services/payment.service';
+import { Plus, ShieldCheck } from 'lucide-react';
+
 
 const INITIAL_PAYMENTS = await findUserPayment();
 

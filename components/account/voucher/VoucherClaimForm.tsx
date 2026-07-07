@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import React, { useState } from 'react';
 import { Button, Card, CardContent, Input } from '@/components/ui';
 
+
 interface VoucherClaimFormProps {
   onClaim: (code: string) => void;
 }

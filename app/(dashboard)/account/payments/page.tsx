@@ -1,7 +1,8 @@
+import MainContent from '@/components/common/MainContent';
+
 import type { Metadata } from 'next';
 import { PaymentMethodsContent } from '@/components/account/payment/PaymentMethodsContent';
 
-import MainContent from '@/components/common/MainContent';
 
 export const metadata: Metadata = {
   title: 'Metode Pembayaran | ZoraStudio',

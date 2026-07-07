@@ -2,11 +2,12 @@
 
 import { toast } from 'sonner';
 import { Ticket } from 'lucide-react';
+import { getVoucher } from '@/services/voucher.service';
 import { VoucherCardItem } from './VoucherCardItem';
 import { VoucherClaimForm } from './VoucherClaimForm';
 import { useState, useMemo } from 'react';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui';
-import { getVoucher } from '@/services/voucher.service';
+
 
 const vouchers = await getVoucher();
 

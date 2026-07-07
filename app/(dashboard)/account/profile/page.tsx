@@ -1,7 +1,8 @@
+import MainContent from '@/components/common/MainContent';
+
 import { ProfileForm } from '@/components/account/profile/ProfileForm';
 import type { Metadata } from 'next';
 
-import MainContent from '@/components/common/MainContent';
 
 export const metadata: Metadata = {
   title: 'Informasi Akun | ZoraStudio',
