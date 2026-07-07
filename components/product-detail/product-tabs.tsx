@@ -56,10 +56,10 @@ export function ProductTabs({
   sizeGuideImage
 }: ProductTabsProps) {
   return (
-    <div className="w-full mt-12 border-t border-border/60 px-2 py-4 sm:px-4 sm:py-6 bg-background rounded-xl">
+    <div className="w-full mt-12 border-t border-border/60 px-2 py-4 sm:px-4 sm:py-6 bg-background rounded-lg">
       <Tabs defaultValue="detail" className="w-full">
         {/* Tab Headers */}
-        <TabsList className="grid w-full max-w-md grid-cols-2 bg-muted/60 p-1 rounded-xl">
+        <TabsList className="grid w-full max-w-md grid-cols-2 bg-muted/60 p-1">
           <TabsTrigger value="detail" className="flex items-center gap-2 font-bold !text-xs uppercase tracking-wider transition-all">
             <FileText className="h-4 w-4" />
             Detail Produk
@@ -85,7 +85,7 @@ export function ProductTabs({
               </div>
 
               {/* Info Proporsi Model */}
-              <div className="p-4 rounded-xl border border-border/50 bg-card shadow-sm space-y-2">
+              <div className="p-4 rounded-lg border border-border/50 bg-card shadow-sm space-y-2">
                 <span className="font-bold uppercase tracking-wider text-foreground block mb-1">Spesifikasi Model:</span>
                 <p>Model mengenakan ukuran: <span className="font-semibold text-foreground">{modelWearingSize}</span></p>
                 <div className="flex gap-4">
@@ -131,7 +131,7 @@ export function ProductTabs({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
             {/* Ilustrasi Visual Baju (Kanan - 5 Kolom) */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center border border-border/60 rounded-xl bg-muted/50">
+            <div className="lg:col-span-5 flex flex-col items-center justify-center border border-border/60 rounded-lg bg-muted/50">
               <div className="relative w-full aspect-square max-w-[560px]">
                 <Image
                   src={sizeGuideImage}
@@ -144,7 +144,7 @@ export function ProductTabs({
             </div>
             
             {/* Tabel Dimensi (Kiri - 7 Kolom) */}
-            <div className="lg:col-span-7 border border-border/80 rounded-xl bg-card shadow-sm overflow-hidden">
+            <div className="lg:col-span-7 border border-border/80 rounded-lg bg-card shadow-sm overflow-hidden">
               <Table>
                 <TableHeader className="bg-muted/50">
                   <TableRow className="border-b border-border">

@@ -8,7 +8,7 @@ export function ReturnsContent() {
         <CardDescription className="text-xs">Kami menjamin kepuasan belanja Anda dengan layanan klaim garansi terstruktur.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 text-sm text-muted-foreground font-light leading-relaxed">
-        <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-4 text-xs text-amber-700 dark:text-amber-500 font-medium">
+        <div className="bg-amber-500/5 border border-amber-500/20 rounded-lg p-4 text-xs text-amber-700 dark:text-amber-500 font-medium">
           ⚠️ Batas maksimal pengajuan klaim adalah 3 hari sejak status paket dinyatakan &quot;Diterima&quot; oleh sistem logistik kurir.
         </div>
         <h4 className="font-bold text-foreground text-xs uppercase tracking-wider pt-2">Syarat & Ketentuan Pengembalian:</h4>

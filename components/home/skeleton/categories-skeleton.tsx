@@ -31,7 +31,7 @@ export function CategoriesSkeleton() {
               key={index} 
               className="w-full shrink-0 basis-[calc(50%-8px)] sm:basis-[calc(33.333%-11px)] md:basis-[calc(25%-12px)] lg:basis-[calc(16.666%-14px)]"
             >
-              <Card className="relative h-44 rounded-xl overflow-hidden border border-border/40 bg-muted-foreground/50 p-4 flex flex-col justify-end">
+              <Card className="relative h-44 overflow-hidden border border-border/40 bg-muted-foreground/50 p-4 flex flex-col justify-end">
                 <Skeleton className="absolute inset-0 h-full w-full rounded-none" />
                 <div className="relative z-10 flex items-center justify-between gap-2 w-full">
                   <Skeleton className="h-4 w-2/3 bg-muted-foreground/40 dark:bg-muted-foreground/40" />

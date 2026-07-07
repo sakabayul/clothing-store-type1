@@ -93,17 +93,17 @@ export interface UserAddress {
   id: string;
   userId: string;
   label: string;
+  type: AddressType;
   receiverName: string;
   phone: string;
-  provinceId: string;
-  cityId: string;
-  districtId: string;
-  subdistrictId: string;
+  province: string;
+  city: string;
+  district: string;
+  subdistrict: string;
   postalCode: string;
   fullAddress: string;
   notes?: string;
   isDefault: boolean;
-  type: AddressType;
 }
 
 export type PaymentType = 'CREDIT_CARD' | 'E_WALLET' | 'BANK_TRANSFER';

@@ -22,7 +22,7 @@ export function SearchSuggestions({
           <div
             key={product.id}
             onClick={() => onSelectProduct(product.name, product.slug)}
-            className="flex items-center justify-between p-2 hover:bg-muted/50 rounded-xl cursor-pointer transition-all border border-transparent hover:border-border"
+            className="flex items-center justify-between p-2 hover:bg-muted/50 cursor-pointer transition-all border border-transparent hover:border-border"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-lg bg-muted border border-border overflow-hidden relative shrink-0">

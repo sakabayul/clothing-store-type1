@@ -25,7 +25,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
       </div>
 
       {/* Harga */}
-      <div className="p-4 rounded-xl border border-border/80 bg-muted/20 flex flex-col gap-1.5">
+      <div className="p-4 rounded-lg border border-border/80 bg-muted/20 flex flex-col gap-1.5">
         <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Harga Terbaik</span>
         <div className="flex items-center gap-3">
           <span className="text-3xl font-extrabold text-foreground tracking-tight">

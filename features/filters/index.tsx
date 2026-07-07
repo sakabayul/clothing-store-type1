@@ -66,7 +66,7 @@ export function ProductFilter() {
   };
 
   return (
-    <div className="space-y-4 p-5 bg-card rounded-2xl border border-border/60">
+    <div className="space-y-4 p-5 bg-card rounded-lg border border-border/60">
       <div className="flex items-center gap-2 pb-1">
         <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
         <h2 className="text-base font-bold tracking-tight text-foreground">Filter Produk</h2>

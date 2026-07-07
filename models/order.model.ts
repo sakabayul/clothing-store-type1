@@ -38,11 +38,10 @@ export interface Order {
     phone: string;
     fullAddress: string;
     postalCode: string;
-    // Menyimpan ID wilayah cadangan untuk kebutuhan audit logistik
-    provinceId: string;
-    cityId: string;
-    districtId: string;
-    subdistrictId: string;
+    province: string;
+    city: string;
+    district: string;
+    subdistrict: string;
     notes?: string;
   };
 

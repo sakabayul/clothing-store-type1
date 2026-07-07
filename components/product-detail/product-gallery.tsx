@@ -34,7 +34,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   return (
     <div className="lg:col-span-5 space-y-4">
       {/* Frame Gambar Utama Menggunakan Shadcn Carousel */}
-      <div className="relative w-full rounded-xl border border-border bg-muted/40 shadow-sm group overflow-hidden">
+      <div className="relative w-full rounded-lg border border-border bg-muted/40 shadow-sm group overflow-hidden">
         
         <Carousel setApi={setApi} opts={{ loop: true }} className="w-full h-full">
           <CarouselContent>
@@ -55,7 +55,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
         {/* Badge Diskon Tetap Melayang di Atas Carousel */}
         {product.discountPrice && (
-          <Badge variant="destructive" className="absolute top-4 left-4 z-10 font-bold px-2.5 py-1 text-sm shadow-md rounded-lg">
+          <Badge variant="destructive" className="absolute top-4 left-4 z-10 font-bold px-2.5 py-1 text-sm shadow-md">
             Potongan {discountPercent}%
           </Badge>
         )}
@@ -69,7 +69,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               key={idx}
               type="button"
               onClick={() => handleThumbnailClick(idx)}
-              className={`h-25 w-25 relative aspect-square rounded-xl overflow-hidden bg-muted/40 border-2 transition-all p-0 ${
+              className={`h-25 w-25 relative aspect-square overflow-hidden bg-muted/40 border-2 transition-all p-0 ${
                 activeImageIndex === idx 
                   ? 'border-primary ring-2 ring-primary/20 ring-offset-1 scale-95 shadow-inner' 
                   : 'border-border/60 hover:border-muted-foreground/30 hover:scale-[1.02]'

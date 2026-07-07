@@ -55,7 +55,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           <div className="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-start z-10 pointer-events-none">
             {/* Discount Badge */}
             {product.discountPrice && (
-              <Badge variant="destructive" className="font-bold text-[14px] px-3 py-4 rounded-md shadow-sm pointer-events-auto">
+              <Badge variant="destructive" className="font-bold text-[14px] px-3 py-4 shadow-sm pointer-events-auto">
                 -{discountPercent}%
               </Badge>
             )}
@@ -85,7 +85,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
                 variant="secondary"
                 size="sm"
                 onClick={handleQuickViewClick}
-                className="shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 font-medium gap-1.5 h-9 px-4 rounded-lg bg-background/95 backdrop-blur-sm"
+                className="shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 font-medium gap-1.5 h-9 px-4 bg-background/95 backdrop-blur-sm"
               >
                 <Eye className="h-4 w-4" />
                 Quick View

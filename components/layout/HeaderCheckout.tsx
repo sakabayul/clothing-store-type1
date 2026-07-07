@@ -15,7 +15,7 @@ export async function HeaderCheckout() {
             variant="ghost" 
             size="sm" 
             asChild 
-            className="rounded-xl text-muted-foreground hover:text-foreground text-xs font-semibold gap-2 h-9"
+            className="text-muted-foreground hover:text-foreground text-xs font-semibold gap-2 h-9"
           >
             <Link href="/cart">
               <ArrowLeft className="h-4 w-4" />
@@ -26,7 +26,7 @@ export async function HeaderCheckout() {
 
           {/* Logo Brand Sentral */}
           <Link href="/" className="flex items-center gap-2 group absolute left-1/2 -translate-x-1/2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <Shirt className="h-4 w-4" />
             </div>
             <span className="font-black text-base tracking-tight uppercase hidden md:inline">
@@ -35,7 +35,7 @@ export async function HeaderCheckout() {
           </Link>
 
           {/* Badge Keamanan (Meningkatkan rasa aman & trust pembeli saat bertransaksi) */}
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/10">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/10">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
             <span className="hidden md:inline">Secure Checkout</span>
           </div>

@@ -146,7 +146,7 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground/80 flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5" /> Informasi Pengiriman
             </h3>
-            <div className="text-xs space-y-2 border border-border/40 p-4 rounded-xl bg-background/30 leading-relaxed">
+            <div className="text-xs space-y-2 border border-border/40 p-4 rounded-lg bg-background/30 leading-relaxed">
               <div className="flex justify-between items-start">
                 <div>
                   <p className="font-bold text-foreground">{order.shippingAddress.receiverName}</p>
@@ -192,7 +192,7 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground/80 flex items-center gap-2">
               <CreditCard className="h-3.5 w-3.5" /> Ringkasan Pembayaran
             </h3>
-            <div className="text-xs space-y-2.5 border border-border/40 p-4 rounded-xl bg-background/30">
+            <div className="text-xs space-y-2.5 border border-border/40 p-4 rounded-lg bg-background/30">
               {/* Perubahan: Mengambil subtotal riil dari objek order */}
               <div className="flex items-center justify-between font-light text-muted-foreground">
                 <span>Subtotal ({order.items.reduce((acc, item) => acc + item.quantity, 0)} Barang)</span>

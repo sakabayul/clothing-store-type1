@@ -89,7 +89,7 @@ export function AccountSidebar() {
           <Button
             variant="ghost"
             type="button"
-            className="w-full flex items-center justify-start gap-3 h-11 px-3.5 rounded-md text-xs font-semibold text-destructive hover:text-destructive hover:bg-destructive/5 transition-all"
+            className="w-full flex items-center justify-start gap-3 h-11 px-3.5 text-xs font-semibold text-destructive hover:text-destructive hover:bg-destructive/5 transition-all"
           >
             <LogOut className="h-4 w-4 shrink-0" />
             <span>Keluar Akun</span>

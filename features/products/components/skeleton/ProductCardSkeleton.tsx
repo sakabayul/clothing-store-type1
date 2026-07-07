@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export function ProductCardSkeleton() {
   return (
-    <Card className="pt-0 gap-3 overflow-hidden flex flex-col h-full border border-border/60 bg-card rounded-xl relative select-none">
+    <Card className="pt-0 gap-3 overflow-hidden flex flex-col h-full border border-border/60 bg-card relative select-none">
       
       {/* 1. Image Container Mimic (Rasio aspect-[4/5] yang presisi) */}
       <div className="relative w-full aspect-[4/5] bg-muted overflow-hidden">

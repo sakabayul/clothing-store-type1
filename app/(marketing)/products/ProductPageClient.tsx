@@ -58,7 +58,7 @@ function ProductPageClientInner() {
         <main className="flex-1 min-w-0 w-full space-y-6">
           {/* Page Header Title */}
           <div className="flex items-center gap-3 pb-5 border-b border-border">
-            <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary border border-destructive/10">
+            <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-primary/10 text-primary border border-destructive/10">
               <Sparkles className="h-5 w-5 fill-current" />
             </div>
 
@@ -77,13 +77,13 @@ function ProductPageClientInner() {
 
           {/* RENDER GRID DATA */}
           {error ? (
-            <div className="flex flex-col items-center justify-center text-center py-16 border border-dashed border-destructive/30 rounded-2xl bg-destructive/5 gap-3">
+            <div className="flex flex-col items-center justify-center text-center py-16 border border-dashed border-destructive/30 rounded-lg bg-destructive/5 gap-3">
               <AlertCircle className="h-10 w-10 text-destructive animate-pulse" />
               <h3 className="font-bold text-foreground text-sm">Gagal Memuat Produk</h3>
               <p className="text-xs text-muted-foreground max-w-xs">Terjadi gangguan jaringan, silakan coba beberapa saat lagi.</p>
             </div>
           ) : !isLoading && !hasProducts ? (
-            <div className="flex flex-col items-center justify-center text-center py-20 border border-dashed border-border rounded-2xl bg-muted/20 gap-4">
+            <div className="flex flex-col items-center justify-center text-center py-20 border border-dashed border-border rounded-lg bg-muted/20 gap-4">
               <div className="p-4 bg-muted rounded-full text-muted-foreground/60">
                 <PackageOpen className="h-10 w-10" />
               </div>

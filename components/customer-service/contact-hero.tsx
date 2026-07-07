@@ -6,7 +6,7 @@ export function ContactHero() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       <Card className="border border-border/60 bg-muted/30">
         <CardContent className="p-5 flex items-start gap-4">
-          <div className="p-3 rounded-xl bg-primary/10 text-primary shrink-0">
+          <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
             <MessageSquare className="h-5 w-5" />
           </div>
           <div className="space-y-1">
@@ -21,7 +21,7 @@ export function ContactHero() {
 
       <Card className="border border-border/60 bg-muted/30">
         <CardContent className="p-5 flex items-start gap-4">
-          <div className="p-3 rounded-xl bg-primary/10 text-primary shrink-0">
+          <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
             <Mail className="h-5 w-5" />
           </div>
           <div className="space-y-1">
@@ -36,7 +36,7 @@ export function ContactHero() {
 
       <Card className="border border-border/60 bg-muted/30">
         <CardContent className="p-5 flex items-start gap-4">
-          <div className="p-3 rounded-xl bg-primary/10 text-primary shrink-0">
+          <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
             <Clock className="h-5 w-5" />
           </div>
           <div className="space-y-1">

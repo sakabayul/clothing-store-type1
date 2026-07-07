@@ -111,12 +111,12 @@ export function OrderCard({ order }: OrderCardProps) {
             <OrderDetailSheet 
               order={order} 
               triggerButton={
-                <Button variant="outline" size="sm" className="h-9 text-xs font-semibold border-border text-foreground hover:text-foreground w-1/2 sm:w-auto rounded-xl">
+                <Button variant="outline" size="sm" className="h-9 text-xs font-semibold border-border text-foreground hover:text-foreground w-1/2 sm:w-autorounded-xl">
                   Detail Pesanan
                 </Button>
               }
             />
-            <Button size="sm" className="h-9 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm w-1/2 sm:w-auto rounded-xl">
+            <Button size="sm" className="h-9 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm w-1/2 sm:w-auto">
               Beli Lagi
             </Button>
           </div>

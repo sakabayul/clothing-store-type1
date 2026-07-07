@@ -12,7 +12,7 @@ export default function LoginPage() {
         {/* Logo/Brand Toko */}
         <div className="flex flex-col items-center text-center space-y-2">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
               <Shirt className="h-5 w-5" />
             </div>
             <span className="font-black text-lg tracking-tight uppercase">

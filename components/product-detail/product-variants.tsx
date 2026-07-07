@@ -99,7 +99,7 @@ export function ProductVariants({
                 variant={isSelected ? 'default' : 'outline'}
                 disabled={!isAvailable}
                 onClick={() => setSelectedSize(size)}
-                className={`h-10 px-4 font-bold text-xs rounded-lg transition-all ${
+                className={`h-10 px-4 font-bold text-xs transition-all ${
                   !isSelected && isAvailable && 'border-border bg-card text-foreground hover:bg-accent'
                 } ${!isAvailable && 'opacity-40 cursor-not-allowed line-through'}`}
               >

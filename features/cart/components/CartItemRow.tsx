@@ -47,7 +47,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
     <div className="flex flex-col sm:flex-row items-start gap-4 w-full bg-card py-2 text-foreground">
       
       {/* 1. FOTO PRODUK */}
-      <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-muted rounded-xl overflow-hidden border border-border/60 shadow-sm">
+      <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-muted rounded-lg overflow-hidden border border-border/60 shadow-sm">
         <Image
           src={item.image}
           alt={item.name}
@@ -82,7 +82,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
             variant="ghost"
             size="icon"
             onClick={handleDecrease}
-            className="h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="h-7 w-7 text-muted-foreground hover:text-foreground hover:bg-muted"
           >
             {item.quantity === 1 ? (
               <Trash2 className="h-3.5 w-3.5 text-destructive/80" />
@@ -98,7 +98,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
             variant="ghost"
             size="icon"
             onClick={handleIncrease}
-            className="h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="h-7 w-7 text-muted-foreground hover:text-foreground hover:bg-muted"
           >
             <Plus className="h-3.5 w-3.5" />
           </Button>
@@ -125,7 +125,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
           variant="ghost"
           size="icon"
           onClick={() => removeItem(item.id, item.color, item.size)}
-          className="h-8 w-8 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+          className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
           title="Hapus Produk"
         >
           <Trash2 className="h-4 w-4" />

@@ -1,4 +1,4 @@
-import { StoreProfile } from "@/models/store";
+import { StoreProfile } from "@/models/store.model";
 import storeProfile from "@/data/storeProfile.json";
 
 // Simulate API delay

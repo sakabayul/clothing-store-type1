@@ -14,7 +14,7 @@ interface WishlistFilterProps {
 
 export function WishlistFilter({ gender, setGender, sortBy, setSortBy }: WishlistFilterProps) {
   return (
-    <div className="space-y-5 p-5 bg-card rounded-2xl border border-border/60 shadow-sm text-foreground">
+    <div className="space-y-5 p-5 bg-card rounded-lg border border-border/60 shadow-sm text-foreground">
       {/* Title */}
       <div className="flex items-center gap-2 pb-1">
         <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />

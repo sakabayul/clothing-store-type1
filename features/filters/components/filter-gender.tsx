@@ -24,25 +24,25 @@ export function FilterGender({ value, onChange }: FilterGenderProps) {
           // Cegah toggle menjadi kosong saat diklik ulang (tetap pertahankan nilai jika diklik lagi)
           if (val) onChange(val);
         }}
-        className="grid grid-cols-3 gap-1 bg-muted/60 p-1 rounded-xl w-full"
+        className="grid grid-cols-3 gap-1 bg-muted/60 p-1 w-full"
       >
         <ToggleGroupItem
           value="all"
-          className="text-xs font-semibold h-8 rounded-lg transition-all data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm text-muted-foreground"
+          className="text-xs font-semibold h-8 transition-all data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm text-muted-foreground"
         >
           <Users className="h-3.5 w-3.5 mr-1 shrink-0" />
         </ToggleGroupItem>
 
         <ToggleGroupItem
           value="men"
-          className="text-xs font-semibold h-8 rounded-lg transition-all data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm text-muted-foreground"
+          className="text-xs font-semibold h-8 transition-all data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm text-muted-foreground"
         >
           <Mars className="h-3.5 w-3.5 mr-1 shrink-0 text-blue-500" />
         </ToggleGroupItem>
 
         <ToggleGroupItem
           value="women"
-          className="text-xs font-semibold h-8 rounded-lg transition-all data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm text-muted-foreground"
+          className="text-xs font-semibold h-8 transition-all data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm text-muted-foreground"
         >
           <Venus className="h-3.5 w-3.5 mr-1 shrink-0 text-pink-500" />
         </ToggleGroupItem>

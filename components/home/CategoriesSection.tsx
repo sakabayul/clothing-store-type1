@@ -68,7 +68,7 @@ export function CategoriesSection() {
                 className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6" // 👈 Mengunci jumlah kolom responsif per baris
               >
                 <Link href={`/products?categories=${cat.slug}`} className="group block">
-                  <Card className="relative h-44 rounded-xl overflow-hidden border border-border bg-card transition-all duration-300 shadow-sm hover:shadow-md hover:border-muted-foreground/20 cursor-pointer">
+                  <Card className="relative h-44 overflow-hidden border border-border bg-card transition-all duration-300 shadow-sm hover:shadow-md hover:border-muted-foreground/20 cursor-pointer">
                     
                     {/* Visual Background (Image) */}
                     {cat.image ? (

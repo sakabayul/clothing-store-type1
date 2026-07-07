@@ -109,7 +109,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
   return (
     <>
       {/* PRODUK */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-2 sm:p-4 bg-background rounded-xl">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-2 sm:p-4 bg-background rounded-lg">
         {/* SISI KIRI: Visual Component */}
         <ProductGallery product={product} />
 
@@ -132,14 +132,14 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
             {isStockAvailable ? (
               <Badge
                 variant="outline"
-                className={`font-semibold rounded-md border-green-500/20 px-2 py-0.5 ${
+                className={`font-semibold border-green-500/20 px-2 py-0.5 ${
                   maxStock <= 10 ? 'bg-amber-500/10 text-amber-600' : 'bg-green-500/10 text-green-600'
                 }`}
               >
                 {maxStock <= 10 ? `⚠️ Stok Menipis: Sisa ${maxStock} item` : '✓ Stok Tersedia'}
               </Badge>
             ) : (
-              <Badge variant="destructive" className="font-semibold rounded-md px-2 py-0.5">
+              <Badge variant="destructive" className="font-semibold px-2 py-0.5">
                 ✕ Stok Habis untuk Kombinasi Ini
               </Badge>
             )}
@@ -158,7 +158,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
                   size="icon"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
-                  className="h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </Button>
@@ -169,7 +169,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
                   size="icon"
                   onClick={() => setQuantity(Math.min(maxStock, quantity + 1))}
                   disabled={quantity >= maxStock}
-                  className="h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </Button>
@@ -184,7 +184,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
               size="lg"
               onClick={handleAddToCart}
               disabled={!isStockAvailable || isAddingToCart}
-              className="flex-1 font-bold h-12 rounded-xl text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
+              className="flex-1 font-bold h-12 text-sm shadow-md shadow-primary/10 transition-all duration-200"
             >
               <ShoppingBag className="mr-2 h-4 w-4" />
               {isAddingToCart ? 'Memasukkan...' : 'Tambah ke Keranjang'}
@@ -203,7 +203,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
                   toast.success('Ditambahkan ke Wishlist');
                 }
               }}
-              className={`h-12 w-12 rounded-xl border-border px-0 shrink-0 transition-all ${
+              className={`h-12 w-12 border-border px-0 shrink-0 transition-all ${
                 mounted && inWishlist
                   ? 'text-destructive bg-destructive/10 border-destructive/20 hover:bg-destructive/20'
                   : 'text-muted-foreground hover:text-foreground'

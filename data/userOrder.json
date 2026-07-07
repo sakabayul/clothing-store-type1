@@ -14,10 +14,10 @@
       "phone": "081234567890",
       "fullAddress": "Apartemen Setiabudi SkyGarden, Tower Sky, Lantai 18, Unit 1805. Jl. Rasuna Said Kav. 62",
       "postalCode": "12920",
-      "provinceId": "31",
-      "cityId": "3174",
-      "districtId": "317401",
-      "subdistrictId": "3174011001",
+      "province": "31",
+      "city": "3174",
+      "district": "317401",
+      "subdistrict": "3174011001",
       "notes": "Titip di lobi depan jika tidak ada di tempat"
     },
     "shippingMethod": {
@@ -71,10 +71,10 @@
       "phone": "081299998888",
       "fullAddress": "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
       "postalCode": "12190",
-      "provinceId": "31",
-      "cityId": "3174",
-      "districtId": "317402",
-      "subdistrictId": "3174021002",
+      "province": "31",
+      "city": "3174",
+      "district": "317402",
+      "subdistrict": "3174021002",
       "notes": "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24"
     },
     "shippingMethod": {
@@ -116,10 +116,10 @@
       "phone": "081299998888",
       "fullAddress": "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
       "postalCode": "12190",
-      "provinceId": "31",
-      "cityId": "3174",
-      "districtId": "317402",
-      "subdistrictId": "3174021002",
+      "province": "31",
+      "city": "3174",
+      "district": "317402",
+      "subdistrict": "3174021002",
       "notes": "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24"
     },
     "shippingMethod": {

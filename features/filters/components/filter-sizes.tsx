@@ -23,7 +23,7 @@ export function FilterSizes({ selectedSizes, onChange }: FilterSizesProps) {
               variant={isSelected ? 'default' : 'outline'}
               size="sm"
               onClick={() => onChange(size)}
-              className={`h-9 font-semibold !text-xs rounded-lg transition-all ${
+              className={`h-9 font-semibold !text-xs transition-all ${
                 !isSelected && 'border-border bg-muted/20 hover:bg-accent text-muted-foreground hover:text-foreground'
               }`}
             >

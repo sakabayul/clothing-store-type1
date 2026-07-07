@@ -147,7 +147,7 @@ export default function ContactPage() {
 
           {/* SISI KANAN: Form Kontak Interaktif (7 Kolom) */}
           <div className="lg:col-span-7">
-            <Card className="border border-border bg-card text-card-foreground shadow-md rounded-2xl p-2 sm:p-4">
+            <Card className="border border-border bg-card text-card-foreground shadow-md p-2 sm:p-4">
               <CardContent className="p-4 sm:p-6">
                 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -164,7 +164,7 @@ export default function ContactPage() {
                         placeholder="Nama anda..."
                         disabled={isLoading}
                         {...register('name')}
-                        className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                        className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                           errors.name ? 'border-destructive focus-visible:ring-destructive' : ''
                         }`}
                       />
@@ -183,7 +183,7 @@ export default function ContactPage() {
                         placeholder="email@example.com"
                         disabled={isLoading}
                         {...register('email')}
-                        className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                        className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                           errors.email ? 'border-destructive focus-visible:ring-destructive' : ''
                         }`}
                       />
@@ -204,7 +204,7 @@ export default function ContactPage() {
                       placeholder="Kendala Pengiriman / Retur Ukuran Pakaian"
                       disabled={isLoading}
                       {...register('subject')}
-                      className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                      className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                         errors.subject ? 'border-destructive focus-visible:ring-destructive' : ''
                       }`}
                     />
@@ -224,7 +224,7 @@ export default function ContactPage() {
                       rows={5}
                       disabled={isLoading}
                       {...register('message')}
-                      className={`border-border bg-background text-foreground focus-visible:ring-primary rounded-lg resize-none leading-relaxed ${
+                      className={`border-border bg-background text-foreground focus-visible:ring-primary resize-none leading-relaxed ${
                         errors.message ? 'border-destructive focus-visible:ring-destructive' : ''
                       }`}
                     />
@@ -237,7 +237,7 @@ export default function ContactPage() {
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full sm:w-fit h-11 px-6 font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 ml-auto"
+                    className="w-full sm:w-fit h-11 px-6 font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200 flex items-center justify-center gap-2 ml-auto"
                   >
                     {isLoading ? (
                       <>

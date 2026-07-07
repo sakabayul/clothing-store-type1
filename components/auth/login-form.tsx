@@ -50,7 +50,7 @@ export function LoginForm() {
   };
 
   return (
-    <Card className="w-full border border-border bg-card text-card-foreground shadow-lg rounded-2xl">
+    <Card className="w-full border border-border bg-card text-card-foreground shadow-lg">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl font-bold tracking-tight text-foreground text-center">
           Selamat Datang Kembali
@@ -99,7 +99,7 @@ export function LoginForm() {
               placeholder="nama@contoh.com"
               disabled={isLoading}
               {...register('email')} // 👈 Registrasi field manual tanpa wrapper Shadcn
-              className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+              className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                 errors.email ? 'border-destructive focus-visible:ring-destructive' : ''
               }`}
             />
@@ -130,7 +130,7 @@ export function LoginForm() {
                 placeholder="••••••••"
                 disabled={isLoading}
                 {...register('password')} // 👈 Registrasi field manual
-                className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 pr-10 rounded-lg ${
+                className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 pr-10 ${
                   errors.password ? 'border-destructive focus-visible:ring-destructive' : ''
                 }`}
               />
@@ -163,7 +163,7 @@ export function LoginForm() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-11 font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 rounded-xl transition-all duration-200 mt-2"
+            className="w-full h-11 font-bold text-sm shadow-md shadow-primary/10 transition-all duration-200 mt-2"
           >
             {isLoading ? (
               <>

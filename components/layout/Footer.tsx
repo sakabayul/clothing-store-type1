@@ -86,19 +86,19 @@ export async function Footer() {
             <div className="col-span-2 sm:col-span-1 space-y-4">
               <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground uppercase">Follow Us</h4>
               <div className="flex gap-2">
-                <Button variant="outline" asChild size="icon" className="h-9 w-9 rounded-xl border-border/80 text-muted-foreground hover:text-foreground">
+                <Button variant="outline" asChild size="icon" className="h-9 w-9 border-border/80 text-muted-foreground hover:text-foreground">
                   <Link href={storeProfile?.socialMedia?.instagram || "https://instagram.com"} target="_blank" rel="noopener noreferrer">
                     <FaInstagram className="h-4 w-4" />
                     <span className="sr-only">Instagram</span>
                   </Link>
                 </Button>
-                <Button variant="outline" asChild size="icon" className="h-9 w-9 rounded-xl border-border/80 text-muted-foreground hover:text-foreground">
+                <Button variant="outline" asChild size="icon" className="h-9 w-9 border-border/80 text-muted-foreground hover:text-foreground">
                   <Link href={storeProfile?.socialMedia?.facebook || "https://facebook.com"} target="_blank" rel="noopener noreferrer">
                     <FaFacebook className="h-4 w-4" />
                     <span className="sr-only">Facebook</span>
                   </Link>
                 </Button>
-                <Button variant="outline" asChild size="icon" className="h-9 w-9 rounded-xl border-border/80 text-muted-foreground hover:text-foreground">
+                <Button variant="outline" asChild size="icon" className="h-9 w-9 border-border/80 text-muted-foreground hover:text-foreground">
                   <Link href={storeProfile?.socialMedia?.tiktok || "https://tiktok.com"} target="_blank" rel="noopener noreferrer">
                     <FaTiktok className="h-4 w-4" />
                     <span className="sr-only">TikTok</span>

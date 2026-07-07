@@ -15,7 +15,7 @@ export function PromoSection() {
         {/* Kiri: Teks Informasi & Penawaran */}
         <div className="space-y-4 max-w-xl">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="destructive" className="font-bold tracking-wide px-2.5 py-0.5 rounded-full text-xs uppercase animate-pulse">
+            <Badge variant="destructive" className="font-bold tracking-wide px-2.5 py-0.5 text-xs uppercase animate-pulse">
               <Tag className="mr-1 h-3 w-3" /> Flash Sale
             </Badge>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">

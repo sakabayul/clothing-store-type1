@@ -72,13 +72,13 @@ export function PaymentCardItem({ payment, onSetDefault, onDelete }: PaymentCard
             <Button 
               variant="ghost" 
               size="icon" 
-              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground shrink-0"
+              className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0"
               aria-label={`Opsi untuk akun ${payment.providerName}`}
             >
               <MoreVertical className="h-4 w-4" aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-44 rounded-xl border border-border/60 bg-card text-foreground">
+          <DropdownMenuContent align="end" className="w-44 border border-border/60 bg-card text-foreground">
             {!payment.isDefault && (
               <>
                 <DropdownMenuItem 

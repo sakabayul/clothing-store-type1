@@ -52,7 +52,7 @@ export function RegisterForm() {
   }
 
   return (
-    <Card className="w-full max-w-md border border-border bg-card text-card-foreground shadow-lg rounded-2xl">
+    <Card className="w-full max-w-md border border-border bg-card text-card-foreground shadow-lg">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl font-bold tracking-tight text-foreground text-center">
           Buat Akun Baru
@@ -65,11 +65,11 @@ export function RegisterForm() {
       <CardContent className="grid gap-4">
         {/* Tombol Registrasi Sosial Terintegrasi (Standard E-Commerce) */}
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="outline" type="button" disabled={isLoading} className="w-full border-border bg-background text-foreground hover:bg-accent font-medium rounded-lg">
+          <Button variant="outline" type="button" disabled={isLoading} className="w-full border-border bg-background text-foreground hover:bg-accent font-medium">
             <FaGoogle className="mr-2 h-4 w-4 text-destructive" />
             Google
           </Button>
-          <Button variant="outline" type="button" disabled={isLoading} className="w-full border-border bg-background text-foreground hover:bg-accent font-medium rounded-lg">
+          <Button variant="outline" type="button" disabled={isLoading} className="w-full border-border bg-background text-foreground hover:bg-accent font-medium">
             <FaFacebook className="mr-2 h-4 w-4 text-blue-600" />
             Facebook
           </Button>
@@ -100,7 +100,7 @@ export function RegisterForm() {
                 disabled={isLoading}
                 placeholder="Masukkan nama lengkap Anda" 
                 {...register('fullName')} 
-                className={`pl-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                className={`pl-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.fullName ? 'border-destructive focus-visible:ring-destructive' : ''
                 }`}
               />
@@ -121,7 +121,7 @@ export function RegisterForm() {
                 disabled={isLoading}
                 placeholder="nama@contoh.com" 
                 {...register('email')} 
-                className={`pl-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                className={`pl-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.email ? 'border-destructive focus-visible:ring-destructive' : ''
                 }`}
               />
@@ -142,7 +142,7 @@ export function RegisterForm() {
                 disabled={isLoading}
                 placeholder="••••••••"
                 {...register('password')} 
-                className={`pl-10 pr-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                className={`pl-10 pr-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.password ? 'border-destructive focus-visible:ring-destructive' : ''
                 }`}
               />
@@ -174,7 +174,7 @@ export function RegisterForm() {
                 disabled={isLoading}
                 placeholder="••••••••"
                 {...register('confirmPassword')} 
-                className={`pl-10 pr-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 rounded-lg ${
+                className={`pl-10 pr-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.confirmPassword ? 'border-destructive focus-visible:ring-destructive' : ''
                 }`}
               />
@@ -199,7 +199,7 @@ export function RegisterForm() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full h-11 font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 rounded-xl transition-all duration-200 mt-2 flex items-center justify-center gap-2"
+            className="w-full h-11 font-bold text-sm shadow-md shadow-primary/10 transition-all duration-200 mt-2 gap-2"
           >
             {isLoading ? (
               <>

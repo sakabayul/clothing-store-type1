@@ -1,22 +1,21 @@
 'use client';
 
+// Support pendukung dari luar
 import React from 'react';
-
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import { formatPrice } from '@/utils';
-import { useCheckoutStore } from '@/stores';
-import { Card, CardContent } from '@/components/ui';
-import { useShippingMethods } from '@/hooks';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Truck, ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { Button, Card, CardContent, RadioGroup, RadioGroupItem, Skeleton } from '@/components/ui';
+
+// Support milik features checkout sendiri
+import { useCheckoutStore } from '../stores/checkout.store';
+import { useShippingMethods } from '../hooks/checkout.hook';
 
 interface CheckoutShippingFormProps {
   onNext?: () => void;
   onBack?: () => void;
 }
 
-export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNext, onBack }) => {
+export function CheckoutShippingForm({ onNext, onBack }: CheckoutShippingFormProps) {
   const { shippingMethod, setShippingMethod, setStep } = useCheckoutStore();
   const { data: shippingMethods = [], isLoading } = useShippingMethods();
   const [selectedId, setSelectedId] = React.useState<string | undefined>(shippingMethod?.id || "");
@@ -75,7 +74,7 @@ export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNe
               <label
                 key={method.id}
                 htmlFor={method.id}
-                className={`group relative flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all bg-card shadow-sm ${
+                className={`group relative flex items-center justify-between p-4 rounded-lg border cursor-pointer transition-all bg-card shadow-sm ${
                   isSelected
                     ? 'border-primary ring-2 ring-primary/20 ring-offset-0 bg-primary/5'
                     : 'border-border/80 hover:border-muted-foreground/30 hover:bg-muted/30'
@@ -127,7 +126,7 @@ export const CheckoutShippingForm: React.FC<CheckoutShippingFormProps> = ({ onNe
         <Button
           type="submit"
           disabled={!selectedId || isLoading}
-          className="w-full sm:flex-1 font-bold h-11 rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
+          className="w-full sm:flex-1 font-bold h-11 text-xs shadow-md shadow-primary/10 transition-all duration-200"
         >
           Lanjut ke Pembayaran
           <ArrowRight className="ml-2 h-4 w-4" />

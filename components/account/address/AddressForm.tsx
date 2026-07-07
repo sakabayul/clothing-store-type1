@@ -10,7 +10,7 @@ import { UserAddress } from "@/models/user.model";
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 
-// 1. SKEMA VALIDASI ZOD (DIPERSIAPKAN UNTUK INTEGRASI RAJAONGKIR / KURIR API)
+// INTEGRASI REACT HOOK FORM DENGAN ZOD RESOLVER
 import { addressFormSchema, type AddressFormValues } from '@/schemas/address.schema';
 
 interface AddressFormProps {
@@ -19,7 +19,6 @@ interface AddressFormProps {
 }
 
 export function AddressForm({ initialData, onSuccess }: AddressFormProps) {
-  // 2. INTEGRASI REACT HOOK FORM DENGAN ZOD RESOLVER
   const {
     register,
     handleSubmit,
@@ -33,16 +32,19 @@ export function AddressForm({ initialData, onSuccess }: AddressFormProps) {
       type: (initialData?.type as 'HOME' | 'OFFICE' | 'OTHER') || 'HOME',
       receiverName: initialData?.receiverName || '',
       phone: initialData?.phone || '',
-      cityId: initialData?.cityId || '3174',
+      province: initialData?.province || '',
+      city: initialData?.city || '',
+      district: initialData?.district || '',
+      subdistrict: initialData?.subdistrict || '',
       postalCode: initialData?.postalCode || '',
       fullAddress: initialData?.fullAddress || '',
       notes: initialData?.notes || '',
+      isDefault: initialData?.isDefault ?? false,
     },
   });
 
-  // Sinkronisasi state internal komponen Select (Shadcn UI / Radix) dengan React Hook Form
+  // Sinkronisasi state internal komponen Select dengan React Hook Form
   const currentType = useWatch({ control, name: "type" });
-  const currentCity = useWatch({ control, name: "cityId" });
 
   const onSubmit = async (data: AddressFormValues) => {
     console.log('Payload Alamat Valid:', data);
@@ -112,30 +114,61 @@ export function AddressForm({ initialData, onSuccess }: AddressFormProps) {
         </div>
       </div>
 
-      {/* Daerah Geografis */}
+      {/* Daerah Geografis Bagian 1: Provinsi & Kota */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="cityId" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kota / Kabupaten</Label>
-          <Select 
-            value={currentCity} 
-            onValueChange={(val) => setValue('cityId', val, { shouldValidate: true })}
-          >
-            <SelectTrigger id="cityId" className={`h-11 border-border/80 text-sm ${errors.cityId ? 'border-destructive' : ''}`}>
-              <SelectValue placeholder="Pilih Kota" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="3174" className="text-sm">Kota Jakarta Selatan</SelectItem>
-              <SelectItem value="3171" className="text-sm">Kota Jakarta Central</SelectItem>
-            </SelectContent>
-          </Select>
-          {errors.cityId && <p className="text-xs font-medium text-destructive">{errors.cityId.message}</p>}
+          <Label htmlFor="province" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Provinsi</Label>
+          <Input 
+            id="province" 
+            placeholder="Masukkan Provinsi" 
+            {...register('province')}
+            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.province ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+          />
+          {errors.province && <p className="text-xs font-medium text-destructive">{errors.province.message}</p>}
         </div>
-        
+
+        <div className="space-y-2">
+          <Label htmlFor="city" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kota / Kabupaten</Label>
+          <Input 
+            id="city" 
+            placeholder="Masukkan Kota atau Kabupaten" 
+            {...register('city')}
+            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.city ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+          />
+          {errors.city && <p className="text-xs font-medium text-destructive">{errors.city.message}</p>}
+        </div>
+      </div>
+
+      {/* Daerah Geografis Bagian 2: Kecamatan, Kelurahan & Kode Pos */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="district" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kecamatan</Label>
+          <Input 
+            id="district" 
+            placeholder="Kecamatan" 
+            {...register('district')}
+            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.district ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+          />
+          {errors.district && <p className="text-xs font-medium text-destructive">{errors.district.message}</p>}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="subdistrict" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kelurahan</Label>
+          <Input 
+            id="subdistrict" 
+            placeholder="Kelurahan / Desa" 
+            {...register('subdistrict')}
+            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.subdistrict ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+          />
+          {errors.subdistrict && <p className="text-xs font-medium text-destructive">{errors.subdistrict.message}</p>}
+        </div>
+
         <div className="space-y-2">
           <Label htmlFor="postalCode" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kode Pos</Label>
           <Input 
             id="postalCode" 
             maxLength={5}
+            placeholder="12345"
             {...register('postalCode')}
             className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.postalCode ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
           />

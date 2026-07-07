@@ -1,52 +1,51 @@
 'use client';
 
+// Support pendukung dari luar
+import { UserAddress } from "@/models/user.model";
 import React, { useEffect, useState } from 'react';
-import { UserAddress } from '@/models/user.model';
-import { addressSchema } from '../schema/checkout.schema';
-import { useCheckoutStore } from '@/stores';
 import { Button, Input, Label, Separator } from '@/components/ui';
 import { MapPin, ArrowRight, Loader2, User, Phone, Home, FileText, Tag } from 'lucide-react';
-import { findAddressByUserId } from '@/services/address.service';
+
+// Support milik features checkout sendiri
+import { useCheckoutStore } from '../stores/checkout.store';
+import { findUserAddresses } from '../services/checkout.service';
+import { addressSchema, AddressFormValues } from '../schemas/checkout.schema';
 
 interface CheckoutAddressFormProps {
   onNext?: () => void;
 }
 
-const initialFormState: UserAddress = {
-  id: '',
-  userId: '',
+const initialFormState: AddressFormValues = {
   label: '',
   receiverName: '',
   phone: '',
-  provinceId: '',
-  cityId: '',
-  districtId: '',
-  subdistrictId: '',
+  province: '',
+  city: '',
+  district: '',
+  subdistrict: '',
   postalCode: '',
   fullAddress: '',
   notes: '',
-  isDefault: false,
-  type: 'HOME'
 };
 
-export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext }) => {
+export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
   const { setAddress, setStep } = useCheckoutStore();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(true);
 
   // Inisialisasi awal menggunakan initialFormState kosong
-  const [formData, setFormData] = useState<UserAddress>(initialFormState);
+  const [formData, setFormData] = useState<AddressFormValues>(initialFormState);
 
   // Mengambil data alamat user secara asinkronus saat komponen di-render pertama kali
   useEffect(() => {
     const fetchUserAddress = async () => {
       try {
         setIsLoadingData(true);
-        const addresses = await findAddressByUserId('usr_01JAB9TW23R8F6');
+        const addresses = await findUserAddresses();
         
         if (addresses && addresses.length > 0) {
-          // Fungsi findAddressByUserId otomatis mengembalikan alamat default di indeks 0
+          // Fungsi findUserAddresses otomatis mengembalikan alamat default di indeks 0
           setFormData(addresses[0]);
         }
       } catch (error) {
@@ -190,38 +189,38 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
         {/* BARIS 3: STRUKTUR ID WILAYAH (PROVINSI & KOTA) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label htmlFor="provinceId" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              ID Provinsi
+            <Label htmlFor="province" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Provinsi
             </Label>
             <Input
-              id="provinceId"
-              name="provinceId"
-              value={formData.provinceId}
+              id="province"
+              name="province"
+              value={formData.province}
               onChange={handleChange}
               placeholder="Contoh: 31"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.provinceId ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.province ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
-            {errors.provinceId && (
-              <p className="text-xs font-medium text-destructive mt-1">{errors.provinceId}</p>
+            {errors.province && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.province}</p>
             )}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="cityId" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              ID Kota / Kabupaten
+            <Label htmlFor="city" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Kota / Kabupaten
             </Label>
             <Input
-              id="cityId"
-              name="cityId"
-              value={formData.cityId}
+              id="city"
+              name="city"
+              value={formData.city}
               onChange={handleChange}
               placeholder="Contoh: 3174"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.cityId ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.city ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
-            {errors.cityId && (
-              <p className="text-xs font-medium text-destructive mt-1">{errors.cityId}</p>
+            {errors.city && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.city}</p>
             )}
           </div>
         </div>
@@ -229,38 +228,38 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
         {/* BARIS 4: KECAMATAN, KELURAHAN, KODE POS */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label htmlFor="districtId" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              ID Kecamatan
+            <Label htmlFor="district" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Kecamatan
             </Label>
             <Input
-              id="districtId"
-              name="districtId"
-              value={formData.districtId}
+              id="district"
+              name="district"
+              value={formData.district}
               onChange={handleChange}
               placeholder="Contoh: 317401"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.districtId ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.district ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
-            {errors.districtId && (
-              <p className="text-xs font-medium text-destructive mt-1">{errors.districtId}</p>
+            {errors.district && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.district}</p>
             )}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="subdistrictId" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              ID Kelurahan
+            <Label htmlFor="subdistrict" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Kelurahan
             </Label>
             <Input
-              id="subdistrictId"
-              name="subdistrictId"
-              value={formData.subdistrictId}
+              id="subdistrict"
+              name="subdistrict"
+              value={formData.subdistrict}
               onChange={handleChange}
               placeholder="Contoh: 3174011001"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.subdistrictId ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.subdistrict ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
-            {errors.subdistrictId && (
-              <p className="text-xs font-medium text-destructive mt-1">{errors.subdistrictId}</p>
+            {errors.subdistrict && (
+              <p className="text-xs font-medium text-destructive mt-1">{errors.subdistrict}</p>
             )}
           </div>
 
@@ -330,7 +329,7 @@ export const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ onNext
         type="submit"
         size="lg"
         disabled={isSubmitting}
-        className="w-full font-bold h-11 rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
+        className="w-full font-bold h-11 text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
       >
         {isSubmitting ? (
           <>

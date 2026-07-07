@@ -17,8 +17,8 @@ export default function CartPage() {
   if (totalUniqueItems === 0) {
     return (
       <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
-        <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-2xl bg-muted/20 gap-5 shadow-sm">
-          <div className="p-5 bg-background border border-border/80 rounded-2xl text-muted-foreground shadow-sm">
+        <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-lg bg-muted/20 gap-5 shadow-sm">
+          <div className="p-5 bg-background border border-border/80 rounded-lg text-muted-foreground shadow-sm">
             <ShoppingBag className="h-10 w-10 text-primary" />
           </div>
           <div className="space-y-2">
@@ -64,7 +64,7 @@ export default function CartPage() {
         
         {/* Kiri: Daftar Item Keranjang (8 Kolom) */}
         <div className="lg:col-span-8 space-y-4">
-          <Card className="border border-border bg-card shadow-sm rounded-2xl overflow-hidden">
+          <Card className="border border-border bg-card shadow-sm overflow-hidden">
             <CardContent className="p-6">
               <div className="space-y-6">
                 {items.map((item, idx) => (

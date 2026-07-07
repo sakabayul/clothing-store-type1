@@ -59,7 +59,7 @@ export function VoucherContent() {
 
       {/* RENDERING ZONE */}
       {filteredVouchers.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-border/80 rounded-xl bg-muted" role="status">
+        <div className="text-center py-16 border border-dashed border-border/80 rounded-lg bg-muted" role="status">
           <Ticket className="h-10 w-10 mx-auto text-muted-foreground mb-3" aria-hidden="true" />
           <p className="text-sm font-medium text-foreground">Tidak ada voucher dalam kategori ini.</p>
         </div>

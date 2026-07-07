@@ -43,8 +43,8 @@ export function WishlistContent() {
   if (totalItems === 0) {
     return (
       <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
-        <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-2xl bg-muted/20 gap-5 shadow-sm">
-          <div className="p-5 bg-background border border-border/80 rounded-2xl text-muted-foreground shadow-sm">
+        <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-lg bg-muted/20 gap-5 shadow-sm">
+          <div className="p-5 bg-background border border-border/80 rounded-lg text-muted-foreground shadow-sm">
             <HeartOff className="h-10 w-10 text-muted-foreground/80" />
           </div>
           <div className="space-y-2">
@@ -53,7 +53,7 @@ export function WishlistContent() {
               Belum ada produk yang kamu simpan. Jelajahi katalog toko kami dan ketuk ikon hati pada barang yang kamu incar!
             </p>
           </div>
-          <Button size="lg" asChild className="px-6 h-11 bg-primary text-primary-foreground shadow-md shadow-primary/10 transition-all active:scale-95 rounded-xl font-bold text-xs uppercase tracking-wider">
+          <Button size="lg" asChild className="px-6 h-11 bg-primary text-primary-foreground shadow-md shadow-primary/10 transition-all active:scale-95 font-bold text-xs uppercase tracking-wider">
             <Link href="/products" className="gap-2">
               <ShoppingBag className="h-4 w-4" /> Jelajahi Produk
             </Link>
@@ -81,13 +81,13 @@ export function WishlistContent() {
         {/* PRODUCT SECTION */}
         <main className="flex-1 min-w-0 w-full space-y-6">
           <div className="flex items-center gap-3 pb-5 border-b border-border">
-            <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-destructive/10 text-destructive border border-destructive/10">
+            <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-destructive/10 text-destructive border border-destructive/10">
               <Heart className="h-5 w-5 fill-current" />
             </div>
 
             <div className="flex items-baseline gap-2">
               <h1 className="text-xl md:text-3xl font-extrabold tracking-tight text-foreground">Wishlist Saya</h1>
-              <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60 rounded-lg">
+              <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
                 {filteredAndSortedProducts.length} Produk Ditampilkan
               </Badge>
             </div>

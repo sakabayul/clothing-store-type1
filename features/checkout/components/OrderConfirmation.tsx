@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+// Support pendukung dari luar
 import Link from 'next/link';
+
 import { 
   CheckCircle2, Calendar, Hash, Wallet, AlertTriangle, 
   Copy, Check, ShoppingBag, Home, Truck, MapPin, Receipt 
@@ -10,10 +11,15 @@ import {
   Alert, AlertDescription, AlertTitle, Badge, Button,
   Card, CardContent, CardHeader, CardTitle, Separator,
 } from '@/components/ui';
-import { useCheckoutStore } from '@/stores';
+
+import { useState } from 'react';
 import { formatPrice, formatDate } from '@/utils';
 
-export const OrderConfirmation: React.FC = () => {
+// Support milik features checkout sendiri
+import { useCheckoutStore } from '../stores/checkout.store';
+
+
+export function OrderConfirmation() {
   const { order } = useCheckoutStore();
   const [copied, setCopied] = useState(false);
 
@@ -33,7 +39,7 @@ export const OrderConfirmation: React.FC = () => {
         </div>
         <h2 className="text-xl font-bold text-foreground mb-1">Pesanan Tidak Ditemukan</h2>
         <p className="text-sm text-muted-foreground mb-6">ID Invoice salah atau sesi checkout Anda telah kedaluwarsa.</p>
-        <Button asChild variant="outline" className="w-full rounded-xl">
+        <Button asChild variant="outline" className="w-full">
           <Link href="/">Kembali ke Beranda</Link>
         </Button>
       </div>
@@ -59,7 +65,7 @@ export const OrderConfirmation: React.FC = () => {
       </div>
 
       {/* 3. CORE METADATA INVOICE CARD */}
-      <Card className="border border-border bg-card/60 shadow-sm rounded-2xl overflow-hidden">
+      <Card className="border border-border bg-card/60 shadow-sm overflow-hidden">
         <CardContent className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
           <div className="space-y-1">
             <span className="text-muted-foreground flex items-center gap-1">
@@ -82,7 +88,7 @@ export const OrderConfirmation: React.FC = () => {
               <Wallet className="h-3 w-3" /> Status
             </span>
             <div>
-              <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-bold px-2 py-0 rounded-md">
+              <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-bold px-2 py-0">
                 {order.status}
               </Badge>
             </div>
@@ -100,13 +106,13 @@ export const OrderConfirmation: React.FC = () => {
 
       {/* 4. PAYMENT INSTRUCTIONS BLOCK (VA / QRIS) */}
       {order.paymentInstruction && (
-        <Alert className="border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-500 rounded-2xl p-5 shadow-sm">
+        <Alert className="border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-500 p-5 shadow-sm">
           <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-500" />
           <AlertTitle className="font-bold text-sm tracking-tight mb-2">
             Instruksi Pembayaran {order.paymentMethod}
           </AlertTitle>
           <AlertDescription className="space-y-3">
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between bg-background/60 p-3 rounded-xl border border-amber-500/10 mt-1">
+            <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between bg-background/60 p-3 rounded-lg border border-amber-500/10 mt-1">
               <code className="text-sm font-mono font-bold tracking-tight text-foreground break-all">
                 {order.paymentInstruction}
               </code>
@@ -114,7 +120,7 @@ export const OrderConfirmation: React.FC = () => {
                 size="sm"
                 variant="outline"
                 onClick={() => handleCopyCode(order.paymentInstruction!)}
-                className="h-8 gap-1.5 text-xs font-semibold border-amber-500/20 hover:bg-amber-500/10 shrink-0 text-amber-700 dark:text-amber-500 rounded-lg self-end sm:self-center"
+                className="h-8 gap-1.5 text-xs font-semibold border-amber-500/20 hover:bg-amber-500/10 shrink-0 text-amber-700 dark:text-amber-500 self-end sm:self-center"
               >
                 {copied ? (
                   <>
@@ -135,7 +141,7 @@ export const OrderConfirmation: React.FC = () => {
       )}
 
       {/* 5. ORDER SUMMARY & DETAILS CONTAINER */}
-      <Card className="border border-border bg-card shadow-sm rounded-2xl">
+      <Card className="border border-border bg-card shadow-sm">
         <CardHeader className="p-6 pb-4 border-b border-border">
           <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
             <Receipt className="h-4 w-4 text-muted-foreground" />
@@ -176,22 +182,22 @@ export const OrderConfirmation: React.FC = () => {
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5" /> Alamat Pengiriman
             </h3>
-            <div className="text-sm space-y-0.5 font-light text-muted-foreground">
+            <div className="text-sm space-y-2.5 font-light text-muted-foreground">
               <div className="flex items-center gap-2 mb-1">
                 <span className="font-bold text-foreground">{order.shippingAddress.receiverName}</span>
-                <Badge variant="outline" className="text-[10px] font-bold px-1.5 py-0 uppercase bg-muted/50 rounded-md">
+                <Badge variant="outline" className="text-[10px] font-bold px-1.5 py-0 uppercase bg-muted/50">
                   {order.shippingAddress.label}
                 </Badge>
               </div>
               <p className="leading-relaxed text-foreground/90">{order.shippingAddress.fullAddress}</p>
-              <p className="text-xs">
+              <p className="text-foreground">
                 Kode Pos: <span className="font-medium text-foreground">{order.shippingAddress.postalCode}</span>
               </p>
-              <p className="text-xs text-muted-foreground/70 font-mono mt-0.5">
-                Reg-ID: {order.shippingAddress.provinceId}.{order.shippingAddress.cityId}.{order.shippingAddress.districtId}.{order.shippingAddress.subdistrictId}
+              <p className="text-foreground mt-0.5">
+                Daerah: {order.shippingAddress.province}, {order.shippingAddress.city}, {order.shippingAddress.district}, {order.shippingAddress.subdistrict}.
               </p>
               {order.shippingAddress.notes && (
-                <p className="text-xs mt-1.5 bg-muted/40 p-2 rounded-lg border border-border/40 text-foreground italic font-mono">
+                <p className="text-xs mt-1.5 bg-muted p-2 rounded-lg border border-border/40 text-foreground italic font-mono">
                   Catatan: &quot;{order.shippingAddress.notes}&quot;
                 </p>
               )}
@@ -225,12 +231,12 @@ export const OrderConfirmation: React.FC = () => {
 
       {/* 6. CALL TO ACTION BUTTON BAR */}
       <div className="flex flex-col sm:flex-row gap-3 pt-2">
-        <Button variant="outline" size="lg" asChild className="w-full sm:flex-1 h-11 rounded-xl">
+        <Button variant="outline" size="lg" asChild className="w-full sm:flex-1 h-11">
           <Link href="/" className="flex items-center justify-center gap-2">
             <Home className="h-4 w-4" /> Kembali ke Beranda
           </Link>
         </Button>
-        <Button size="lg" className="w-full sm:flex-1 h-11" asChild>
+        <Button size="lg" asChild className="w-full sm:flex-1 h-11 !text-primary-foreground">
           <Link href="/products" className="flex items-center justify-center gap-2">
             <ShoppingBag className="h-4 w-4" /> Lanjut Belanja Lagi
           </Link>

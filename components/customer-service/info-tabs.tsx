@@ -19,24 +19,24 @@ function InfoTabsInner() {
   return (
     <Tabs defaultValue={defaultTab} key={defaultTab} className="w-full">
       <div className="flex justify-start md:justify-center mb-8 w-full overflow-x-auto no-scrollbar scroll-smooth">
-        <TabsList className="flex md:grid w-max md:w-full max-w-3xl md:grid-cols-5 bg-muted/80 p-1 rounded-xl shrink-0 gap-1 md:gap-0">
-          <TabsTrigger value="faqs" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap rounded-lg">
+        <TabsList className="flex md:grid w-max md:w-full max-w-3xl md:grid-cols-5 bg-muted/80 p-1 shrink-0 gap-1 md:gap-0">
+          <TabsTrigger value="faqs" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap">
             <HelpCircle className="h-3.5 w-3.5 shrink-0" /> FAQs
           </TabsTrigger>
           
-          <TabsTrigger value="returns" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap rounded-lg">
+          <TabsTrigger value="returns" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap">
             <RefreshCw className="h-3.5 w-3.5 shrink-0" /> Returns
           </TabsTrigger>
           
-          <TabsTrigger value="shipping" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap rounded-lg">
+          <TabsTrigger value="shipping" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap">
             <Truck className="h-3.5 w-3.5 shrink-0" /> Shipping
           </TabsTrigger>
           
-          <TabsTrigger value="privacy" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap rounded-lg">
+          <TabsTrigger value="privacy" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" /> Privacy
           </TabsTrigger>
           
-          <TabsTrigger value="terms" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap rounded-lg">
+          <TabsTrigger value="terms" className="!text-xs font-bold uppercase tracking-wider gap-1.5 shrink-0 whitespace-nowrap">
             <FileText className="h-3.5 w-3.5 shrink-0" /> Terms
           </TabsTrigger>
         </TabsList>

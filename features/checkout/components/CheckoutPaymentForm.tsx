@@ -1,6 +1,8 @@
 'use client';
 
+// Support pendukung dari luar
 import React from 'react';
+
 import { 
   CreditCard, ArrowLeft, Loader2, QrCode, 
   Building2, ReceiptText, ShieldCheck,
@@ -10,9 +12,13 @@ import {
   RadioGroup, RadioGroupItem, Separator
 } from '@/components/ui';
 
+import { useCartStore } from '@/stores';
 import type { Order, OrderItem } from '@/models/order.model';
 import { generateOrderId, formatPrice } from '@/utils';
-import { useCheckoutStore, useCartStore } from '@/stores';
+
+// Support milik features checkout sendiri
+import { useCheckoutStore } from '../stores/checkout.store';
+
 
 interface CheckoutPaymentFormProps {
   onNext?: () => void;
@@ -55,7 +61,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
     const order: Order = {
       id: generateOrderId(),
       userId: userId,
-      invoiceNumber: `INV/${new Date().getFullYear()}${(new Date().getMonth()+1).toString().padStart(2, '0')}${new Date().getDate().toString().padStart(2, '0')}/ZRA/${Math.floor(1000 + Math.random() * 9000)}`,
+      invoiceNumber: `INV/${new Date().getFullYear()}${(new Date().getMonth()+1).toString().padStart(2, '0')}${new Date().getDate().toString().padStart(2, '0')}/DWS/${Math.floor(1000 + Math.random() * 9000)}`,
       status: 'PENDING',
       
       // Keuangan Terperinci
@@ -70,10 +76,10 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
         phone: address.phone,
         fullAddress: address.fullAddress,
         postalCode: address.postalCode,
-        provinceId: address.provinceId,
-        cityId: address.cityId,
-        districtId: address.districtId,
-        subdistrictId: address.subdistrictId,
+        province: address.province,
+        city: address.city,
+        district: address.district,
+        subdistrict: address.subdistrict,
         notes: address.notes,
       },
       
@@ -103,7 +109,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
     clearCart();
     setStep('confirmation');
     onNext?.();
-
+    
     setIsProcessing(false);
   };
 
@@ -128,7 +134,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
         {/* Opsi 1: Virtual Account */}
         <label
           htmlFor="payment-va"
-          className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all bg-card ${
+          className={`flex items-center justify-between p-4 rounded-lg border cursor-pointer transition-all bg-card ${
             selectedMethod === 'VA'
               ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
               : 'border-border/80 hover:border-muted-foreground/30 hover:bg-muted/30'
@@ -151,7 +157,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
         {/* Opsi 2: QRIS */}
         <label
           htmlFor="payment-qris"
-          className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all bg-card ${
+          className={`flex items-center justify-between p-4 rounded-lg border cursor-pointer transition-all bg-card ${
             selectedMethod === 'QRIS'
               ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
               : 'border-border/80 hover:border-muted-foreground/30 hover:bg-muted/30'
@@ -173,7 +179,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
       </RadioGroup>
 
       {/* 3. ORDER SUMMARY CARD */}
-      <Card className="border border-border bg-card/40 shadow-sm rounded-2xl">
+      <Card className="border border-border bg-card/40 shadow-sm">
         <CardHeader className="p-4 pb-2">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <ReceiptText className="h-3.5 w-3.5" />
@@ -223,7 +229,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
         <Button
           type="submit"
           disabled={!selectedMethod || isProcessing}
-          className="w-full sm:flex-1 font-bold h-11 rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all"
+          className="w-full sm:flex-1 font-bold h-11 text-xs shadow-md shadow-primary/10 transition-all"
         >
           {isProcessing ? (
             <>

@@ -1,17 +1,21 @@
 'use client';
 
 import React from 'react';
+
 import { useRouter } from 'next/navigation';
+import { useCartStore } from '@/stores';
+import { Button, Card, CardContent } from '@/components/ui';
 import { MapPin, Truck, CreditCard, CheckCircle2, ShoppingCart, ArrowLeft } from 'lucide-react';
+
+// Support milik features checkout sendiri
 import {
   CheckoutAddressForm,
   CheckoutShippingForm,
   CheckoutPaymentForm,
   OrderConfirmation,
 } from '@/features/checkout/components';
-import { useCheckoutStore, useCartStore } from '@/stores';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui';
+import { useCheckoutStore } from '@/features/checkout/stores/checkout.store';
+
 
 type StepType = 'address' | 'shipping' | 'payment' | 'confirmation';
 
@@ -39,7 +43,7 @@ export default function CheckoutPage() {
   if (items.length === 0 && step !== 'confirmation') {
     return (
       <div className="container mx-auto max-w-md py-20 px-4">
-        <div className="flex flex-col items-center justify-center text-center p-8 border border-border rounded-2xl bg-card shadow-sm space-y-5">
+        <div className="flex flex-col items-center justify-center text-center p-8 border border-border rounded-lg bg-card shadow-sm space-y-5">
           <div className="p-4 bg-muted text-muted-foreground rounded-full">
             <ShoppingCart className="h-8 w-8" />
           </div>
@@ -49,7 +53,7 @@ export default function CheckoutPage() {
               Silakan pilih dan masukkan produk idaman Anda ke dalam keranjang terlebih dahulu sebelum melakukan checkout.
             </p>
           </div>
-          <Button onClick={() => router.push('/cart')} className="w-full font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button onClick={() => router.push('/cart')} className="w-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90">
             <ArrowLeft className="mr-2 h-4 w-4" /> Kembali ke Keranjang
           </Button>
         </div>
@@ -71,7 +75,7 @@ export default function CheckoutPage() {
     <div className="container mx-auto max-w-3xl px-4 py-30 space-y-8 text-foreground">
       
       {/* 2. OPERASIONAL PROFESSIONAL STEPPER INDICATOR */}
-      <div className="w-full bg-card border border-border p-4 md:p-6 rounded-2xl shadow-sm">
+      <div className="w-full bg-card border border-border p-4 md:p-6 rounded-lg shadow-sm">
         <div className="relative flex items-center justify-between w-full">
           
           {/* Garis Progress Penghubung Belakang */}
@@ -115,7 +119,7 @@ export default function CheckoutPage() {
       </div>
 
       {/* 3. DYNAMIC STEP CONTAINER COMPONENT */}
-      <Card className="border border-border bg-card shadow-sm rounded-2xl overflow-hidden transition-all duration-300">
+      <Card className="shadow-sm overflow-hidden transition-all duration-300">
         <CardContent className="p-6 md:p-10">
           {step === 'address' && <CheckoutAddressForm onNext={handleNext} />}
           {step === 'shipping' && <CheckoutShippingForm onNext={handleNext} onBack={handleBack} />}

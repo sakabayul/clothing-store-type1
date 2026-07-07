@@ -2,13 +2,12 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, CreditCard, ShieldCheck, ShoppingBag } from 'lucide-react';
+
 import { formatPrice } from '@/utils';
-import { useCartStore, useCheckoutStore } from '@/stores';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui';
-import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
+import { useCartStore } from '@/stores';
+import { useCheckoutStore } from '@/features/checkout/stores/checkout.store';
+import { ArrowRight, CreditCard, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { Badge, Button, Card, CardContent, CardFooter, CardHeader, CardTitle, Separator } from '@/components/ui';
 
 export const CartSummary: React.FC = () => {
   const { subtotal, discount, total, items } = useCartStore();
@@ -17,11 +16,12 @@ export const CartSummary: React.FC = () => {
 
   // UX Operasional: Fungsi handler untuk mereset stepper checkout ke langkah awal
   const handleCheckoutInitiation = () => {
+    console.log()
     setStep('address');
   };
 
   return (
-    <Card className="border border-border bg-card shadow-sm rounded-2xl overflow-hidden sticky top-24 w-full">
+    <Card className="border border-border bg-card shadow-sm overflow-hidden sticky top-24 w-full">
       <CardHeader className="pb-4 bg-muted/20">
         <CardTitle className="text-base font-bold tracking-tight text-foreground flex items-center gap-2">
           <CreditCard className="h-4 w-4 text-muted-foreground" />
@@ -85,7 +85,6 @@ export const CartSummary: React.FC = () => {
           {isEmpty ? (
             <span>Keranjang Kosong</span>
           ) : (
-            /* Solusi: Tambahkan text-primary-foreground atau text-current di sini */
             <Link href="/checkout">
               Lanjut ke Pembayaran
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
