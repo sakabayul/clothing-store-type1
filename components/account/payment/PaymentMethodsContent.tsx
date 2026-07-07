@@ -6,14 +6,13 @@ import {
 } from '@/components/ui';
 
 import { useState } from 'react';
-import { SavedPayment } from '@/types/payment';
+import { SavedPayment } from '@/models/payment.model';
 import { AddPaymentForm } from './AddPaymentForm';
 import { PaymentCardItem } from './PaymentCardItem';
 import { Plus, ShieldCheck } from 'lucide-react';
-import { findPaymentByUserId } from '@/services/user.service';
+import { findUserPayment } from '@/services/payment.service';
 
-const userId = 'usr_01JAB9TW23R8F6';
-const INITIAL_PAYMENTS = await findPaymentByUserId(userId);
+const INITIAL_PAYMENTS = await findUserPayment();
 
 export function PaymentMethodsContent() {
   const [payments, setPayments] = useState<SavedPayment[]>(INITIAL_PAYMENTS);

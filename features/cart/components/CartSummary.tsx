@@ -16,7 +16,6 @@ export const CartSummary: React.FC = () => {
 
   // UX Operasional: Fungsi handler untuk mereset stepper checkout ke langkah awal
   const handleCheckoutInitiation = () => {
-    console.log()
     setStep('address');
   };
 

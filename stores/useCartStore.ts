@@ -1,10 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Cart } from '../models'; // Pastikan CartItem di-import dari model lokal Anda
-import type { OrderItem } from '@/models/order.model';
+import { Cart, CartItem } from '@/models'; // Pastikan CartItem di-import dari model lokal Anda
 
 interface CartStore extends Cart {
-  addItem: (item: OrderItem) => void;
+  addItem: (item: CartItem) => void;
   removeItem: (id: string, color: string, size: string) => void;
   updateQuantity: (id: string, color: string, size: string, quantity: number) => void;
   clearCart: () => void;
@@ -12,8 +11,8 @@ interface CartStore extends Cart {
   calculateTotals: () => void;
 }
 
-// Fungsi kalkulasi bekerja langsung menggunakan array OrderItem[] milik state.items
-const calculateTotals = (items: OrderItem[]): { subtotal: number; discount: number; total: number } => {
+// Fungsi kalkulasi bekerja langsung menggunakan array CartItem[] milik state.items
+const calculateTotals = (items: CartItem[]): { subtotal: number; discount: number; total: number } => {
   // 1. Original Subtotal: Total harga sebelum diskon (menggunakan originalPrice)
   const originalSubtotal = items.reduce((sum, item) => {
     const basePrice = item.originalPrice || item.price;
@@ -43,14 +42,14 @@ export const useCartStore = create<CartStore>()(
       subtotal: 0,
       discount: 0,
 
-      addItem: (newItem: OrderItem) => {
+      addItem: (newItem: CartItem) => {
         set((state) => {
-          // Cari data di dalam state.items (yang bertipe OrderItem)
+          // Cari data di dalam state.items (yang bertipe CartItem)
           const existingItem = state.items.find(
             (item) => item.id === newItem.id && item.color === newItem.color && item.size === newItem.size,
           );
 
-          let updatedItems: OrderItem[];
+          let updatedItems: CartItem[];
 
           if (existingItem) {
             updatedItems = state.items.map((item) =>
@@ -59,10 +58,10 @@ export const useCartStore = create<CartStore>()(
                 : item,
             );
           } else {
-            // Konversi dari bentuk 'CartItem' ke bentuk 'OrderItem' agar sesuai dengan tipe state.items
-            const orderItemFormat: OrderItem = {
+            // Konversi dari bentuk 'CartItem' ke bentuk 'CartItem' agar sesuai dengan tipe state.items
+            const orderItemFormat: CartItem = {
               id: newItem.id,
-              productId: newItem.id, // Memetakan slug atau custom ID ke productId
+              productId: newItem.productId, // Memetakan slug atau custom ID ke productId
               name: newItem.name,
               image: newItem.image,
               size: newItem.size,

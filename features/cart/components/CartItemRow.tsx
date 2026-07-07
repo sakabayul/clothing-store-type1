@@ -1,20 +1,20 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Plus, Minus, Trash2 } from 'lucide-react';
+
+import { CartItem } from '@/models';
 import { formatPrice } from '@/utils';
 import { useCartStore } from '@/stores';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { OrderItem } from '@/models/order.model';
+import { Badge, Button } from '@/components/ui';
+import { Plus, Minus, Trash2 } from 'lucide-react';
+
 
 interface CartItemRowProps {
-  item: OrderItem;
+  item: CartItem;
 }
 
-export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
+export function CartItemRow({ item }: CartItemRowProps) {
   const { updateQuantity, removeItem } = useCartStore();
 
   // Penyesuaian: Menggunakan properti finansial format flat baru

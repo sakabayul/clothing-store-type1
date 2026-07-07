@@ -76,34 +76,54 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
   };
 
   const handleAddToCart = async () => {
+    // 1. Guard Clauses (Validasi Awal)
     if (!isStockAvailable) return;
-    setIsAddingToCart(true);
+    if (!selectedColor || !selectedSize) {
+      toast.error('Pilihan Belum Lengkap', { description: 'Silakan pilih warna dan ukuran terlebih dahulu.' });
+      return;
+    }
 
-    const cartItem: OrderItem = {
-      id: product.id,
-      productId: product.id,
-      name: product.name,
-      image: product.images[0],
-      price: product.price,
-      color: selectedColor,
-      size: selectedSize,
-      quantity,
-    };
+    try {
+      setIsAddingToCart(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    addToCart(cartItem);
+      // 2. Pembuatan Data Payload
+      const cartItem: OrderItem = {
+        id: `${product.id}-${selectedColor}-${selectedSize}`, // Rekomendasi: ID Unik kombinasi varian
+        productId: product.id,
+        name: product.name,
+        image: product.images[0] || '/placeholder.png', // Fallback aman jika array gambar kosong
+        price: product.price,
+        color: selectedColor,
+        size: selectedSize,
+        quantity,
+      };
 
-    toast.success('Berhasil Ditambahkan', {
-      description: `${quantity}x ${product.name} (${selectedColor} - Ukuran ${selectedSize}) masuk ke keranjang.`,
-      icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
-      action: {
-        label: 'Lihat Keranjang',
-        onClick: () => (window.location.href = '/cart'),
-      },
-    });
+      // 3. Proses Asinkronus (Simulasi / API Hit)
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      addToCart(cartItem); // Buat asinkronus jika nanti terhubung ke backend/database
 
-    setIsAddingToCart(false);
-    setQuantity(1);
+      // 4. Feedback Sukses (UX)
+      toast.success('Berhasil Ditambahkan', {
+        description: `${quantity}x ${product.name} (${selectedColor} - Ukuran ${selectedSize}) masuk ke keranjang.`,
+        icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
+        action: {
+          label: 'Lihat Keranjang',
+          onClick: () => router.push('/cart'), // Menggunakan navigasi SPA Next.js tanpa refresh halaman
+        },
+      });
+
+      // Reset quantity hanya jika berhasil
+      setQuantity(1);
+
+    } catch (error) {
+      console.error('Gagal menambahkan ke keranjang:', error);
+      toast.error('Gagal Menambahkan', {
+        description: 'Terjadi kesalahan sistem, silakan coba beberapa saat lagi.',
+      });
+    } finally {
+      // 5. Cleanup State (Pasti dieksekusi baik sukses maupun gagal)
+      setIsAddingToCart(false);
+    }
   };
 
   return (

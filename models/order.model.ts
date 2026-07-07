@@ -3,7 +3,7 @@ import { UserAddress } from './user.model';
 export type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
 
 export interface OrderItem {
-  id: string;
+  id?: string;
   productId: string;
   name: string;
   image: string;
