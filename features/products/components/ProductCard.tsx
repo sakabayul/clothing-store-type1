@@ -18,8 +18,11 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
   const mounted = useHydrated();
-  const { isInWishlist, addItem, removeItem } = useWishlistStore();
-  const inWishlist = isInWishlist(product.id);
+  const { addItem, removeItem } = useWishlistStore();
+
+  const items = useWishlistStore(state => state.items);
+  const inWishlist = items.includes(product.id);
+  
   const discountPercent = getDiscountPercentage(product.price, product.discountPrice);
   const isAvailable = product.variants.some((v) => v.stock > 0);
 

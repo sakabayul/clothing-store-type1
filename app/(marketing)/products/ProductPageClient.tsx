@@ -11,6 +11,7 @@ import { useProductsInfinite } from '@/hooks/useProducts';
 import type { ProductFilterParams } from '@/models';
 import { PackageOpen, AlertCircle, Sparkles } from 'lucide-react';
 
+
 function ProductPageClientInner() {
   const searchParams = useSearchParams();
 

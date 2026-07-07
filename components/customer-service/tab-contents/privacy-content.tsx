@@ -1,4 +1,8 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
+import {
+  Card, CardContent, CardDescription, CardHeader,
+  CardTitle,
+} from '@/components/ui';
+
 
 export function PrivacyContent() {
   return (

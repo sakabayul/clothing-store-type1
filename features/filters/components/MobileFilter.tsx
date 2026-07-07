@@ -1,6 +1,11 @@
+import {
+  Button, Sheet, SheetContent, SheetHeader, SheetTitle,
+  SheetTrigger,
+} from '@/components/ui';
+
 import { Filter } from 'lucide-react';
 import { ProductFilter } from '@/features/filters';
-import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui';
+
 
 export function MobileFilter() {
   return (

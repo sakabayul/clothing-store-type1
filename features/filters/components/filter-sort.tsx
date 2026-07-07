@@ -1,12 +1,10 @@
 'use client';
 
 import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+  Select, SelectContent, SelectItem, SelectTrigger, 
+  SelectValue,
 } from '@/components/ui'; //Butuh Components dari Shadcn UI
+
 
 interface FilterSortProps {
   value: string;

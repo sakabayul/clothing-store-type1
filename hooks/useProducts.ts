@@ -2,6 +2,7 @@ import { ProductFilterParams } from "@/models";
 import { useQuery, useInfiniteQuery  } from '@tanstack/react-query';
 import { fetchProductsByIds, fetchProductsLimit, fetchTopDiscountProducts, fetchProductsInfinite } from "@/services/product.service";
 
+
 export function useProductsByIds(ids: string[]) {
   return useQuery({
     queryKey: ['products', ids],

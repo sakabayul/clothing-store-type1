@@ -7,6 +7,7 @@ import { CartItemRow, CartSummary } from '@/features/cart/components';
 import { ShoppingBag, ArrowLeft, ShoppingCart } from 'lucide-react';
 import { Badge, Button, Card, CardContent, Separator } from '@/components/ui';
 
+
 export default function CartPage() {
   const { items } = useCartStore();
 

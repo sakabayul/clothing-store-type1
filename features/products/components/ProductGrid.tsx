@@ -4,6 +4,7 @@ import type { Product } from '@/models';
 import { ProductCard } from './ProductCard';
 import { ProductCardSkeleton } from './skeleton/ProductCardSkeleton';
 
+
 interface ProductGridProps {
   products: Product[];
   lengthSkeletons?: number;

@@ -1,6 +1,7 @@
 import { PromoSection } from '@/components/home/PromoSection';
 import { HeroSection, CategoriesSection, DiscountSection, ProductsSection, GenderBannerSection } from '@/components/home';
 
+
 export default function Home() {
   return (
     <div>

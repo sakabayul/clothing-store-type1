@@ -1,4 +1,9 @@
-import {  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
+import {
+  Accordion, AccordionContent, AccordionItem,
+  AccordionTrigger, Card, CardContent,
+  CardDescription, CardHeader, CardTitle
+} from '@/components/ui';
+
 
 export function FaqsContent() {
   return (

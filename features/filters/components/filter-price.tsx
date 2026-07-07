@@ -3,6 +3,7 @@
 import React from 'react';
 import { Slider } from '@/components/ui'; //Butuh Components dari Shadcn UI
 
+
 interface FilterPriceProps {
   minPrice: number;
   maxPrice: number;

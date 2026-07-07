@@ -1,9 +1,12 @@
 'use client';
 
+import {
+  Select, SelectContent, SelectItem, SelectTrigger,
+  SelectValue, Separator, ToggleGroup, ToggleGroupItem,
+} from '@/components/ui';
+
 import { SlidersHorizontal, Users, Mars, Venus } from 'lucide-react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Separator } from '@/components/ui/separator';
+
 
 interface WishlistFilterProps {
   gender: string;

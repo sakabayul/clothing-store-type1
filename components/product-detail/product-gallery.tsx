@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import { getDiscountPercentage } from '@/utils';
 import { Badge, Button, Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui';
 
+
 interface ProductGalleryProps {
   product: Product;
 }

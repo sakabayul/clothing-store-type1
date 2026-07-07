@@ -1,30 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { FileText, Ruler, Info, ShieldAlert } from 'lucide-react';
+
 import { 
-  Tabs, 
-  TabsContent, 
-  TabsList, 
-  TabsTrigger,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  Tabs, TabsContent, TabsList, TabsTrigger,
+  Table, TableBody, TableCell, TableHead,
+  TableHeader, TableRow,
 } from '@/components/ui';
 
-// Struktur Data Mocking/Prop untuk keperluan operasional retail fashion
-interface SizeGuideItem {
-  size: string;
-  lengthFromShoulder: number;
-  chest: number;
-  armhole: number;
-  sleeveOpening: number;
-  sleeveLength: number;
-  bottomWidth: number;
-}
+import { SizeGuideItem } from '@/models'; // Product.model.ts
+import { FileText, Ruler, Info, ShieldAlert } from 'lucide-react';
+
 
 interface ProductTabsProps {
   description: string;

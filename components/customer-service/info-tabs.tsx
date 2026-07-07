@@ -12,6 +12,7 @@ import { ShippingContent } from './tab-contents/shipping-content';
 import { PrivacyContent } from './tab-contents/privacy-content';
 import { TermsContent } from './tab-contents/terms-content';
 
+
 function InfoTabsInner() {
   const searchParams = useSearchParams();
   const defaultTab = searchParams.get('tab') || 'faqs';

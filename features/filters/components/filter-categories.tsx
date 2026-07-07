@@ -1,15 +1,11 @@
 'use client';
 
 import { Checkbox } from '@/components/ui'; //Butuh Components dari Shadcn UI
+import { Category } from '../types/filter.type';
 
-interface CategoryItem {
-  id: string;
-  name: string;
-  slug: string;
-}
 
 interface FilterCategoriesProps {
-  categories: CategoryItem[];
+  categories: Category[];
   selectedSlugs: string[];
   onChange: (slug: string) => void;
 }

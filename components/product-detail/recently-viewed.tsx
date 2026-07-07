@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { History } from 'lucide-react';
-import type { Product } from '@/models';
 import { ProductGrid } from '@/features/products';
+import type { Product } from '@/models';
+import { useEffect, useState } from 'react';
+
 
 interface RecentlyViewedProps {
   currentProduct: Product;
 }
 
-const LOCAL_STORAGE_KEY = 'vibe_retail_recently_viewed';
+const LOCAL_STORAGE_KEY = "vibe_retail_recently_viewed";
 const MAX_ITEMS = 4; // Batas item operasional UI
 
 export function RecentlyViewed({ currentProduct }: RecentlyViewedProps) {

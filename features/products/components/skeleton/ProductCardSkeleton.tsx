@@ -1,7 +1,5 @@
-'use client';
+import { Card, CardContent, CardFooter, Skeleton } from '@/components/ui';
 
-import { Card, CardContent, CardFooter } from '@/components/ui';
-import { Skeleton } from '@/components/ui/skeleton';
 
 export function ProductCardSkeleton() {
   return (

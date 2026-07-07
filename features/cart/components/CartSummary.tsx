@@ -9,6 +9,7 @@ import { useCheckoutStore } from '@/features/checkout/stores/checkout.store';
 import { ArrowRight, CreditCard, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { Badge, Button, Card, CardContent, CardFooter, CardHeader, CardTitle, Separator } from '@/components/ui';
 
+
 export const CartSummary: React.FC = () => {
   const { subtotal, discount, total, items } = useCartStore();
   const isEmpty = items.length === 0;

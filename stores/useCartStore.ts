@@ -1,13 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { Cart, CartItem } from '@/models'; // Pastikan CartItem di-import dari model lokal Anda
+import { Cart, CartItem } from '@/models';
+
 
 interface CartStore extends Cart {
   addItem: (item: CartItem) => void;
   removeItem: (id: string, color: string, size: string) => void;
   updateQuantity: (id: string, color: string, size: string, quantity: number) => void;
   clearCart: () => void;
-  getItemCount: () => number;
   calculateTotals: () => void;
 }
 
@@ -36,7 +36,7 @@ const calculateTotals = (items: CartItem[]): { subtotal: number; discount: numbe
 
 export const useCartStore = create<CartStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       items: [],
       total: 0,
       subtotal: 0,
@@ -127,10 +127,6 @@ export const useCartStore = create<CartStore>()(
           subtotal: 0,
           discount: 0,
         });
-      },
-
-      getItemCount: () => {
-        return get().items.reduce((sum, item) => sum + item.quantity, 0);
       },
 
       calculateTotals: () => {

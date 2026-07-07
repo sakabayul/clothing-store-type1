@@ -13,6 +13,7 @@ import { FilterCategories } from './components/filter-categories';
 import { FilterSizes } from './components/filter-sizes';
 import { FilterGender } from './components/filter-gender';
 
+
 export function ProductFilter() {
   const maxPrice = 500000;
   const router = useRouter();

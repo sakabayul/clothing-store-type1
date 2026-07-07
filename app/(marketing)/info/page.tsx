@@ -2,6 +2,7 @@ import { InfoTabs } from '@/components/customer-service/info-tabs';
 import { Separator } from '@/components/ui';
 import { ContactHero } from '@/components/customer-service/contact-hero';
 
+
 export default function CustomerServicePage() {
   return (
     <div className="container mx-auto px-4 py-10 max-w-6xl space-y-10 min-h-screen bg-background">

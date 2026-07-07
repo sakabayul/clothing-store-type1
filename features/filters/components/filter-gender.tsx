@@ -3,6 +3,7 @@
 import { Users, Mars, Venus } from 'lucide-react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui';
 
+
 interface FilterGenderProps {
   value: string; // 'all' | 'men' | 'women'
   onChange: (value: string) => void;

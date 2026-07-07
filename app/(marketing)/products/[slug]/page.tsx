@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { ProductDetailClient } from '@/components/product-detail/ProductDetailClient';
 import { getProductBySlug, getProductsByCategories } from '@/services/product.service';
 
+
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ]
   };
 }
+
 export default async function ProductDetailPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;

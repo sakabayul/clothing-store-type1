@@ -2,6 +2,7 @@ import { Star } from 'lucide-react';
 import { formatPrice } from '@/utils';
 import type { Product } from '@/models';
 
+
 interface ProductInfoProps {
   product: Product;
 }

@@ -1,11 +1,10 @@
-'use client';
-
 import Link from 'next/link';
 
 import { Button } from '@/components/ui';
-import { ArrowRight, ThumbsUp } from 'lucide-react';
 import { ProductGrid } from '@/features/products';
 import type { Product } from '@/models';
+import { ArrowRight, ThumbsUp } from 'lucide-react';
+
 
 interface ProductRecommendationsProps {
   products: Product[];

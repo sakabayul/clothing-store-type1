@@ -17,6 +17,7 @@ import { ProductInfo } from '@/components/product-detail/product-info';
 import { ProductGallery } from '@/components/product-detail/product-gallery';
 import { ProductVariants } from '@/components/product-detail/product-variants';
 
+
 interface ProductDetailProps {
   product: Product;
   recommendedProducts: Product[];
@@ -39,8 +40,10 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
 
   // Stores
   const { addItem: addToCart } = useCartStore();
-  const { isInWishlist, addItem: addToWishlist, removeItem: removeFromWishlist } = useWishlistStore();
-  const inWishlist = isInWishlist(product.id);
+  const { addItem: addToWishlist, removeItem: removeFromWishlist } = useWishlistStore();
+  
+  const items = useWishlistStore(state => state.items);
+  const inWishlist = items.includes(product.id);
 
   // 2. DERIVING VARIANT STATE: Cari varian yang aktif saat ini berdasarkan kombinasi warna & ukuran
   const currentVariant = product.variants.find(

@@ -10,6 +10,7 @@ import { useWishlistStore } from '@/stores';
 import { useState, useMemo } from 'react';
 import { Heart, ShoppingBag, HeartOff } from 'lucide-react';
 
+
 export function WishlistContent() {
   const { items: wishlistIds } = useWishlistStore();
   const { data: allWishlistProducts = [], isLoading } = useProductsByIds(wishlistIds);
@@ -53,7 +54,7 @@ export function WishlistContent() {
               Belum ada produk yang kamu simpan. Jelajahi katalog toko kami dan ketuk ikon hati pada barang yang kamu incar!
             </p>
           </div>
-          <Button size="lg" asChild className="px-6 h-11 bg-primary text-primary-foreground shadow-md shadow-primary/10 transition-all active:scale-95 font-bold text-xs uppercase tracking-wider">
+          <Button size="lg" asChild className="px-6 h-11 !text-primary-foreground shadow-md shadow-primary/10 transition-all active:scale-95 font-bold text-xs uppercase tracking-wider">
             <Link href="/products" className="gap-2">
               <ShoppingBag className="h-4 w-4" /> Jelajahi Produk
             </Link>

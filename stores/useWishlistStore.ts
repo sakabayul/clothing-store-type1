@@ -1,18 +1,16 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+
 interface WishlistStore {
   items: string[]; // product ids
   addItem: (productId: string) => void;
   removeItem: (productId: string) => void;
-  isInWishlist: (productId: string) => boolean;
-  clearWishlist: () => void;
-  getItemCount: () => number;
 }
 
 export const useWishlistStore = create<WishlistStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       items: [],
 
       addItem: (productId: string) => {
@@ -28,18 +26,6 @@ export const useWishlistStore = create<WishlistStore>()(
         set((state) => ({
           items: state.items.filter((id) => id !== productId),
         }));
-      },
-
-      isInWishlist: (productId: string) => {
-        return get().items.includes(productId);
-      },
-
-      clearWishlist: () => {
-        set({ items: [] });
-      },
-
-      getItemCount: () => {
-        return get().items.length;
       },
     }),
     {

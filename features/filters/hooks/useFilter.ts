@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchCategories } from '../services/filter.service';
 
+
 export function useFilterCategories() {
   return useQuery({
     queryKey: ['categories'],

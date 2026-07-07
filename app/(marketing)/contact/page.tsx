@@ -1,26 +1,22 @@
 'use client';
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { 
-  MapPin, 
-  Mail, 
-  Clock, 
-  Send, 
-  Loader2, 
-  MessageSquare 
+  MapPin, Mail, Clock, Send, Loader2, 
+  MessageSquare,
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
-
 import {
-  Button,
-  Input,
-  Textarea,
-  Card,
+  Button, Input, Textarea, Card,
   CardContent,
 } from '@/components/ui';
+
+import { useForm } from 'react-hook-form';
+import { useState } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+// Validasi Zod Schema
 import { contactSchema, type ContactInput } from '@/schemas/contact.schema';
+
 
 export default function ContactPage() {
   const [isLoading, setIsLoading] = useState(false);
