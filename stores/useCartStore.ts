@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CartItem, Cart } from '../models';
+import type { Cart } from '../models'; // Pastikan CartItem di-import dari model lokal Anda
+import type { OrderItem } from '@/models/order.model';
 
 interface CartStore extends Cart {
-  addItem: (item: CartItem) => void;
+  addItem: (item: OrderItem) => void;
   removeItem: (id: string, color: string, size: string) => void;
   updateQuantity: (id: string, color: string, size: string, quantity: number) => void;
   clearCart: () => void;
@@ -11,19 +12,27 @@ interface CartStore extends Cart {
   calculateTotals: () => void;
 }
 
-const calculateTotals = (items: CartItem[]): { subtotal: number; discount: number; total: number } => {
-  const subtotal = items.reduce((sum, item) => {
-    const price = item.discountPrice || item.price;
-    return sum + price * item.quantity;
+// Fungsi kalkulasi bekerja langsung menggunakan array OrderItem[] milik state.items
+const calculateTotals = (items: OrderItem[]): { subtotal: number; discount: number; total: number } => {
+  // 1. Original Subtotal: Total harga sebelum diskon (menggunakan originalPrice)
+  const originalSubtotal = items.reduce((sum, item) => {
+    const basePrice = item.originalPrice || item.price;
+    return sum + basePrice * item.quantity;
   }, 0);
 
-  const originalSubtotal = items.reduce((sum, item) => {
+  // 2. Total Net: Total harga riil setelah diskon yang wajib dibayar user (menggunakan item.price)
+  const subtotalNet = items.reduce((sum, item) => {
     return sum + item.price * item.quantity;
   }, 0);
 
-  const discount = originalSubtotal - subtotal;
+  // 3. Nominal potongan diskon murni
+  const discount = originalSubtotal - subtotalNet;
 
-  return { subtotal, discount, total: subtotal };
+  return { 
+    subtotal: originalSubtotal, 
+    discount, 
+    total: subtotalNet 
+  };
 };
 
 export const useCartStore = create<CartStore>()(
@@ -34,21 +43,35 @@ export const useCartStore = create<CartStore>()(
       subtotal: 0,
       discount: 0,
 
-      addItem: (newItem: CartItem) => {
+      addItem: (newItem: OrderItem) => {
         set((state) => {
+          // Cari data di dalam state.items (yang bertipe OrderItem)
           const existingItem = state.items.find(
             (item) => item.id === newItem.id && item.color === newItem.color && item.size === newItem.size,
           );
 
-          let updatedItems;
+          let updatedItems: OrderItem[];
+
           if (existingItem) {
             updatedItems = state.items.map((item) =>
               item.id === newItem.id && item.color === newItem.color && item.size === newItem.size
-                ? { ...item, quantity: Math.min(item.quantity + newItem.quantity, item.maxStock) }
+                ? { ...item, quantity: item.quantity + newItem.quantity } // Batasi kuantitas di komponen UI via newItem jika perlu
                 : item,
             );
           } else {
-            updatedItems = [...state.items, newItem];
+            // Konversi dari bentuk 'CartItem' ke bentuk 'OrderItem' agar sesuai dengan tipe state.items
+            const orderItemFormat: OrderItem = {
+              id: newItem.id,
+              productId: newItem.id, // Memetakan slug atau custom ID ke productId
+              name: newItem.name,
+              image: newItem.image,
+              size: newItem.size,
+              color: newItem.color,
+              price: newItem.price,
+              originalPrice: newItem.price, // Harga asli sebelum didiskon
+              quantity: newItem.quantity
+            };
+            updatedItems = [...state.items, orderItemFormat];
           }
 
           const { subtotal, discount, total } = calculateTotals(updatedItems);
@@ -83,7 +106,7 @@ export const useCartStore = create<CartStore>()(
         set((state) => {
           const updatedItems = state.items.map((item) =>
             item.id === id && item.color === color && item.size === size
-              ? { ...item, quantity: Math.min(Math.max(quantity, 1), item.maxStock) }
+              ? { ...item, quantity: Math.max(quantity, 1) }
               : item,
           );
 

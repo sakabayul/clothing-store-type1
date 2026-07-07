@@ -1,7 +1,7 @@
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-
 import { 
   CheckCircle2, Calendar, Hash, Wallet, AlertTriangle, 
   Copy, Check, ShoppingBag, Home, Truck, MapPin, Receipt 
@@ -10,8 +10,6 @@ import {
   Alert, AlertDescription, AlertTitle, Badge, Button,
   Card, CardContent, CardHeader, CardTitle, Separator,
 } from '@/components/ui';
-
-import React, { useState } from 'react';
 import { useCheckoutStore } from '@/stores';
 import { formatPrice, formatDate } from '@/utils';
 
@@ -19,7 +17,7 @@ export const OrderConfirmation: React.FC = () => {
   const { order } = useCheckoutStore();
   const [copied, setCopied] = useState(false);
 
-  // UX Operasional: Simulasi fitur copy kode VA jika ada
+  // UX Operasional: Simulasi fitur copy kode VA atau instruksi pembayaran
   const handleCopyCode = (code: string) => {
     navigator.clipboard.writeText(code);
     setCopied(true);
@@ -35,7 +33,7 @@ export const OrderConfirmation: React.FC = () => {
         </div>
         <h2 className="text-xl font-bold text-foreground mb-1">Pesanan Tidak Ditemukan</h2>
         <p className="text-sm text-muted-foreground mb-6">ID Invoice salah atau sesi checkout Anda telah kedaluwarsa.</p>
-        <Button asChild variant="outline" className="w-full">
+        <Button asChild variant="outline" className="w-full rounded-xl">
           <Link href="/">Kembali ke Beranda</Link>
         </Button>
       </div>
@@ -54,7 +52,7 @@ export const OrderConfirmation: React.FC = () => {
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
             Pesanan Berhasil Dibuat!
           </h1>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+          <p className="text-sm text-muted-foreground max-w-sm mx-auto font-light">
             Terima kasih atas kepercayaan Anda belanja bersama kami.
           </p>
         </div>
@@ -65,10 +63,10 @@ export const OrderConfirmation: React.FC = () => {
         <CardContent className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
           <div className="space-y-1">
             <span className="text-muted-foreground flex items-center gap-1">
-              <Hash className="h-3 w-3" /> ID Pesanan
+              <Hash className="h-3 w-3" /> No. Invoice
             </span>
-            <p className="font-bold text-foreground text-sm tracking-tight truncate" title={order.id}>
-              {order.id}
+            <p className="font-bold text-foreground text-sm tracking-tight truncate" title={order.invoiceNumber}>
+              {order.invoiceNumber}
             </p>
           </div>
           <div className="space-y-1">
@@ -84,7 +82,7 @@ export const OrderConfirmation: React.FC = () => {
               <Wallet className="h-3 w-3" /> Status
             </span>
             <div>
-              <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-bold px-2 py-0">
+              <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-bold px-2 py-0 rounded-md">
                 {order.status}
               </Badge>
             </div>
@@ -93,28 +91,30 @@ export const OrderConfirmation: React.FC = () => {
             <span className="text-muted-foreground flex items-center gap-1">
               <Receipt className="h-3 w-3" /> Total Tagihan
             </span>
-            <p className="font-extrabold text-foreground text-sm tracking-tight text-primary">
+            <p className="font-extrabold text-sm tracking-tight text-primary">
               {formatPrice(order.total)}
             </p>
           </div>
         </CardContent>
       </Card>
 
-      {/* 4. PAYMENT INSTRUCTIONS BLOCK (Khakis Virtual Account) */}
-      {order.paymentMethod === 'VA' && order.paymentInstruction && (
-        <Alert className="border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-500 rounded-xl p-5 shadow-sm">
+      {/* 4. PAYMENT INSTRUCTIONS BLOCK (VA / QRIS) */}
+      {order.paymentInstruction && (
+        <Alert className="border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-500 rounded-2xl p-5 shadow-sm">
           <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-500" />
-          <AlertTitle className="font-bold text-sm tracking-tight mb-2">Instruksi Pembayaran Virtual Account</AlertTitle>
+          <AlertTitle className="font-bold text-sm tracking-tight mb-2">
+            Instruksi Pembayaran {order.paymentMethod}
+          </AlertTitle>
           <AlertDescription className="space-y-3">
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between bg-background/60 p-3 rounded-lg border border-amber-500/10 mt-1">
-              <code className="text-base font-mono font-bold tracking-wider text-foreground">
+            <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between bg-background/60 p-3 rounded-xl border border-amber-500/10 mt-1">
+              <code className="text-sm font-mono font-bold tracking-tight text-foreground break-all">
                 {order.paymentInstruction}
               </code>
               <Button
                 size="sm"
                 variant="outline"
                 onClick={() => handleCopyCode(order.paymentInstruction!)}
-                className="h-8 gap-1.5 text-xs font-semibold border-amber-500/20 hover:bg-amber-500/10 shrink-0 text-amber-700 dark:text-amber-500"
+                className="h-8 gap-1.5 text-xs font-semibold border-amber-500/20 hover:bg-amber-500/10 shrink-0 text-amber-700 dark:text-amber-500 rounded-lg self-end sm:self-center"
               >
                 {copied ? (
                   <>
@@ -122,13 +122,13 @@ export const OrderConfirmation: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" /> Salin Kode
+                    <Copy className="h-3.5 w-3.5" /> Salin Info
                   </>
                 )}
               </Button>
             </div>
             <p className="text-xs text-amber-700/90 font-medium">
-              *Harap selesaikan pembayaran dalam kurun waktu maksimal 24 jam untuk menghindari pembatalan otomatis oleh sistem.
+              *Harap selesaikan pembayaran segera agar pesanan Anda dapat langsung kami kemas dan serahkan ke kurir.
             </p>
           </AlertDescription>
         </Alert>
@@ -153,15 +153,16 @@ export const OrderConfirmation: React.FC = () => {
                   <div className="space-y-0.5">
                     <p className="font-bold text-foreground tracking-tight leading-tight">{item.name}</p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">
-                      <span className="capitalize">{item.color}</span>
+                      <span className="capitalize">Warna: {item.color}</span>
                       <span>•</span>
                       <span>Ukuran: {item.size}</span>
                       <span>•</span>
                       <span>{item.quantity}x</span>
                     </div>
                   </div>
+                  {/* Perubahan: Langsung mengalikan harga bersih karena data item sudah flat di order format baru */}
                   <span className="font-semibold text-foreground shrink-0">
-                    {formatPrice((item.discountPrice || item.price) * item.quantity)}
+                    {formatPrice(item.price * item.quantity)}
                   </span>
                 </div>
               ))}
@@ -170,17 +171,31 @@ export const OrderConfirmation: React.FC = () => {
 
           <Separator className="bg-border/60" />
 
-          {/* Shipping Address Information Section */}
+          {/* Perubahan: Menyesuaikan properti ke sub-objek 'shippingAddress' baru */}
           <div className="space-y-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5" /> Alamat Pengiriman
             </h3>
             <div className="text-sm space-y-0.5 font-light text-muted-foreground">
-              <p className="font-bold text-foreground">{order.address.fullName}</p>
-              <p>{order.address.street}</p>
-              <p>{order.address.city}, {order.address.postalCode}</p>
-              <p>{order.address.province}</p>
-              <p className="text-xs mt-1 font-medium text-foreground">No. Telepon: {order.address.phone}</p>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="font-bold text-foreground">{order.shippingAddress.receiverName}</span>
+                <Badge variant="outline" className="text-[10px] font-bold px-1.5 py-0 uppercase bg-muted/50 rounded-md">
+                  {order.shippingAddress.label}
+                </Badge>
+              </div>
+              <p className="leading-relaxed text-foreground/90">{order.shippingAddress.fullAddress}</p>
+              <p className="text-xs">
+                Kode Pos: <span className="font-medium text-foreground">{order.shippingAddress.postalCode}</span>
+              </p>
+              <p className="text-xs text-muted-foreground/70 font-mono mt-0.5">
+                Reg-ID: {order.shippingAddress.provinceId}.{order.shippingAddress.cityId}.{order.shippingAddress.districtId}.{order.shippingAddress.subdistrictId}
+              </p>
+              {order.shippingAddress.notes && (
+                <p className="text-xs mt-1.5 bg-muted/40 p-2 rounded-lg border border-border/40 text-foreground italic font-mono">
+                  Catatan: &quot;{order.shippingAddress.notes}&quot;
+                </p>
+              )}
+              <p className="text-xs pt-1 font-semibold text-foreground">No. Telepon: {order.shippingAddress.phone}</p>
             </div>
           </div>
 
@@ -210,12 +225,12 @@ export const OrderConfirmation: React.FC = () => {
 
       {/* 6. CALL TO ACTION BUTTON BAR */}
       <div className="flex flex-col sm:flex-row gap-3 pt-2">
-        <Button variant="outline" size="lg" asChild className="w-full sm:flex-1 h-11">
+        <Button variant="outline" size="lg" asChild className="w-full sm:flex-1 h-11 rounded-xl">
           <Link href="/" className="flex items-center justify-center gap-2">
             <Home className="h-4 w-4" /> Kembali ke Beranda
           </Link>
         </Button>
-        <Button size="lg" className="w-full sm:flex-1 h-11">
+        <Button size="lg" className="w-full sm:flex-1 h-11" asChild>
           <Link href="/products" className="flex items-center justify-center gap-2">
             <ShoppingBag className="h-4 w-4" /> Lanjut Belanja Lagi
           </Link>

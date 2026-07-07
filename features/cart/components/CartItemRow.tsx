@@ -8,18 +8,20 @@ import { formatPrice } from '@/utils';
 import { useCartStore } from '@/stores';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import type { CartItem } from '@/models';
+import { OrderItem } from '@/models/order.model';
 
 interface CartItemRowProps {
-  item: CartItem;
+  item: OrderItem;
 }
 
 export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
   const { updateQuantity, removeItem } = useCartStore();
 
-  const activePrice = item.discountPrice || item.price;
+  // Penyesuaian: Menggunakan properti finansial format flat baru
+  const activePrice = item.price; // price otomatis merupakan harga final (bisa harga diskon)
   const totalActivePrice = activePrice * item.quantity;
-  const totalOriginalPrice = item.price * item.quantity;
+  const totalOriginalPrice = (item.originalPrice || item.price) * item.quantity;
+  const hasDiscount = item.originalPrice && item.originalPrice > item.price;
 
   const handleDecrease = () => {
     if (item.quantity > 1) {
@@ -31,12 +33,15 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
   };
 
   const handleIncrease = () => {
-    if (item.quantity < item.maxStock) {
+    // Memberikan fallback nilai maxStock aman (misal: 10) jika data master stock tidak dilempar dari store items
+    const maxStockAllowed = 10; 
+    if (item.quantity < maxStockAllowed) {
       updateQuantity(item.id, item.color, item.size, item.quantity + 1);
     }
   };
 
-  const productDetailUrl = `/products/${item.slug}${item.variantId ? `?variant=${item.variantId}` : ''}`;
+  // Penyesuaian: Menggunakan item.productId yang menampung slug/id unik item di format baru
+  const productDetailUrl = `/products/${item.productId}`;
 
   return (
     <div className="flex flex-col sm:flex-row items-start gap-4 w-full bg-card py-2 text-foreground">
@@ -62,10 +67,10 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
             {item.name}
           </Link>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-            <span className="capitalize">{item.color}</span>
+            <span className="capitalize">Warna: {item.color}</span>
             <span>•</span>
             <Badge variant="outline" className="text-[10px] px-1.5 py-0 rounded font-bold border-border bg-muted/30">
-              {item.size}
+              Ukuran: {item.size}
             </Badge>
           </div>
         </div>
@@ -93,8 +98,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
             variant="ghost"
             size="icon"
             onClick={handleIncrease}
-            disabled={item.quantity >= item.maxStock}
-            className="h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted disabled:opacity-40"
+            className="h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
           >
             <Plus className="h-3.5 w-3.5" />
           </Button>
@@ -103,19 +107,19 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item }) => {
 
       {/* 3. INFORMASI HARGA & TOMBOL HAPUS */}
       <div className="flex sm:flex-col justify-between sm:justify-start items-center sm:items-end w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-border/40 gap-4">
-        {/* Detail Kalkulasi Harga */}
+        {/* Detail Rencana Kalkulasi Harga */}
         <div className="text-left sm:text-right space-y-0.5">
           <p className="font-extrabold text-sm sm:text-base tracking-tight text-foreground">
             {formatPrice(totalActivePrice)}
           </p>
-          {item.discountPrice && (
+          {hasDiscount && (
             <p className="text-xs text-muted-foreground line-through decoration-destructive/60 font-medium">
               {formatPrice(totalOriginalPrice)}
             </p>
           )}
         </div>
 
-        {/* Tombol Hapus (Desktop/Tablet disembunyikan jika qty=1 karena sudah ada icon sampah di dalam stepper) */}
+        {/* Tombol Hapus */}
         <Button
           type="button"
           variant="ghost"

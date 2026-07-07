@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-
 import { formatPrice } from '@/utils';
 import { OrderDetailSheet } from './OrderDetailSheet';
 import { Order, OrderStatus } from '@/models/order.model';
@@ -40,7 +39,7 @@ export function OrderCard({ order }: OrderCardProps) {
         <div className="p-4 bg-muted/70 border-b border-border flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-bold text-foreground tracking-tight">{order.invoiceNumber}</span>
-            <span className="text-foreground">
+            <span className="text-muted-foreground">
               {new Date(order.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
             </span>
           </div>
@@ -68,10 +67,11 @@ export function OrderCard({ order }: OrderCardProps) {
               <h4 className="font-bold text-sm sm:text-base text-foreground tracking-tight truncate max-w-[280px] sm:max-w-md">
                 {firstItem.name}
               </h4>
-              <p className="text-xs text-foreground">
-                Varian: <span className="font-medium text-foreground">{firstItem.variant.color}</span> | Ukuran: <span className="font-medium text-foreground">{firstItem.variant.size}</span>
+              {/* Perubahan: Membaca properti flat (.color dan .size) langsung dari format baru */}
+              <p className="text-xs text-muted-foreground">
+                Varian: <span className="font-medium text-foreground">{firstItem.color}</span> | Ukuran: <span className="font-medium text-foreground">{firstItem.size}</span>
               </p>
-              <p className="text-xs text-foreground">
+              <p className="text-xs text-muted-foreground">
                 {firstItem.quantity} x <span className="font-medium text-foreground">{displayPrice(firstItem.price)}</span>
               </p>
               
@@ -83,20 +83,26 @@ export function OrderCard({ order }: OrderCardProps) {
             </div>
           </div>
 
-          <div className="flex sm:flex-col justify-between sm:justify-center items-center sm:items-end border-t sm:border-t-0 pt-3 sm:pt-0 border-border/40 border-dashed text-right">
-            <span className="text-xs text-foreground">Total Belanja</span>
+          {/* Perubahan: Mengubah totalAmount ke properti finansial baru order.total */}
+          <div className="flex sm:flex-col justify-between sm:justify-center items-center sm:items-end border-t sm:border-t-0 pt-3 sm:pt-0 border-border/40 border-dashed text-right w-full sm:w-auto">
+            <span className="text-xs text-muted-foreground">Total Belanja</span>
             <span className="font-black text-sm sm:text-lg tracking-tight text-foreground">
-              {displayPrice(order.totalAmount)}
+              {displayPrice(order.total)}
             </span>
           </div>
         </div>
 
         {/* Bawah: Pengiriman & Tombol Navigasi */}
         <div className="p-4 bg-muted/70 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-foreground w-full sm:w-auto text-left">
-            {order.shippingInfo && (
+          <div className="text-xs text-muted-foreground w-full sm:w-auto text-left">
+            {/* Perubahan: Menyesuaikan pembacaan nama pengiriman/resi logistik baru */}
+            {order.shippingInfo?.receiptNumber ? (
               <p>
-                {order.shippingInfo.courier}: <span className="font-semibold text-foreground">{order.shippingInfo.receiptNumber}</span>
+                {order.shippingMethod.name}: <span className="font-semibold text-foreground">{order.shippingInfo.receiptNumber}</span>
+              </p>
+            ) : (
+              <p className="text-muted-foreground/60 font-light italic">
+                Metode Pengiriman: {order.shippingMethod.name}
               </p>
             )}
           </div>
@@ -105,12 +111,12 @@ export function OrderCard({ order }: OrderCardProps) {
             <OrderDetailSheet 
               order={order} 
               triggerButton={
-                <Button variant="outline" size="sm" className="h-9 text-xs font-semibold border-border text-foreground hover:text-foreground w-1/2 sm:w-auto">
+                <Button variant="outline" size="sm" className="h-9 text-xs font-semibold border-border text-foreground hover:text-foreground w-1/2 sm:w-auto rounded-xl">
                   Detail Pesanan
                 </Button>
               }
             />
-            <Button size="sm" className="h-9 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm w-1/2 sm:w-auto">
+            <Button size="sm" className="h-9 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm w-1/2 sm:w-auto rounded-xl">
               Beli Lagi
             </Button>
           </div>

@@ -10,7 +10,7 @@ import {
   RadioGroup, RadioGroupItem, Separator
 } from '@/components/ui';
 
-import type { Order } from '@/models';
+import type { Order, OrderItem } from '@/models/order.model';
 import { generateOrderId, formatPrice } from '@/utils';
 import { useCheckoutStore, useCartStore } from '@/stores';
 
@@ -21,12 +21,12 @@ interface CheckoutPaymentFormProps {
 
 export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext, onBack }) => {
   const { paymentMethod, setPaymentMethod, setStep, address, shippingMethod, setOrder } = useCheckoutStore();
-  const { items, total, clearCart } = useCartStore();
+  const { items: cartItems, total: subtotal, clearCart } = useCartStore();
   const [selectedMethod, setSelectedMethod] = React.useState<'VA' | 'QRIS' | ''>(paymentMethod || '');
   const [isProcessing, setIsProcessing] = React.useState(false);
 
   const shippingCost = shippingMethod?.price || 0;
-  const finalTotal = total + shippingCost;
+  const finalTotal = subtotal + shippingCost;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,17 +34,51 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
 
     setIsProcessing(true);
 
+    // 1. Pemetaan Struktur Cart Items ke Format OrderItem Flat Baru
+    const formattedItems: OrderItem[] = cartItems.map((item) => ({
+      id: item.id,
+      productId: item.productId || '',
+      name: item.name,
+      image: item.image,
+      size: item.size || '-',   // Mengeluarkan nilai size dari objek bersarang
+      color: item.color || '-', // Mengeluarkan nilai color dari objek bersarang
+      price: item.price,
+      originalPrice: item.originalPrice || item.price, // Menyediakan harga asli jika ada diskon
+      quantity: item.quantity,
+    }));
+
     // Simulasi pemrosesan pembuatan invoice transaksi
     await new Promise((resolve) => setTimeout(resolve, 1500));
-
+    const userId = 'usr_01JAB9TW23R8F6';
+    
+    // 2. Pembuatan Objek Mengikuti Struktur Data Order Baru
     const order: Order = {
       id: generateOrderId(),
-      status: 'PENDING_PAYMENT',
-      items,
-      address,
-      shippingMethod,
-      shippingCost,
+      userId: userId,
+      invoiceNumber: `INV/${new Date().getFullYear()}${(new Date().getMonth()+1).toString().padStart(2, '0')}${new Date().getDate().toString().padStart(2, '0')}/ZRA/${Math.floor(1000 + Math.random() * 9000)}`,
+      status: 'PENDING',
+      
+      // Keuangan Terperinci
+      subtotal: subtotal,
+      shippingCost: shippingCost,
       total: finalTotal,
+      
+      // Salinan snapshot data alamat statis (anti-perubahan data master)
+      shippingAddress: {
+        label: address.label,
+        receiverName: address.receiverName,
+        phone: address.phone,
+        fullAddress: address.fullAddress,
+        postalCode: address.postalCode,
+        provinceId: address.provinceId,
+        cityId: address.cityId,
+        districtId: address.districtId,
+        subdistrictId: address.subdistrictId,
+        notes: address.notes,
+      },
+      
+      shippingMethod: shippingMethod,
+      items: formattedItems,
       paymentMethod: selectedMethod,
       paymentInstruction:
         selectedMethod === 'VA'
@@ -59,10 +93,12 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
     // Simulasi rekonsiliasi konfirmasi pembayaran instan gateway
     await new Promise((resolve) => setTimeout(resolve, 3000));
 
+    // 3. Update status setelah pembayaran sukses ke PROCESSING (Menunggu Dikirim Kurir)
     const completedOrder: Order = {
       ...order,
-      status: 'SUCCESS',
+      status: 'PROCESSING', 
     };
+    
     setOrder(completedOrder);
     clearCart();
     setStep('confirmation');
@@ -146,8 +182,8 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
         </CardHeader>
         <CardContent className="p-4 pt-2 space-y-2.5 text-sm">
           <div className="flex justify-between items-center text-muted-foreground">
-            <span className="font-light">Subtotal ({items.length} Barang)</span>
-            <span className="font-medium text-foreground">{formatPrice(total)}</span>
+            <span className="font-light">Subtotal ({cartItems.length} Barang)</span>
+            <span className="font-medium text-foreground">{formatPrice(subtotal)}</span>
           </div>
           <div className="flex justify-between items-center text-muted-foreground">
             <span className="font-light">Ongkos Kirim ({shippingMethod?.name || 'Belum dipilih'})</span>

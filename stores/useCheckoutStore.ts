@@ -1,14 +1,11 @@
-/**
- * Checkout Store
- * Manages checkout flow state using Zustand
- */
-
 import { create } from 'zustand';
-import type { CheckoutState, Address, ShippingMethod, Order } from '../models';
+import { UserAddress } from '@/models/user.model';
+import { CheckoutState, ShippingMethod, Order } from '@/models/order.model';
 
 interface CheckoutStore extends CheckoutState {
   setStep: (step: CheckoutState['step']) => void;
-  setAddress: (address: Address) => void;
+  // Perubahan: Hilangkan tanda [] agar menjadi objek tunggal
+  setAddress: (address: UserAddress) => void; 
   setShippingMethod: (shippingMethod: ShippingMethod) => void;
   setPaymentMethod: (paymentMethod: 'VA' | 'QRIS') => void;
   setOrder: (order: Order) => void;
@@ -17,7 +14,7 @@ interface CheckoutStore extends CheckoutState {
 
 const initialState: CheckoutState = {
   step: 'address',
-  address: undefined,
+  address: undefined, // Pastikan di model CheckoutState, tipenya adalah UserAddress | undefined
   shippingMethod: undefined,
   paymentMethod: undefined,
   order: undefined,
@@ -30,7 +27,8 @@ export const useCheckoutStore = create<CheckoutStore>((set) => ({
     set({ step });
   },
 
-  setAddress: (address: Address) => {
+  // Perubahan: Terima objek tunggal
+  setAddress: (address: UserAddress) => {
     set({ address });
   },
 

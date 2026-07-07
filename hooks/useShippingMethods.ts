@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { ShippingMethod } from '@/models';
+import { ShippingMethod } from '@/models/order.model';
 import shippingMethodsData from '@/data/shippingMethods.json';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

@@ -1,19 +1,7 @@
-export interface CartItem {
-  id: string;
-  slug: string;
-  variantId?: string;
-  name: string;
-  image: string;
-  price: number;
-  discountPrice?: number;
-  color: string;
-  size: string;
-  quantity: number;
-  maxStock: number;
-}
+import type { OrderItem } from '@/models/order.model';
 
 export interface Cart {
-  items: CartItem[];
+  items: OrderItem[];
   total: number;
   subtotal: number;
   discount: number;

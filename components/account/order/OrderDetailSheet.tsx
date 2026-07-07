@@ -60,14 +60,8 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
   // Fitur Salin No Resi / Invoice Instan
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    toast.success('Berhasil copy to clipboard.');
-    // Anda bisa menyambungkannya dengan Shadcn toast() jika sudah dipasang
+    toast.success('Berhasil disalin ke papan klip.');
   };
-
-  // Kalkulasi Biaya Dummy Operasional Toko Baju
-  const shippingCost = 15000;
-  const insuranceCost = 2000;
-  const subtotal = order.totalAmount - shippingCost - insuranceCost;
 
   return (
     <Sheet>
@@ -133,8 +127,9 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
                     <h4 className="font-bold text-xs sm:text-sm tracking-tight text-foreground truncate">
                       {item.name}
                     </h4>
+                    {/* Perubahan: Mengambil data .color dan .size yang sudah bersifat flat */}
                     <p className="text-[11px] text-muted-foreground">
-                      Warna: <span className="font-medium text-foreground">{item.variant.color}</span> | Ukuran: <span className="font-medium text-foreground">{item.variant.size}</span>
+                      Warna: <span className="font-medium text-foreground">{item.color}</span> | Ukuran: <span className="font-medium text-foreground">{item.size}</span>
                     </p>
                     <div className="flex items-center justify-between pt-1">
                       <span className="text-xs font-light text-muted-foreground">{item.quantity} x {formatIDR(item.price)}</span>
@@ -152,30 +147,42 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
               <MapPin className="h-3.5 w-3.5" /> Informasi Pengiriman
             </h3>
             <div className="text-xs space-y-2 border border-border/40 p-4 rounded-xl bg-background/30 leading-relaxed">
-              <div>
-                <p className="font-bold text-foreground">{order.shippingAddress.receiverName}</p>
-                <p className="text-muted-foreground font-light">{order.shippingAddress.phone}</p>
+              <div className="flex justify-between items-start">
+                <div>
+                  <p className="font-bold text-foreground">{order.shippingAddress.receiverName}</p>
+                  <p className="text-muted-foreground font-light">{order.shippingAddress.phone}</p>
+                </div>
+                <Badge variant="secondary" className="text-[9px] font-normal px-2 py-0.5 bg-muted">
+                  {order.shippingAddress.label}
+                </Badge>
               </div>
-              <p className="text-muted-foreground font-light">{order.shippingAddress.fullAddress}</p>
+              <p className="text-muted-foreground font-light">
+                {order.shippingAddress.fullAddress}, {order.shippingAddress.postalCode}
+              </p>
+              {order.shippingAddress.notes && (
+                <p className="text-[11px] text-amber-600 bg-amber-500/5 dark:bg-amber-500/10 px-2 py-1 rounded border border-amber-500/10 mt-1">
+                  Catatan: {order.shippingAddress.notes}
+                </p>
+              )}
               
-              {order.shippingInfo && (
-                <>
-                  <Separator className="my-2 bg-border/40" />
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-muted-foreground font-light">Ekspedisi Kurir</span>
-                    <span className="font-bold text-foreground">{order.shippingInfo.courier}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground font-light">No. Resi Pengiriman</span>
-                    <button 
-                      onClick={() => copyToClipboard(order.shippingInfo?.receiptNumber || '')}
-                      className="font-bold flex items-center gap-1 hover:text-primary transition-colors group text-foreground"
-                    >
-                      {order.shippingInfo.receiptNumber}
-                      <Copy className="h-3 w-3 text-muted-foreground group-hover:text-primary" />
-                    </button>
-                  </div>
-                </>
+              {/* Blok Logistik Pengiriman */}
+              <Separator className="my-2 bg-border/40" />
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-muted-foreground font-light">Metode Pengiriman</span>
+                <span className="font-bold text-foreground">{order.shippingMethod.name}</span>
+              </div>
+              
+              {order.shippingInfo?.receiptNumber && (
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground font-light">No. Resi Pengiriman ({order.shippingInfo.courierCode.toUpperCase()})</span>
+                  <button 
+                    onClick={() => copyToClipboard(order.shippingInfo?.receiptNumber || '')}
+                    className="font-bold flex items-center gap-1 hover:text-primary transition-colors group text-foreground"
+                  >
+                    {order.shippingInfo.receiptNumber}
+                    <Copy className="h-3 w-3 text-muted-foreground group-hover:text-primary" />
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -186,22 +193,26 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
               <CreditCard className="h-3.5 w-3.5" /> Ringkasan Pembayaran
             </h3>
             <div className="text-xs space-y-2.5 border border-border/40 p-4 rounded-xl bg-background/30">
+              {/* Perubahan: Mengambil subtotal riil dari objek order */}
               <div className="flex items-center justify-between font-light text-muted-foreground">
-                <span>Total Harga ({order.items.reduce((acc, item) => acc + item.quantity, 0)} Barang)</span>
-                <span>{formatIDR(subtotal)}</span>
+                <span>Subtotal ({order.items.reduce((acc, item) => acc + item.quantity, 0)} Barang)</span>
+                <span>{formatIDR(order.subtotal)}</span>
               </div>
+              {/* Perubahan: Mengambil nominal ongkir riil dari objek order */}
               <div className="flex items-center justify-between font-light text-muted-foreground">
                 <span>Ongkos Kirim</span>
-                <span>{formatIDR(shippingCost)}</span>
+                <span>{formatIDR(order.shippingCost)}</span>
               </div>
               <div className="flex items-center justify-between font-light text-muted-foreground">
-                <span>Biaya Perlindungan Barang</span>
-                <span>{formatIDR(insuranceCost)}</span>
+                <span>Metode Pembayaran</span>
+                <span className="font-medium text-foreground">{order.paymentMethod}</span>
               </div>
+              
               <Separator className="bg-border/40 my-1" />
+              {/* Perubahan: Menggunakan total murni yang sudah final */}
               <div className="flex items-center justify-between text-sm">
                 <span className="font-bold text-foreground">Total Pembayaran</span>
-                <span className="font-black text-primary tracking-tight text-base">{formatIDR(order.totalAmount)}</span>
+                <span className="font-black text-primary tracking-tight text-base">{formatIDR(order.total)}</span>
               </div>
             </div>
           </div>

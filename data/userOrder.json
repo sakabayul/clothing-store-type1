@@ -5,14 +5,28 @@
     "invoiceNumber": "INV/20260628/ZRA/1092",
     "createdAt": "2026-06-28T14:22:00Z",
     "status": "SHIPPED",
-    "totalAmount": 425000,
+    "subtotal": 425000,
+    "shippingCost": 20000,
+    "total": 445000,
     "shippingAddress": {
+      "label": "Rumah Utama",
       "receiverName": "Alex Morgan",
       "phone": "081234567890",
-      "fullAddress": "Jl. Sudirman No. 21, Kav 4, Jakarta Selatan, 12190"
+      "fullAddress": "Apartemen Setiabudi SkyGarden, Tower Sky, Lantai 18, Unit 1805. Jl. Rasuna Said Kav. 62",
+      "postalCode": "12920",
+      "provinceId": "31",
+      "cityId": "3174",
+      "districtId": "317401",
+      "subdistrictId": "3174011001",
+      "notes": "Titip di lobi depan jika tidak ada di tempat"
+    },
+    "shippingMethod": {
+      "id": "sm_jt_reg",
+      "name": "J&T Express Reguler",
+      "price": 20000
     },
     "shippingInfo": {
-      "courier": "J&T Express",
+      "courierCode": "jnt",
       "receiptNumber": "JT9821102931"
     },
     "items": [
@@ -21,8 +35,10 @@
         "productId": "prod_shirt_02",
         "name": "Type-1 Oversized Casual Shirt",
         "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
-        "variant": { "size": "L", "color": "Sage Green" },
+        "size": "L",
+        "color": "Sage Green",
         "price": 250000,
+        "originalPrice": 250000,
         "quantity": 1
       },
       {
@@ -30,11 +46,15 @@
         "productId": "prod_pant_05",
         "name": "Slim-Fit Minimalist Chino",
         "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-1_ckuudi",
-        "variant": { "size": "32", "color": "Charcoal" },
+        "size": "32",
+        "color": "Charcoal",
         "price": 175000,
+        "originalPrice": 195000,
         "quantity": 1
       }
-    ]
+    ],
+    "paymentMethod": "VA",
+    "paymentInstruction": "8806081234567890"
   },
   {
     "id": "ord_02K3",
@@ -42,14 +62,28 @@
     "invoiceNumber": "INV/20260615/ZRA/0843",
     "createdAt": "2026-06-15T09:10:00Z",
     "status": "DELIVERED",
-    "totalAmount": 185000,
+    "subtotal": 185000,
+    "shippingCost": 12000,
+    "total": 197000,
     "shippingAddress": {
-      "receiverName": "Alex Morgan",
-      "phone": "081234567890",
-      "fullAddress": "Jl. Sudirman No. 21, Kav 4, Jakarta Selatan, 12190"
+      "label": "Kantor Menara Sudirman",
+      "receiverName": "Alex Morgan (GA Dept)",
+      "phone": "081299998888",
+      "fullAddress": "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
+      "postalCode": "12190",
+      "provinceId": "31",
+      "cityId": "3174",
+      "districtId": "317402",
+      "subdistrictId": "3174021002",
+      "notes": "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24"
+    },
+    "shippingMethod": {
+      "id": "sm_sicepat_reg",
+      "name": "Sicepat Reguler",
+      "price": 12000
     },
     "shippingInfo": {
-      "courier": "Sicepat Reguler",
+      "courierCode": "sicepat",
       "receiptNumber": "00341928310"
     },
     "items": [
@@ -58,26 +92,43 @@
         "productId": "prod_blouse_09",
         "name": "Blouse Wanita Ceruti Premium",
         "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
-        "variant": { "size": "M", "color": "Broken White" },
+        "size": "M",
+        "color": "Broken White",
         "price": 185000,
+        "originalPrice": 185000,
         "quantity": 1
       }
-    ]
+    ],
+    "paymentMethod": "QRIS"
   },
   {
     "id": "ord_02K4",
     "userId": "usr_01JAB9TW23R8F7",
-    "invoiceNumber": "INV/20260615/ZRA/0843",
+    "invoiceNumber": "INV/20260615/ZRA/0844",
     "createdAt": "2026-06-15T09:10:00Z",
     "status": "DELIVERED",
-    "totalAmount": 185000,
+    "subtotal": 185000,
+    "shippingCost": 12000,
+    "total": 197000,
     "shippingAddress": {
-      "receiverName": "Alex Morgan",
-      "phone": "081234567890",
-      "fullAddress": "Jl. Sudirman No. 21, Kav 4, Jakarta Selatan, 12190"
+      "label": "Kantor Menara Sudirman",
+      "receiverName": "Alex Morgan (GA Dept)",
+      "phone": "081299998888",
+      "fullAddress": "Menara Sudirman, Lantai 24 Ruang B. Jl. Jenderal Sudirman No. Kav 60",
+      "postalCode": "12190",
+      "provinceId": "31",
+      "cityId": "3174",
+      "districtId": "317402",
+      "subdistrictId": "3174021002",
+      "notes": "Masuk lewat lobi barang belakang, sampaikan ke sekuriti lantai 24"
+    },
+    "shippingMethod": {
+      "id": "sm_sicepat_reg",
+      "name": "Sicepat Reguler",
+      "price": 12000
     },
     "shippingInfo": {
-      "courier": "Sicepat Reguler",
+      "courierCode": "sicepat",
       "receiptNumber": "00341928310"
     },
     "items": [
@@ -86,10 +137,13 @@
         "productId": "prod_blouse_09",
         "name": "Blouse Wanita Ceruti Premium",
         "image": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
-        "variant": { "size": "M", "color": "Broken White" },
+        "size": "M",
+        "color": "Broken White",
         "price": 185000,
+        "originalPrice": 185000,
         "quantity": 1
       }
-    ]
+    ],
+    "paymentMethod": "QRIS"
   }
 ]

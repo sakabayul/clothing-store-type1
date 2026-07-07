@@ -70,15 +70,6 @@ export interface Wishlist {
   createdAt: Date;
 }
 
-export interface CartItem {
-  id: string;
-  userId: string;
-  productVariantId: string;
-  quantity: number;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
 export interface UserSession {
   id: string;
   userId: string;

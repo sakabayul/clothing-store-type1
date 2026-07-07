@@ -1,19 +1,21 @@
 'use client';
 
-import { useRouter, usePathname } from 'next/navigation';
-import { useState, useEffect, useTransition } from 'react';
+import { toast } from 'sonner';
+import { ProductTabs } from './product-tabs';
 import { useHydrated } from '@/hooks/use-hydrated';
-import type { Product, CartItem } from '@/models';
+import { RecentlyViewed } from './recently-viewed';
+import { ProductRecommendations } from './product-recommendations';
+import { useRouter, usePathname } from 'next/navigation';
+import type { Product, OrderItem } from '@/models';
 import { Badge, Button, Separator } from '@/components/ui';
 import { useCartStore, useWishlistStore } from '@/stores';
+import { useState, useEffect, useTransition } from 'react';
 import { ShoppingBag, Heart, Plus, Minus, ShieldCheck, Truck, CheckCircle2 } from 'lucide-react';
-import { toast } from 'sonner';
-import { ProductGallery } from '@/components/product-detail/product-gallery';
+
+// Components product-detail
 import { ProductInfo } from '@/components/product-detail/product-info';
+import { ProductGallery } from '@/components/product-detail/product-gallery';
 import { ProductVariants } from '@/components/product-detail/product-variants';
-import { ProductTabs } from './product-tabs';
-import { ProductRecommendations } from './product-recommendations';
-import { RecentlyViewed } from './recently-viewed';
 
 interface ProductDetailProps {
   product: Product;
@@ -77,18 +79,15 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
     if (!isStockAvailable) return;
     setIsAddingToCart(true);
 
-    const cartItem: CartItem = {
+    const cartItem: OrderItem = {
       id: product.id,
-      slug: product.slug,
-      variantId: currentVariant?.id,
+      productId: product.id,
       name: product.name,
       image: product.images[0],
       price: product.price,
-      discountPrice: product.discountPrice,
       color: selectedColor,
       size: selectedSize,
       quantity,
-      maxStock,
     };
 
     await new Promise((resolve) => setTimeout(resolve, 600));
