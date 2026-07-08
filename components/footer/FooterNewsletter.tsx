@@ -38,7 +38,7 @@ export function FooterNewsletter() {
             disabled={isLoading}
           />
         </div>
-        <Button type="submit" size="sm" className="h-9 px-4 font-bold text-xs uppercase tracking-wider" disabled={isLoading}>
+        <Button type="submit" size="sm" className="h-9 px-4 font-bold !text-xs uppercase tracking-wider" disabled={isLoading}>
           {isLoading ? '...' : 'Join'}
         </Button>
       </form>

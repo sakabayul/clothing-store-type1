@@ -5,12 +5,11 @@ import { ProductGrid } from '@/features/products';
 import type { Product } from '@/models';
 import { useEffect, useState } from 'react';
 
-
 interface RecentlyViewedProps {
   currentProduct: Product;
 }
 
-const LOCAL_STORAGE_KEY = "vibe_retail_recently_viewed";
+const LOCAL_STORAGE_KEY = 'vibe_retail_recently_viewed';
 const MAX_ITEMS = 4; // Batas item operasional UI
 
 export function RecentlyViewed({ currentProduct }: RecentlyViewedProps) {
@@ -33,11 +32,9 @@ export function RecentlyViewed({ currentProduct }: RecentlyViewedProps) {
     const trimmedList = list.slice(0, 5);
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(trimmedList));
 
-    // 5. Untuk keperluan UI di bagian bawah produk aktif, filter keluar currentProduct 
+    // 5. Untuk keperluan UI di bagian bawah produk aktif, filter keluar currentProduct
     // agar pembeli tidak melihat produk yang sama persis dengan yang di atas.
-    const displayList = trimmedList
-      .filter((item) => item.id !== currentProduct.id)
-      .slice(0, MAX_ITEMS);
+    const displayList = trimmedList.filter((item) => item.id !== currentProduct.id).slice(0, MAX_ITEMS);
 
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setRecentProducts(displayList);
@@ -47,23 +44,35 @@ export function RecentlyViewed({ currentProduct }: RecentlyViewedProps) {
   if (recentProducts.length === 0) return null;
 
   return (
-    <div className="w-full my-16 border-t border-border/60 pt-12 space-y-6">
-      {/* Title Header */}
-      <div className="space-y-1">
-        <div className='flex flex-row items-center gap-2'>
-          <History className="h-5 w-5 text-foreground" />
-          <h2 className="text-xl font-bold tracking-tight text-foreground uppercase sm:text-2xl">
-            Baru-baru Ini Dilihat
-          </h2>
-        </div>
+    <section
+      className="w-full mt-16 border-t border-border/60 pt-12 space-y-6"
+      aria-labelledby="recommendations-heading"
+    >
+      {/* JUDUL BAR - RESPONSIF & DIOPTIMALKAN UNTUK MOBILE/DESKTOP */}
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-2">
+        <div className="space-y-1.5 max-w-2xl">
+          {/* Label Atas / Kategori Visualisasi */}
+          <div className="flex items-center gap-2">
+            <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+              <History className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </div>
+            <h2
+              id="recommendations-heading"
+              className="text-lg sm:text-xl font-black tracking-tight text-foreground uppercase"
+            >
+              Baru-baru Ini Dilihat
+            </h2>
+          </div>
 
-        <p className="text-xs sm:text-sm">
-          Produk yang terakhir kali Anda jelajahi di toko kami
-        </p>
+          {/* Deskripsi Sub-judul */}
+          <p className="text-xs sm:text-sm text-foreground leading-relaxed pl-1">
+            Produk yang terakhir kali Anda jelajahi di toko kami
+          </p>
+        </div>
       </div>
 
-      {/* Grid Minimalis Operasional */}
+      {/* Grid List Produk */}
       <ProductGrid products={recentProducts} />
-    </div>
+    </section>
   );
 }

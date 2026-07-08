@@ -8,8 +8,8 @@ import { Percent, ArrowRight } from 'lucide-react';
 import { useTopDiscountProducts } from '@/hooks';
 
 export const DiscountSection = () => {
-  const { data : discountSection= [], isLoading } = useTopDiscountProducts(4);
-  
+  const { data: discountSection = [], isLoading } = useTopDiscountProducts(4);
+
   return (
     <section>
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
@@ -20,22 +20,27 @@ export const DiscountSection = () => {
               <Percent className="h-4 w-4 animate-bounce" />
               Penawaran Terbatas
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-              Sedang Diskon (On Sale)
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">Sedang Diskon (On Sale)</h2>
           </div>
 
-          <Button variant="ghost" size="sm" asChild className="group !text-muted-foreground w-fit">
-            <Link href="/products?filter=sale" className="gap-2">
-              Lihat Semua Produk
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="font-bold group text-xs uppercase tracking-wider self-start sm:self-auto hover:bg-primary/5 transition-colors px-3 -ml-2 sm:ml-0"
+          >
+            <Link href="/products" className="flex items-center gap-1.5">
+              Lihat Semua
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </Button>
         </div>
 
         {/* Product Grid: Responsif & Presisi Operasional */}
         <ProductGrid products={discountSection} isLoading={isLoading} />
-
       </div>
     </section>
   );

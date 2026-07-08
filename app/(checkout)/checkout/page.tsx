@@ -4,7 +4,7 @@ import React from 'react';
 
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/stores';
-import { Button, Card, CardContent } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { MapPin, Truck, CreditCard, CheckCircle2, ShoppingCart, ArrowLeft } from 'lucide-react';
 
 // Support milik features checkout
@@ -70,18 +70,18 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-30 space-y-8 text-foreground">
+    <div className="container mx-auto max-w-3xl px-4 space-y-8 text-foreground">
       
       {/* 2. OPERASIONAL PROFESSIONAL STEPPER INDICATOR */}
       <div className="w-full bg-card border border-border p-4 md:p-6 rounded-lg shadow-sm">
         <div className="relative flex items-center justify-between w-full">
           
           {/* Garis Progress Penghubung Belakang */}
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[2px] bg-muted -z-10" />
+          <div className="absolute left-0 top-1/2 sm:top-1/3 -translate-y-1/2 w-full h-[2px] bg-muted z-1" />
           
           {/* Jalur Progress Aktif Mengikuti Index Langkah */}
           <div 
-            className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-primary transition-all duration-300 ease-in-out -z-10"
+            className="absolute left-0 top-1/2 sm:top-1/3 -translate-y-1/2 h-[2px] bg-primary transition-all duration-300 ease-in-out z-1"
             style={{ width: `${(currentStepIndex / (CHECKOUT_STEPS.length - 1)) * 100}%` }}
           />
 
@@ -91,7 +91,7 @@ export default function CheckoutPage() {
             const isActive = index === currentStepIndex;
 
             return (
-              <div key={item.id} className="flex flex-col items-center group">
+              <div key={item.id} className="flex flex-col items-center group z-2">
                 <div
                   className={`flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full border transition-all duration-300 font-bold text-xs md:text-sm bg-background ${
                     isActive 
@@ -117,14 +117,12 @@ export default function CheckoutPage() {
       </div>
 
       {/* 3. DYNAMIC STEP CONTAINER COMPONENT */}
-      <Card className="shadow-sm overflow-hidden transition-all duration-300">
-        <CardContent className="p-6 md:p-10">
+      <div className="p-1 overflow-hidden transition-all duration-300">
           {step === 'address' && <CheckoutAddressForm onNext={handleNext} />}
           {step === 'shipping' && <CheckoutShippingForm onNext={handleNext} onBack={handleBack} />}
           {step === 'payment' && <CheckoutPaymentForm onNext={handleNext} onBack={handleBack} />}
           {step === 'confirmation' && <OrderConfirmation />}
-        </CardContent>
-      </Card>
+      </div>
       
     </div>
   );

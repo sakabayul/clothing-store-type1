@@ -60,7 +60,7 @@ export function ProductTabs({
         <TabsContent value="detail" className="mt-6 space-y-6 focus-visible:outline-none focus-visible:ring-0">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             {/* Deskripsi & Detail Model */}
-            <div className="md:col-span-6 space-y-4">
+            <div className="text-xs sm:text-sm md:col-span-6 space-y-4">
               <div className="space-y-2">
                 <h3 className="font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                   Deskripsi Produk
@@ -82,10 +82,10 @@ export function ProductTabs({
             </div>
 
             {/* Info Care & Notes Penting */}
-            <div className="md:col-span-6 space-y-4">
+            <div className="text-xs sm:text-sm md:col-span-6 space-y-4">
               {/* Info & Care */}
               <div className="space-y-2">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                <h3 className="font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                   <Info className="h-4 w-4 text-primary" />
                   Info & Perawatan
                 </h3>
@@ -98,7 +98,7 @@ export function ProductTabs({
 
               {/* Catatan Penting E-commerce */}
               <div className="space-y-2 pt-2">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                <h3 className="font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                   <ShieldAlert className="h-4 w-4 text-amber-500" />
                   Catatan Penting
                 </h3>
@@ -132,7 +132,7 @@ export function ProductTabs({
             {/* Tabel Dimensi (Kiri - 7 Kolom) */}
             <div className="lg:col-span-7 border border-border/80 rounded-lg bg-card shadow-sm overflow-hidden">
               <Table>
-                <TableHeader className="bg-muted/50">
+                <TableHeader className="bg-muted">
                   <TableRow className="border-b border-border">
                     <TableHead className="font-bold text-center w-14 text-foreground text-xs uppercase tracking-wider">Size</TableHead>
                     <TableHead className="font-bold text-center text-foreground text-xs">Length From Shoulder</TableHead>
@@ -145,7 +145,7 @@ export function ProductTabs({
                 </TableHeader>
                 <TableBody>
                   {sizeGuideData.map((row) => (
-                    <TableRow key={row.size} className="border-b border-border text-center hover:bg-muted/30">
+                    <TableRow key={row.size} className="border-b border-border text-center hover:bg-muted">
                       <TableCell className="font-bold text-primary text-sm bg-muted/20">{row.size}</TableCell>
                       <TableCell className="text-sm">{row.lengthFromShoulder} cm</TableCell>
                       <TableCell className="text-sm">{row.chest} cm</TableCell>
@@ -157,7 +157,7 @@ export function ProductTabs({
                   ))}
                 </TableBody>
               </Table>
-              <div className="p-3 bg-muted/20 border-t border-border/40 text-[10px] text-foreground italic text-center">
+              <div className="text-xs sm:text-sm p-3 bg-muted/20 border-t border-border/40 text-foreground italic text-center">
                 * Toleransi ukuran ±1-2 cm karena pengukuran manual dan proses produksi massal garment.
               </div>
             </div>

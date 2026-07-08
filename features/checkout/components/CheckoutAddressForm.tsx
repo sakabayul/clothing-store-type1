@@ -118,7 +118,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground max-w-2xl mx-auto">
+    <form onSubmit={handleSubmit} className="space-y-6 text-foreground max-w-2xl mx-auto">
       
       {/* HEADER SECTION */}
       <div className="flex items-center gap-2.5 pb-4 border-b border-border">
@@ -142,7 +142,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               value={formData.label}
               onChange={handleChange}
               placeholder="Contoh: Rumah Utama, Kantor, Kost"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.label ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.label ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.label && (
@@ -160,7 +160,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               value={formData.receiverName}
               onChange={handleChange}
               placeholder="Masukkan nama penerima..."
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.receiverName ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.receiverName ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.receiverName && (
@@ -181,7 +181,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
             value={formData.phone}
             onChange={handleChange}
             placeholder="Contoh: 081234567xxx"
-            className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.phone ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+            className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.phone ? 'border-destructive focus-visible:ring-destructive' : ''}`}
             required
           />
           {errors.phone && (
@@ -201,7 +201,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               value={formData.province}
               onChange={handleChange}
               placeholder="Contoh: 31"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.province ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.province ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.province && (
@@ -219,7 +219,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               value={formData.city}
               onChange={handleChange}
               placeholder="Contoh: 3174"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.city ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.city ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.city && (
@@ -240,7 +240,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               value={formData.district}
               onChange={handleChange}
               placeholder="Contoh: 317401"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.district ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.district ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.district && (
@@ -258,7 +258,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               value={formData.subdistrict}
               onChange={handleChange}
               placeholder="Contoh: 3174011001"
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.subdistrict ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.subdistrict ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.subdistrict && (
@@ -277,7 +277,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
               onChange={handleChange}
               placeholder="5 digit angka"
               maxLength={5}
-              className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.postalCode ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+              className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.postalCode ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               required
             />
             {errors.postalCode && (
@@ -297,7 +297,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
             value={formData.fullAddress}
             onChange={handleChange}
             placeholder="Nama jalan, nomor rumah, RT/RW, kompleks, atau apartemen..."
-            className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.fullAddress ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+            className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.fullAddress ? 'border-destructive focus-visible:ring-destructive' : ''}`}
             required
           />
           {errors.fullAddress && (
@@ -316,7 +316,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
             value={formData.notes || ''}
             onChange={handleChange}
             placeholder="Warna pagar, instruksi titip barang, dll..."
-            className={`h-10 bg-muted/20 border-border focus-visible:ring-primary ${errors.notes ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+            className={`h-10 bg-background border-border focus-visible:ring-primary ${errors.notes ? 'border-destructive focus-visible:ring-destructive' : ''}`}
           />
           {errors.notes && (
             <p className="text-xs font-medium text-destructive mt-1">{errors.notes}</p>
@@ -332,7 +332,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
         type="submit"
         size="lg"
         disabled={isSubmitting}
-        className="w-full font-bold h-11 text-xs bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
+        className="w-full font-bold h-11 !text-xs sm:!text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10 transition-all duration-200"
       >
         {isSubmitting ? (
           <>

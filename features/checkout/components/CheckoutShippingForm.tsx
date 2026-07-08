@@ -33,7 +33,7 @@ export function CheckoutShippingForm({ onNext, onBack }: CheckoutShippingFormPro
   };
   
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground">
+    <form onSubmit={handleSubmit} className="space-y-6 text-foreground">
       
       {/* HEADER JUDUL */}
       <div className="flex items-center gap-2.5 pb-4 border-b border-border">
@@ -45,7 +45,7 @@ export function CheckoutShippingForm({ onNext, onBack }: CheckoutShippingFormPro
 
       {/* LOADING STATE DENGAN SKELETON */}
       {isLoading ? (
-        <div className="space-y-3">
+        <div>
           {[...Array(3)].map((_, i) => (
             <Card key={i} className="border border-border/60">
               <CardContent className="p-4 flex items-center justify-between gap-4">
@@ -66,7 +66,6 @@ export function CheckoutShippingForm({ onNext, onBack }: CheckoutShippingFormPro
         <RadioGroup
           value={selectedId}
           onValueChange={(value) => setSelectedId(value)}
-          className="space-y-3"
         >
           {shippingMethods.map((method) => {
             const isSelected = selectedId === method.id;

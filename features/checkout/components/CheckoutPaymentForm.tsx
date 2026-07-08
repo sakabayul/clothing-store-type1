@@ -114,7 +114,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-background text-foreground">
+    <form onSubmit={handleSubmit} className="space-y-6 text-foreground">
       
       {/* 1. SECTION HEADER */}
       <div className="flex items-center gap-2.5 pb-4 border-b border-border">
@@ -128,7 +128,6 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
       <RadioGroup
         value={selectedMethod}
         onValueChange={(value) => setSelectedMethod(value as 'VA' | 'QRIS')}
-        className="space-y-3"
         disabled={isProcessing}
       >
         {/* Opsi 1: Virtual Account */}
@@ -179,7 +178,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
       </RadioGroup>
 
       {/* 3. ORDER SUMMARY CARD */}
-      <Card className="border border-border bg-card/40 shadow-sm">
+      <Card className="border border-border bg-card">
         <CardHeader className="p-4 pb-2">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <ReceiptText className="h-3.5 w-3.5" />

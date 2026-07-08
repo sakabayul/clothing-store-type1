@@ -33,21 +33,21 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   };
 
   return (
-    <div className="lg:col-span-5 space-y-4">
+    <div className="lg:col-span-4 space-y-4">
       {/* Frame Gambar Utama Menggunakan Shadcn Carousel */}
       <div className="relative w-full rounded-lg border border-border bg-muted/40 shadow-sm group overflow-hidden">
         
         <Carousel setApi={setApi} opts={{ loop: true }} className="w-full h-full">
           <CarouselContent>
             {product.images.map((img, idx) => (
-              <CarouselItem key={idx} className="relative aspect-square w-full">
+              <CarouselItem key={idx} className="relative aspect-[4/5] w-full overflow-hidden z-0">
                 <Image
                   src={img}
                   alt={`${product.name} - ${idx + 1}`}
                   fill
                   priority={idx === 0}
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 group-hover:scale-155"
                 />
               </CarouselItem>
             ))}
@@ -64,13 +64,19 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
       {/* Galeri Thumbnail Bar */}
       {product.images.length > 1 && (
-        <div className="grid grid-cols-4 gap-3">
+        <div 
+          role="tablist"
+          aria-label="Pilih foto produk"
+          className="flex flex-nowrap md:flex-wrap items-center gap-3 overflow-x-auto md:overflow-x-visible pb-2 md:pb-0 no-scrollbar snap-x snap-mandatory"
+        >
           {product.images.map((img, idx) => (
             <Button
               key={idx}
               type="button"
+              role="tab"
+              aria-label={`Lihat gambar produk ke ${idx + 1}`}
               onClick={() => handleThumbnailClick(idx)}
-              className={`h-25 w-25 relative aspect-square overflow-hidden bg-muted/40 border-2 transition-all p-0 ${
+              className={`relative aspect-square w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 shrink-0 overflow-hidden bg-muted/40 border-2 transition-all p-0 ${
                 activeImageIndex === idx 
                   ? 'border-primary ring-2 ring-primary/20 ring-offset-1 scale-95 shadow-inner' 
                   : 'border-border/60 hover:border-muted-foreground/30 hover:scale-[1.02]'
@@ -79,8 +85,8 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               <Image
                 src={img}
                 alt={`${product.name} thumbnail ${idx + 1}`}
-                width={150}
-                height={150}
+                fill
+                sizes="(max-width: 768px) 80px, 100px"
                 className="object-cover w-full h-full"
               />
             </Button>

@@ -591,5 +591,598 @@
     "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
     "gender": "men",
     "rating": 4.7
+  },
+  {
+    "id": "p13",
+    "name": "T-Shirt Polos Premium Man",
+    "slug": "tshirt-polos-premium-man",
+    "description": "T-shirt bahan katun premium dengan berbagai varian warna dan ukuran. Nyaman dipakai untuk aktivitas sehari-hari atau casual wear. Fabric berkualitas tinggi yang tahan lama dan mudah dirawat.",
+    "price": 150000,
+    "discountPrice": 100000,
+    "categories": ["tshirt", "basic"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Shirt-2_q13dj6",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino2_xcoidb",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Shirt-1_te0zbi"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
+    "rating": 4.8
+  },
+  {
+    "id": "p14",
+    "name": "Jeans Skinny Slim Fit Man",
+    "slug": "jeans-skinny-slim-fit-man",
+    "description": "Jeans berkualitas dengan potongan skinny slim fit yang trendy. Bahan denim premium yang nyaman dan durable. Cocok untuk tampilan casual modern dengan styling fleksibel.",
+    "price": 350000,
+    "discountPrice": 280000,
+    "categories": ["jeans", "bottoms"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Jeans-2_at0fyp",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Jeans-1_rgo8oh"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
+    "rating": 4.6
+  },
+  {
+    "id": "p15",
+    "name": "Hoodie Oversized Casual Man",
+    "slug": "hoodie-oversized-casual-man",
+    "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
+    "price": 250000,
+    "discountPrice": 200000,
+    "categories": ["hoodie", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-2_karjth",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-1_wtsd1h"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
+    "rating": 4.7
+  },
+  {
+    "id": "p16",
+    "name": "Celana Chino Casual Man",
+    "slug": "celana-chino-casual-man",
+    "description": "Celana chino casual dengan model yang versatile dan comfortable. Cocok untuk berbagai acara dari casual hingga semi-formal. Material berkualitas yang breathable dan mudah dirawat.",
+    "price": 200000,
+    "categories": ["chino", "bottoms"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino1_p98ecc",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino2_xcoidb"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
+    "rating": 4.5
+  },
+  {
+    "id": "p17",
+    "name": "Shirt Flannel Premium",
+    "slug": "shirt-flannel-premium",
+    "description": "Shirt flannel premium dengan kualitas bahan terbaik. Desain klasik yang cocok untuk casual wear atau layering. Pattern yang beragam dengan warna-warna yang menarik.",
+    "price": 300000,
+    "discountPrice": 240000,
+    "categories": ["shirt", "casual"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-1_ckuudi",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Chino2_xcoidb"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
+    "rating": 4.9
+  },
+  {
+    "id": "p18",
+    "name": "Jaket Denim Klasik Women",
+    "slug": "jaket-denim-klasik-women",
+    "description": "Jaket denim klasik dengan desain timeless yang selalu trendy. Bahan denim berkualitas tinggi yang tahan lama. Perfect untuk layering dan menciptakan berbagai style.",
+    "price": 400000,
+    "discountPrice": 320000,
+    "categories": ["jacket", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Denim-1_hi2jav",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_T-Denim-2_jgtz9m"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
+    "rating": 4.7
+  },
+  {
+    "id": "p19",
+    "name": "T-Shirt Polos Premium Women",
+    "slug": "tshirt-polos-premium-women",
+    "description": "T-shirt bahan katun premium dengan berbagai varian warna dan ukuran. Nyaman dipakai untuk aktivitas sehari-hari atau casual wear. Fabric berkualitas tinggi yang tahan lama dan mudah dirawat.",
+    "price": 150000,
+    "discountPrice": 120000,
+    "categories": ["tshirt", "basic"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-0_ob2yyq",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-1_om8jkm",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-2_cxizcn",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-3_euo90p",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-4_bnwdho",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_T-Shirt-5_b8qbdw"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
+    "rating": 4.8
+  },
+  {
+    "id": "p20",
+    "name": "Jeans Skinny Slim Fit Women",
+    "slug": "jeans-skinny-slim-fit-women",
+    "description": "Jeans berkualitas dengan potongan skinny slim fit yang trendy. Bahan denim premium yang nyaman dan durable. Cocok untuk tampilan casual modern dengan styling fleksibel.",
+    "price": 350000,
+    "discountPrice": 280000,
+    "categories": ["jeans", "bottoms"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Jeans-0_lbwk2f",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Jeans-1_vy1hip"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
+    "rating": 4.6
+  },
+  {
+    "id": "p21",
+    "name": "Hoodie Oversized Casual Women",
+    "slug": "hoodie-oversized-casual-women",
+    "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
+    "price": 250000,
+    "discountPrice": 200000,
+    "categories": ["hoodie", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-0_txy8n4",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-1_qzdoxl"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "women",
+    "rating": 4.7
+  },
+  {
+    "id": "p22",
+    "name": "Hoodie Oversized Casual",
+    "slug": "hoodie-oversized-casual",
+    "description": "Hoodie oversized dengan design yang komfortable dan stylish. Perfect untuk layering atau tampilan casual santai. Bahan tebal yang hangat dan tahan lama.",
+    "price": 200000,
+    "categories": ["hoodie", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-1_wtsd1h",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type2_Hoodie-2_karjth",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type_1_Hoodie-1_qzdoxl"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "semua",
+    "rating": 4.5
+  },
+  {
+    "id": "p23",
+    "name": "Shirt Flannel Premium Man",
+    "slug": "shirt-flannel-premium-man",
+    "description": "Shirt flannel premium dengan kualitas bahan terbaik. Desain klasik yang cocok untuk casual wear atau layering. Pattern yang beragam dengan warna-warna yang menarik.",
+    "price": 300000,
+    "discountPrice": 240000,
+    "categories": ["shirt", "casual"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-2_rcgk5i",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Shirt-1_ckuudi"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
+    "rating": 4.9
+  },
+  {
+    "id": "p24",
+    "name": "Jaket Denim Klasik Man",
+    "slug": "jaket-denim-klasik-man",
+    "description": "Jaket denim klasik dengan desain timeless yang selalu trendy. Bahan denim berkualitas tinggi yang tahan lama. Perfect untuk layering dan menciptakan berbagai style.",
+    "price": 400000,
+    "discountPrice": 320000,
+    "categories": ["jacket", "outerwear"],
+    "images": [
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Denim-Jacket-1_rrw0bz",
+      "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/Type1_Denim-Jacket-2_m7zn1t"
+    ],
+    "variants": [
+      {"id": "v1", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "S", "stock": 10},
+      {"id": "v2", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "M", "stock": 8},
+      {"id": "v3", "color": { "name": "Putih", "hex": "#ffffff" }, "size": "L", "stock": 6},
+      {"id": "v4", "color": { "name": "Hitam", "hex": "#000000" }, "size": "S", "stock": 12},
+      {"id": "v5", "color": { "name": "Hitam", "hex": "#000000" }, "size": "M", "stock": 10},
+      {"id": "v6", "color": { "name": "Hitam", "hex": "#000000" }, "size": "L", "stock": 5},
+      {"id": "v7", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "S", "stock": 8},
+      {"id": "v8", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "M", "stock": 7},
+      {"id": "v9", "color": { "name": "Abu-abu", "hex": "#808080" }, "size": "L", "stock": 9},
+      {"id": "v10", "color": { "name": "Navy", "hex": "#000080" }, "size": "S", "stock": 5},
+      {"id": "v11", "color": { "name": "Navy", "hex": "#000080" }, "size": "M", "stock": 9},
+      {"id": "v12", "color": { "name": "Navy", "hex": "#000080" }, "size": "L", "stock": 11}
+    ],
+    "modelWearingSize": "L",
+    "modelHeight": 185,
+    "modelWeight": 74,
+    "infoCare": [
+      "Cuci dengan air bersuhu di bawah 40°C",
+      "Jangan gunakan pemutih pakaian pakaian",
+      "Setrika dengan suhu tingkat medium (silk/wool setting)",
+      "Jemur secara terbalik menghindari radiasi matahari langsung"
+    ],
+    "notes": [
+      "Warna produk asli mungkin sedikit berbeda karena pencahayaan studio foto.",
+      "Penukaran size dapat dilakukan maksimal 3 hari setelah produk diterima (SKB)."
+    ],
+    "sizeGuideTable": [
+      { "size": "S", "lengthFromShoulder": 68, "chest": 100, "armhole": 46, "sleeveOpening": 18, "sleeveLength": 22, "bottomWidth": 50 },
+      { "size": "M", "lengthFromShoulder": 70, "chest": 104, "armhole": 48, "sleeveOpening": 19, "sleeveLength": 23, "bottomWidth": 52 },
+      { "size": "L", "lengthFromShoulder": 72, "chest": 108, "armhole": 50, "sleeveOpening": 20, "sleeveLength": 24, "bottomWidth": 54 },
+      { "size": "XL", "lengthFromShoulder": 74, "chest": 114, "armhole": 53, "sleeveOpening": 21, "sleeveLength": 25, "bottomWidth": 57 }
+    ],
+    "sizeGuideImage": "https://res.cloudinary.com/dnc02dmkf/image/upload/q_auto/f_auto/c_scale,w_800/sizeGuideImage_srgdjc",
+    "gender": "men",
+    "rating": 4.7
   }
 ]

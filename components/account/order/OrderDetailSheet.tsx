@@ -64,16 +64,16 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
         )}
       </SheetTrigger>
 
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto no-scrollbar rounded-l-xl border-l border-border/60 bg-card p-6 text-foreground">
+      <SheetContent className="w-full sm:max-w-lg overflow-y-auto no-scrollbar border-l border-border/60 bg-card p-3 sm:p-6 text-foreground">
         <SheetHeader className="space-y-1 text-left">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground font-light">
+          <div className="flex items-center gap-2 text-xs text-foreground">
             <Receipt className="h-3.5 w-3.5" />
             <span>Detail Transaksi</span>
           </div>
           <SheetTitle className="text-lg font-black tracking-tight uppercase">
             Invoice Info
           </SheetTitle>
-          <SheetDescription className="text-xs font-normal text-muted-foreground">
+          <SheetDescription className="text-xs font-normal text-foreground">
             Dibuat pada {new Date(order.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })} WIB
           </SheetDescription>
         </SheetHeader>

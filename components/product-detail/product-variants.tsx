@@ -58,11 +58,11 @@ export function ProductVariants({
           {uniqueColors.map((color) => {
             const isSelected = selectedColor === color.name;
             return (
-              <button
+              <Button
                 key={color.name}
                 type="button"
                 onClick={() => setSelectedColor(color.name)}
-                className={`cursor-pointer relative w-8 h-8 rounded-full border-2 transition-all p-0 ${
+                className={`cursor-pointer relative w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 transition-all p-0 ${
                   isSelected 
                     ? 'border-primary ring-2 ring-primary/30 ring-offset-2 scale-105' 
                     : 'border-border/60 hover:scale-105'
@@ -73,7 +73,7 @@ export function ProductVariants({
                 {isSelected && (
                   <span className="absolute inset-0 m-auto w-2 h-2 rounded-full bg-background invert" />
                 )}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -100,7 +100,7 @@ export function ProductVariants({
                 variant={isSelected ? 'default' : 'outline'}
                 disabled={!isAvailable}
                 onClick={() => setSelectedSize(size)}
-                className={`h-10 px-4 font-bold text-xs transition-all ${
+                className={`h-8 px-3 md:h-10 md:px-4 font-bold !text-xs sm:!text-sm transition-all ${
                   !isSelected && isAvailable && 'border-border bg-card text-foreground hover:bg-accent'
                 } ${!isAvailable && 'opacity-40 cursor-not-allowed line-through'}`}
               >

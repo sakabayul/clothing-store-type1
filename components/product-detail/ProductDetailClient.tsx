@@ -4,9 +4,9 @@ import { toast } from 'sonner';
 import { ProductTabs } from './product-tabs';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { RecentlyViewed } from './recently-viewed';
+import { Product, CartItem } from '@/models';
 import { ProductRecommendations } from './product-recommendations';
 import { useRouter, usePathname } from 'next/navigation';
-import { Product, CartItem } from '@/models';
 import { Badge, Button, Separator } from '@/components/ui';
 import { useCartStore, useWishlistStore } from '@/stores';
 import { useState, useEffect, useTransition } from 'react';
@@ -136,7 +136,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
         <ProductGallery product={product} />
 
         {/* SISI KANAN: Operational Info & Transaction Component */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-8 space-y-6">
           <ProductInfo product={product} />
 
           <Separator className="bg-border/60" />
@@ -173,27 +173,27 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
           {isStockAvailable && (
             <div className="space-y-3">
               <label className="text-xs font-semibold text-foreground uppercase tracking-wider">Jumlah Pembelian</label>
-              <div className="flex items-center gap-2.5 w-fit rounded-lg border border-border p-1 bg-card shadow-sm">
+              <div className="flex items-center gap-0 sm:gap-2.5 w-fit rounded-md sm:rounded-lg border border-border p-1 bg-card shadow-sm">
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
-                  className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="w-6 h-6 sm:w-8 sm:h-8 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <Minus className="h-3.5 w-3.5" />
+                  <Minus className="h-2 w-2" />
                 </Button>
-                <span className="w-10 text-center font-bold text-sm text-foreground select-none">{quantity}</span>
+                <span className="w-10 text-center font-bold text-xs sm:text-sm text-foreground select-none">{quantity}</span>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
                   onClick={() => setQuantity(Math.min(maxStock, quantity + 1))}
                   disabled={quantity >= maxStock}
-                  className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="w-6 h-6 sm:w-8 sm:h-8 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-2 w-2" />
                 </Button>
               </div>
             </div>
@@ -206,7 +206,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
               size="lg"
               onClick={handleAddToCart}
               disabled={!isStockAvailable || isAddingToCart}
-              className="flex-1 font-bold h-12 text-sm shadow-md shadow-primary/10 transition-all duration-200"
+              className="flex-1 font-bold h-12 !text-sm shadow-md shadow-primary/10 transition-all duration-200"
             >
               <ShoppingBag className="mr-2 h-4 w-4" />
               {isAddingToCart ? 'Memasukkan...' : 'Tambah ke Keranjang'}
@@ -236,7 +236,7 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
           </div>
 
           {/* Informasi Garansi Fisik */}
-          <div className="grid grid-cols-2 gap-4 pt-2 text-[12px]">
+          <div className="text-xs grid grid-cols-2 gap-4 pt-2">
             <div className="flex items-center gap-2 border border-border/40 p-2.5 rounded-lg bg-muted/10">
               <ShieldCheck className="h-4 w-4 text-primary" />
               <span>100% Produk Original</span>

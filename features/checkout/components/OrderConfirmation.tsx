@@ -47,7 +47,7 @@ export function OrderConfirmation() {
   }
 
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-8 space-y-6 bg-background text-foreground">
+    <div className="container mx-auto max-w-2xl space-y-6 text-foreground">
       
       {/* 2. SUCCESS HEADER MOTIVATION */}
       <div className="text-center py-4 space-y-3">
@@ -66,7 +66,7 @@ export function OrderConfirmation() {
 
       {/* 3. CORE METADATA INVOICE CARD */}
       <Card className="border border-border bg-card/60 shadow-sm overflow-hidden">
-        <CardContent className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+        <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
           <div className="space-y-1">
             <span className="text-muted-foreground flex items-center gap-1">
               <Hash className="h-3 w-3" /> No. Invoice
@@ -106,13 +106,13 @@ export function OrderConfirmation() {
 
       {/* 4. PAYMENT INSTRUCTIONS BLOCK (VA / QRIS) */}
       {order.paymentInstruction && (
-        <Alert className="border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-500 p-5 shadow-sm">
+        <Alert className="border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-500 shadow-sm">
           <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-500" />
           <AlertTitle className="font-bold text-sm tracking-tight mb-2">
             Instruksi Pembayaran {order.paymentMethod}
           </AlertTitle>
           <AlertDescription className="space-y-3">
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between bg-background/60 p-3 rounded-lg border border-amber-500/10 mt-1">
+            <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between bg-background/60 p-3 rounded-lg border border-amber-500/10">
               <code className="text-sm font-mono font-bold tracking-tight text-foreground break-all">
                 {order.paymentInstruction}
               </code>
