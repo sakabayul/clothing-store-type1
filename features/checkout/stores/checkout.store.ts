@@ -1,7 +1,6 @@
 // Di ambil di luar feature
 import { create } from 'zustand';
-import { ShippingMethod, Order } from '@/models/order.model';
-import { Address } from '@/models/address.model';
+import { Address, ShippingMethod, Order } from '@/models';
 
 // Support milik features checkout sendiri
 import { CheckoutState } from '../types/checkout.type';

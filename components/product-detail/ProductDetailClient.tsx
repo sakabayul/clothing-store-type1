@@ -6,7 +6,7 @@ import { useHydrated } from '@/hooks/use-hydrated';
 import { RecentlyViewed } from './recently-viewed';
 import { ProductRecommendations } from './product-recommendations';
 import { useRouter, usePathname } from 'next/navigation';
-import type { Product, CartItem } from '@/models';
+import { Product, CartItem } from '@/models';
 import { Badge, Button, Separator } from '@/components/ui';
 import { useCartStore, useWishlistStore } from '@/stores';
 import { useState, useEffect, useTransition } from 'react';

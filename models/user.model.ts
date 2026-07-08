@@ -63,12 +63,6 @@ export interface UserProfile {
   metadata: UserMetadata;
 }
 
-export interface Wishlist {
-  id: string;
-  userId: string;
-  productId: string;
-  createdAt: Date;
-}
 
 export interface UserSession {
   id: string;
@@ -86,4 +80,11 @@ export interface NotificationPreference {
   push: boolean;
   sms: boolean;
   whatsapp: boolean;
+}
+
+export interface Wishlist {
+  id: string;
+  userId: string;
+  productId: string;
+  createdAt: Date;
 }

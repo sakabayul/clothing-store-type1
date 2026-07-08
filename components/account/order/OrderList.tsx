@@ -5,7 +5,7 @@ import { OrderCard } from './OrderCard';
 import { OrderEmptyState } from './OrderEmptyState';
 import { useState, useMemo } from 'react';
 import { OrderFilterControls } from './OrderFilterControls';
-import { useUserOrder } from '@/hooks/useOrder';
+import { useUserOrder } from '@/hooks';
 
 
 export function OrderList() {

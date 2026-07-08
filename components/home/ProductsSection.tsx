@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { ProductGrid } from '@/features/products';
-import { useProductsLimit } from '@/hooks/useProducts';
+import { useProductsLimit } from '@/hooks';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const ProductsSection = () => {

@@ -6,7 +6,7 @@ import {
   SelectValue,
 } from '@/components/ui';
 
-import { Address } from '@/models/address.model';
+import { Address } from '@/models';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 import { toast } from 'sonner';
-import { Order, OrderStatus } from '@/models/order.model';
+import { Order, OrderStatus } from '@/models';
 
 
 interface OrderDetailSheetProps {

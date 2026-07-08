@@ -13,7 +13,7 @@ import {
 } from '@/components/ui';
 
 import { useCartStore } from '@/stores';
-import type { Order, OrderItem } from '@/models/order.model';
+import type { Order, OrderItem } from '@/models';
 import { generateOrderId, formatPrice } from '@/utils';
 
 // Support milik features checkout sendiri

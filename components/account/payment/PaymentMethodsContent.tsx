@@ -8,7 +8,7 @@ import {
 import { useState } from 'react';
 // import { SavedPayment } from '@/models/payment.model';
 import { AddPaymentForm } from './AddPaymentForm';
-import { useUserPayment } from '@/hooks/usePayment';
+import { useUserPayment } from '@/hooks';
 import { PaymentCardItem } from './PaymentCardItem';
 import { Plus, ShieldCheck,Loader2 } from 'lucide-react';
 

@@ -1,7 +1,7 @@
 import userOrders from "@/data/userOrder.json";
 import userProfile from "@/data/userProfile.json";
 
-import { Order } from "@/models/order.model";
+import { Order } from "@/models";
 
 
 // Simulate API delay

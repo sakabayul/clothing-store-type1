@@ -12,10 +12,10 @@ import {
   DropdownMenuItem, DropdownMenuTrigger,
 } from '@/components/ui';
 
-import { Address } from '@/models/address.model';
+import { Address } from '@/models';
 import { useState } from 'react';
 import { AddressForm } from './AddressForm';
-import { useUserAddress } from '@/hooks/useAddress';
+import { useUserAddress } from '@/hooks';
 
 
 export function AddressBookContent() {

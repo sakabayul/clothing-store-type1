@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ProductGrid } from '@/features/products';
 import { Badge, Button } from '@/components/ui';
 import { WishlistFilter } from './WishlistFilter';
-import { useProductsByIds } from '@/hooks/useProducts';
+import { useProductsByIds } from '@/hooks';
 import { useWishlistStore } from '@/stores';
 import { useState, useMemo } from 'react';
 import { Heart, ShoppingBag, HeartOff } from 'lucide-react';

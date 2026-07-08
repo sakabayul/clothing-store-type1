@@ -5,16 +5,16 @@ export interface OrderItem {
   productId: string;
   name: string;
   image: string;
-  size: string;  // Dikeluarkan dari nested object agar flat dan mudah diakses
-  color: string; // Dikeluarkan dari nested object
-  price: number;        // Harga net saat dibeli (bisa harga diskon)
-  originalPrice?: number; // Harga sebelum diskon (untuk laporan performa marketing)
+  size: string;
+  color: string;
+  price: number;            // Harga net saat dibeli (bisa harga diskon)
+  originalPrice?: number;   // Harga sebelum diskon (untuk laporan performa marketing)
   quantity: number;
 }
 
 export interface ShippingMethod {
   id: string;
-  name: string; // Contoh: "JNE Regular", "GoSend Instant"
+  name: string;             // Contoh: "JNE Regular", "GoSend Instant"
   price: number;
 }
 
@@ -25,9 +25,9 @@ export interface Order {
   status: OrderStatus;
   
   // FINANSIAL & KALKULASI CLEAR (Menghindari kerancuan data)
-  subtotal: number;       // Total harga semua barang
-  shippingCost: number;   // Biaya ongkir aktual
-  total: number;          // Nominal akhir yang wajib dibayar (subtotal + shippingCost)
+  subtotal: number;         // Total harga semua barang
+  shippingCost: number;     // Biaya ongkir aktual
+  total: number;            // Nominal akhir yang wajib dibayar (subtotal + shippingCost)
 
   // SNAPSHOT ALAMAT (Data statis agar riwayat pesanan aman selamanya)
   shippingAddress: {
@@ -46,9 +46,9 @@ export interface Order {
   // LOGISTIK PENGIRIMAN
   shippingMethod: ShippingMethod;
   shippingInfo?: {
-    courierCode: string;   // Contoh: "jne", "sicepat"
-    receiptNumber: string; // Nomor Resi
-    shippedAt?: string;    // Waktu keberangkatan barang
+    courierCode: string;    // Contoh: "jne", "sicepat"
+    receiptNumber: string;  // Nomor Resi
+    shippedAt?: string;     // Waktu keberangkatan barang
   };
 
   items: OrderItem[];

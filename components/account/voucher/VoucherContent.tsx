@@ -1,7 +1,7 @@
 'use client';
 
 import { toast } from 'sonner';
-import { useUserVoucher } from '@/hooks/useVoucher';
+import { useUserVoucher } from '@/hooks';
 import { Ticket, Loader2 } from 'lucide-react';
 import { VoucherCardItem } from './VoucherCardItem';
 import { VoucherClaimForm } from './VoucherClaimForm';

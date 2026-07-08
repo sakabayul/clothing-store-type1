@@ -1,5 +1,4 @@
-import { Address } from '@/models/address.model';
-import { Order, ShippingMethod } from '@/models/order.model';
+import { Address, Order, ShippingMethod } from '@/models';
 
 
 export interface CheckoutState {

@@ -1,7 +1,7 @@
 'use client';
 
 // Support pendukung dari luar
-import { Address } from "@/models/address.model";
+import { Address } from "@/models";
 import React, { useEffect, useState } from 'react';
 import { Button, Input, Label, Separator } from '@/components/ui';
 import { MapPin, ArrowRight, Loader2, User, Phone, Home, FileText, Tag } from 'lucide-react';

@@ -1,8 +1,7 @@
 import userProfile from "@/data/userProfile.json";
 import userAddressData from "@/data/userAddress.json";
 
-import { Address } from '@/models/address.model';
-import { UserProfile } from "@/models/user.model";
+import { Address, UserProfile } from "@/models";
 
 
 // Simulate API delay

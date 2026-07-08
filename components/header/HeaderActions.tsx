@@ -29,7 +29,7 @@ export function HeaderActions() {
         </Link>
       </Button>
 
-      {/* Cart */}
+      {/* Cart Count */}
       <Button variant="ghost" size="icon" asChild className="relative">
         <Link href="/cart">
           <ShoppingBag className="h-5 w-5" />
@@ -38,7 +38,6 @@ export function HeaderActions() {
               {cartCount}
             </span>
           )}
-          <span className="sr-only">Cart</span>
         </Link>
       </Button>
 

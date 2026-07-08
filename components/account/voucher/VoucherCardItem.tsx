@@ -3,7 +3,7 @@
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { Badge, Card } from '@/components/ui';
-import { PromotionVoucher, PromotionVoucherType  } from '@/models/voucher.model';
+import { PromotionVoucher, PromotionVoucherType  } from '@/models';
 import { Truck, Percent, Coins, Calendar, Copy, Check, AlertCircle } from 'lucide-react';
 
 

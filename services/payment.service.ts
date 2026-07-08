@@ -1,7 +1,7 @@
 import userPayment from "@/data/userPayment.json";
 import userProfile from "@/data/userProfile.json";
 
-import { SavedPayment } from "@/models/payment.model";
+import { SavedPayment } from "@/models";
 
 
 // Simulate API delay

@@ -5,7 +5,7 @@ import {
   DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from '@/components/ui';
 
-import { SavedPayment } from '@/models/payment.model';
+import { SavedPayment } from '@/models';
 import { RiVisaLine, RiMastercardLine } from 'react-icons/ri';
 import { CreditCard, MoreVertical, Trash2, Check, Wallet } from 'lucide-react';
 

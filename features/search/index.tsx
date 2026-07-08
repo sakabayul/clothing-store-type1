@@ -3,7 +3,7 @@
 import React from 'react';
 
 import { useRouter } from 'next/navigation';
-import { useDebounce } from '@/hooks/useDebounce';
+import { useDebounce } from '@/hooks/use-debounce';
 import { searchSchema } from './schema/search.schema';
 import { useSearchManager } from './hooks/useSearchManager';
 import { Dialog, DialogContent } from '@/components/ui';

@@ -1,13 +1,13 @@
 'use client';
 
 import { ProductGrid } from '@/features/products';
-import { useDebounce } from '@/hooks/useDebounce';
+import { useDebounce } from '@/hooks/use-debounce';
 import { MobileFilter } from '@/features/filters/components/MobileFilter';
 import { Badge, Button } from '@/components/ui';
 import { ProductFilter } from '@/features/filters';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, Suspense } from 'react';
-import { useProductsInfinite } from '@/hooks/useProducts';
+import { useProductsInfinite } from '@/hooks';
 import type { ProductFilterParams } from '@/models';
 import { PackageOpen, AlertCircle, Sparkles } from 'lucide-react';
 
