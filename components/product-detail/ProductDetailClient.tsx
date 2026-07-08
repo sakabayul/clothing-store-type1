@@ -88,10 +88,9 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
 
     try {
       setIsAddingToCart(true);
-
       // 2. Pembuatan Data Payload
       const cartItem: CartItem = {
-        id: `${product.id}-${selectedColor}-${selectedSize}`, // Rekomendasi: ID Unik kombinasi varian
+        id: `${product.slug}?variant=${currentVariant?.id}`, // Rekomendasi: ID Unik kombinasi varian
         productId: product.id,
         name: product.name,
         image: product.images[0] || '/placeholder.png', // Fallback aman jika array gambar kosong

@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import { RegisterForm } from '@/components/auth/register-form';
+
+
+export const metadata: Metadata = {
+  title: 'Register | DWS Fashion',
+  description: 'Kelola alamat pengiriman belanja baju Anda untuk kemudahan checkout instan.',
+};
 
 export default function RegisterPage() {
   return (

@@ -1,23 +1,21 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
+
+import {
+  Button, Input, Card, CardContent, CardDescription,
+  CardFooter, CardHeader, CardTitle,
+} from '@/components/ui';
+
 import { useForm } from 'react-hook-form';
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { FaGoogle, FaFacebook } from 'react-icons/fa';
 
-import {
-  Button,
-  Input,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui';
+// Validasi Zod
 import { loginSchema, type LoginInput } from '@/schemas/login.schema';
+
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);

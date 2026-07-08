@@ -11,7 +11,7 @@ export default function CustomerServicePage() {
         <h1 className="text-3xl font-extrabold tracking-tight uppercase sm:text-4xl text-foreground">
           Pusat Bantuan & Informasi
         </h1>
-        <p className="text-sm sm:text-base text-muted-foreground font-light">
+        <p className="text-sm sm:text-base text-foreground">
           Temukan jawaban cepat seputar transaksi, kebijakan pengiriman, hingga panduan pengembalian barang produk kami.
         </p>
       </div>

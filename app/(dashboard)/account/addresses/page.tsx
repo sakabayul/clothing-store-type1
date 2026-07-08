@@ -5,7 +5,7 @@ import { AddressBookContent } from '@/components/account/address/AddressBookCont
 
 
 export const metadata: Metadata = {
-  title: 'Buku Alamat | ZoraStudio',
+  title: 'Buku Alamat | DWS Fashion',
   description: 'Kelola alamat pengiriman belanja baju Anda untuk kemudahan checkout instan.',
 };
 

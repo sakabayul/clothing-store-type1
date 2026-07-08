@@ -5,11 +5,7 @@ import { AccountSidebar } from '@/components/account/AccountSidebar';
 import { Header, FooterDashboard } from '@/components/layout';
 
 
-interface DashboardLayoutProps {
-  children: React.ReactNode;
-}
-
-export default function DashboardLayout({ children }: DashboardLayoutProps) {
+export default function DashboardLayout({ children }: {children: React.ReactNode}) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       {/* GLOBAL DASHBOARD HEADER / NAVBAR */}

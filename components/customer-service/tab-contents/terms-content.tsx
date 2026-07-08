@@ -9,9 +9,9 @@ export function TermsContent() {
     <Card className="border border-border/50 shadow-sm">
       <CardHeader>
         <CardTitle className="text-lg font-bold uppercase tracking-wide">Syarat & Ketentuan Penggunaan</CardTitle>
-        <CardDescription className="text-xs">Aturan hukum dasar operasional transaksi jual beli platform digital kami.</CardDescription>
+        <CardDescription>Aturan hukum dasar operasional transaksi jual beli platform digital kami.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4 text-xs text-muted-foreground font-light leading-relaxed">
+      <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
         <p>
           Dengan melakukan transaksi pembelian produk di situs toko retail kami, Anda dinyatakan telah menyetujui, memahami, dan tunduk pada seluruh regulasi syarat operasional komersial yang berlaku di perusahaan kami.
         </p>

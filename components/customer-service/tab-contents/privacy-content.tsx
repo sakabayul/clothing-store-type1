@@ -9,9 +9,9 @@ export function PrivacyContent() {
     <Card className="border border-border/50 shadow-sm">
       <CardHeader>
         <CardTitle className="text-lg font-bold uppercase tracking-wide">Kebijakan Privasi</CardTitle>
-        <CardDescription className="text-xs">Bagaimana kami mengelola dan melindungi data pribadi keamanan digital Anda.</CardDescription>
+        <CardDescription>Bagaimana kami mengelola dan melindungi data pribadi keamanan digital Anda.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4 text-xs text-muted-foreground font-light leading-relaxed">
+      <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
         <p>
           Kami sangat menghargai privasi informasi data sensitif Anda. Semua data yang dikumpulkan pada platform e-commerce kami (seperti nama lengkap, alamat pengiriman, nomor telepon, alamat email, serta catatan transaksi pembayaran) hanya digunakan eksklusif untuk kepentingan validasi pengiriman paket, pemrosesan pesanan, serta peningkatan personalisasi layanan belanja Anda.
         </p>

@@ -58,7 +58,6 @@ export const useCartStore = create<CartStore>()(
                 : item,
             );
           } else {
-            // Konversi dari bentuk 'CartItem' ke bentuk 'CartItem' agar sesuai dengan tipe state.items
             const orderItemFormat: CartItem = {
               id: newItem.id,
               productId: newItem.productId, // Memetakan slug atau custom ID ke productId

@@ -1,9 +1,9 @@
 'use client';
 
-import { useSearchParams, useRouter } from 'next/navigation';
-import { SlidersHorizontal, RotateCcw } from 'lucide-react';
 import { Button, Separator } from '@/components/ui';
 import { useFilterCategories } from './hooks/useFilter';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { SlidersHorizontal, RotateCcw } from 'lucide-react';
 
 // Import Sub-Komponen yang baru dipecah
 import { FilterSearch } from './components/filter-search';

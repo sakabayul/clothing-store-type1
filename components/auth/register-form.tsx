@@ -1,24 +1,21 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
+
+import { 
+  Button, Card, CardContent, CardDescription, CardFooter,
+  CardHeader, CardTitle, Input, Label 
+} from '@/components/ui';
+
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock, User, Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
 import { FaGoogle, FaFacebook } from 'react-icons/fa';
+import { Mail, Lock, User, Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
 
+// Validasi Zod
 import { registerSchema, type RegisterFormValues } from '@/schemas/register.schema';
-import { 
-  Button, 
-  Card, 
-  CardContent, 
-  CardDescription,
-  CardFooter,
-  CardHeader, 
-  CardTitle, 
-  Input, 
-  Label 
-} from '@/components/ui';
+
 
 export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);

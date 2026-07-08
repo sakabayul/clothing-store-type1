@@ -3,7 +3,7 @@ import { WishlistContent } from '@/components/wishlist/WishlistContent';
 
 
 export const metadata: Metadata = {
-  title: 'Wishlist Saya | Toko Baju Profesional',
+  title: 'Wishlist | DWS Fashion',
   description: 'Lihat dan atur daftar baju impian yang sudah Anda simpan.',
 };
 

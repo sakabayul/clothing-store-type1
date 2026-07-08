@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${product.name} | Toko Baju`,
+    title: `${product.name} | DWS Fashion`,
     description: product.description ?? `Buy ${product.name} at the best price`,
     openGraph: {
       title: product.name,

@@ -6,7 +6,7 @@ import { findUserOrders } from '@/services/order.service';
 
 
 export const metadata: Metadata = {
-  title: 'Pesanan Saya | ZoraStudio',
+  title: 'Pesanan Saya | DWS Fashion',
   description: 'Pantau status pengiriman baju dan lihat riwayat transaksi belanja Anda.',
 };
 

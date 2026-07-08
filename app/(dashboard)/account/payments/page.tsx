@@ -5,7 +5,7 @@ import { PaymentMethodsContent } from '@/components/account/payment/PaymentMetho
 
 
 export const metadata: Metadata = {
-  title: 'Metode Pembayaran | ZoraStudio',
+  title: 'Metode Pembayaran | DWS Fashion',
   description: 'Kelola kartu kredit dan dompet digital yang tersimpan untuk checkout pakaian lebih cepat.',
 };
 

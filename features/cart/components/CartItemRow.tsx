@@ -41,7 +41,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
   };
 
   // Penyesuaian: Menggunakan item.productId yang menampung slug/id unik item di format baru
-  const productDetailUrl = `/products/${item.productId}`;
+  const productDetailUrl = `/products/${item.id}`;
 
   return (
     <div className="flex flex-col sm:flex-row items-start gap-4 w-full bg-card py-2 text-foreground">

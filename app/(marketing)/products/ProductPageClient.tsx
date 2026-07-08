@@ -57,24 +57,58 @@ function ProductPageClientInner() {
 
         {/* 2. MAIN APP CONTENT AREA */}
         <main className="flex-1 min-w-0 w-full space-y-6">
+
           {/* Page Header Title */}
-          <div className="flex items-center gap-3 pb-5 border-b border-border">
-            <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-primary/10 text-primary border border-destructive/10">
-              <Sparkles className="h-5 w-5 fill-current" />
+          <div className="flex items-start gap-3 min-w-0 flex-1">
+            {/* Kontainer Icon Kontras Tinggi (A11y Berbasis :root variables) */}
+            <div 
+              className="flex items-center justify-center h-10 w-10 shrink-0 rounded-xl bg-primary/10 text-primary border border-primary/20 transition-colors"
+              aria-hidden="true"
+            >
+              <Sparkles className="h-5 w-5 fill-current animate-pulse-slow" />
             </div>
 
-            <div className="flex items-baseline gap-2">
-              <h1 className="text-xl md:text-3xl font-extrabold tracking-tight text-foreground">
-                {activeFilters.search ? `Hasil Pencarian: "${activeFilters.search}"` : 'Semua Produk'}
-              </h1>
-              <Badge variant="secondary" className="font-medium text-xs text-muted-foreground bg-muted/60">
-                {hasProducts ? `${products.length} Produk ditampilkan` : '0 Produk ditemukan'}
-              </Badge>
+            {/* Detail Teks Judul Dinamis */}
+            <div className="space-y-1.5 min-w-0 flex-1">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:flex-wrap">
+                <h1 
+                  id="page-title"
+                  className="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-foreground leading-tight break-words pr-2"
+                >
+                  {activeFilters.search ? (
+                    <>
+                      Hasil Pencarian:{' '}
+                      <span className="text-primary font-bold">&quot;{activeFilters.search}&quot;</span>
+                    </>
+                  ) : (
+                    'Semua Produk'
+                  )}
+                </h1>
+                
+                {/* Badge Status menggunakan variabel teks :root kontras tinggi (.text-muted-foreground) */}
+                <Badge 
+                  variant="secondary" 
+                  className="w-fit font-bold text-[11px] uppercase tracking-wider text-muted-foreground bg-muted/70 hover:bg-muted/70 px-2 py-0.5 rounded-md shrink-0"
+                >
+                  {hasProducts ? `${products.length} Produk` : '0 Produk'}
+                </Badge>
+              </div>
+              
+              {/* Subtitle untuk konteks UX yang lebih operasional dan ramah pembaca layar (A11y) */}
+              <p className="text-xs text-muted-foreground font-normal hidden sm:block">
+                Menampilkan koleksi pakaian kerja terbaik yang dikurasi khusus untuk Anda.
+              </p>
             </div>
 
-            {/* FILTER MOBILE TRIGGER */}
-            <MobileFilter />
+            
           </div>
+          {/* Sisi Kanan: Kontrol Aksi Filter Mobile & Desktop Sorting Area */}
+            <div className="flex items-center gap-2 w-full md:w-auto shrink-0 pt-1 md:pt-0 border-t border-border/40 md:border-t-0">
+              <div className="w-full md:w-auto flex justify-end items-center">
+                {/* Komponen Pemicu Filter Shadcn Sheet / Drawer */}
+                <MobileFilter />
+              </div>
+            </div>
 
           {/* RENDER GRID DATA */}
           {error ? (

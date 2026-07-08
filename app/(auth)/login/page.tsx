@@ -1,6 +1,14 @@
-import { LoginForm } from '@/components/auth/login-form';
 import Link from 'next/link';
+
 import { Shirt } from 'lucide-react';
+import { LoginForm } from '@/components/auth/login-form';
+import type { Metadata } from 'next';
+
+
+export const metadata: Metadata = {
+  title: 'Login | DWS Fashion',
+  description: 'Kelola alamat pengiriman belanja baju Anda untuk kemudahan checkout instan.',
+};
 
 export default function LoginPage() {
   return (
@@ -16,7 +24,7 @@ export default function LoginPage() {
               <Shirt className="h-5 w-5" />
             </div>
             <span className="font-black text-lg tracking-tight uppercase">
-              Zora<span className="text-primary">Studio</span>
+              DWS<span className="text-primary"> FASHION</span>
             </span>
           </Link>
         </div>

@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 
 
 export const metadata: Metadata = {
-  title: 'Informasi Akun | ZoraStudio',
+  title: 'Informasi Akun | DWS Fashion',
   description: 'Atur data diri, alamat pengiriman, dan keamanan akun Anda.',
 };
 
