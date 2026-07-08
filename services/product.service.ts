@@ -1,5 +1,7 @@
-import { Product, ProductFilterParams } from '@/models';
 import productsData from '@/data/products.json';
+
+import { Product, ProductFilterParams } from '@/models';
+
 
 // Simulate API delay
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

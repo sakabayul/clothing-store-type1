@@ -1,7 +1,3 @@
-/**
- * Format Utilities
- * Helper functions for formatting data
- */
 export function capitalizeFirst(
   value?: string
 ): string {

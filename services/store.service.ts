@@ -1,5 +1,7 @@
-import { StoreProfile } from "@/models";
 import storeProfile from "@/data/storeProfile.json";
+
+import { StoreProfile } from "@/models";
+
 
 // Simulate API delay
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
