@@ -1,9 +1,12 @@
 import Link from 'next/link';
+
 import { getYear } from '@/utils';
 import { getStoreProfile } from '@/services/store.service';
 
+
 export async function FooterDashboard() {
   const storeProfile = await getStoreProfile();
+  
   return (
     <footer className="w-full border-t border-border/60 bg-card py-6">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-foreground">

@@ -1,9 +1,8 @@
 import userProfile from "@/data/userProfile.json";
-import userAddress from "@/data/userAddress.json";
 import userAddressData from "@/data/userAddress.json";
 
-
-import { UserProfile, UserAddress } from "@/models/user.model";
+import { Address } from '@/models/address.model';
+import { UserProfile } from "@/models/user.model";
 
 
 // Simulate API delay
@@ -15,20 +14,14 @@ export async function getUserProfile(): Promise<UserProfile> {
   return userProfile as UserProfile;
 }
 
-export async function findUserAddresses(): Promise<UserAddress[]> {
+export async function findUserAddresses(): Promise<Address[]> {
   await delay(300);
 
   const currentUserId = userProfile.id;
 
-  const addresses = (userAddressData as UserAddress[])
+  const addresses = (userAddressData as Address[])
     .filter(address => address.userId === currentUserId)
     .sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
 
   return addresses;
-}
-
-export async function findAddressByUserId(userId: string): Promise<UserAddress[]> {
-  await delay(300); // Menyinkronkan response time API simulation
-  
-  return (userAddress as UserAddress[]).filter((address) => address.userId === userId);
 }

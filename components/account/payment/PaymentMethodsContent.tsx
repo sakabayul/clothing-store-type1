@@ -6,30 +6,28 @@ import {
 } from '@/components/ui';
 
 import { useState } from 'react';
-import { SavedPayment } from '@/models/payment.model';
+// import { SavedPayment } from '@/models/payment.model';
 import { AddPaymentForm } from './AddPaymentForm';
+import { useUserPayment } from '@/hooks/usePayment';
 import { PaymentCardItem } from './PaymentCardItem';
-import { findUserPayment } from '@/services/payment.service';
-import { Plus, ShieldCheck } from 'lucide-react';
+import { Plus, ShieldCheck,Loader2 } from 'lucide-react';
 
-
-const INITIAL_PAYMENTS = await findUserPayment();
 
 export function PaymentMethodsContent() {
-  const [payments, setPayments] = useState<SavedPayment[]>(INITIAL_PAYMENTS);
+  const { data: payments = [], isLoading } = useUserPayment();
+
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const handleSetDefault = (id: string) => {
-    setPayments((prev) =>
-      prev.map((pay) => ({
-        ...pay,
-        isDefault: pay.id === id,
-      }))
-    );
+    console.log('Jadikan pembayaran utama untuk ID:', id);
+    // TODO: Implementasi untuk mengubah pembayaran utama
+
   };
 
   const handleDelete = (id: string) => {
-    setPayments((prev) => prev.filter((pay) => pay.id !== id));
+    console.log('Hapus pembayaran untuk ID:', id);
+    // TODO: Implementasi untuk menghapus pembayaran
+
   };
 
   return (
@@ -72,16 +70,23 @@ export function PaymentMethodsContent() {
       </div>
 
       {/* RENDER GRID METODE PEMBAYARAN */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {payments.map((payment) => (
-          <PaymentCardItem 
-            key={payment.id}
-            payment={payment}
-            onSetDefault={handleSetDefault}
-            onDelete={handleDelete}
-          />
-        ))}
-      </div>
+      {isLoading ? (
+        <div className="flex flex-col items-center justify-center py-12 gap-2 text-muted-foreground">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="text-xs font-medium">Memuat pesanan...</p>
+        </div>
+      ) :  (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {payments.map((payment) => (
+            <PaymentCardItem 
+              key={payment.id}
+              payment={payment}
+              onSetDefault={handleSetDefault}
+              onDelete={handleDelete}
+            />
+          ))}
+        </div>
+      )}
 
     </div>
   );

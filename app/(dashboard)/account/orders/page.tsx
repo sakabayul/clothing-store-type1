@@ -2,15 +2,12 @@ import MainContent from '@/components/common/MainContent';
 
 import { OrderList } from '@/components/account/order/OrderList';
 import type { Metadata } from 'next';
-import { findUserOrders } from '@/services/order.service';
 
 
 export const metadata: Metadata = {
   title: 'Pesanan Saya | DWS Fashion',
   description: 'Pantau status pengiriman baju dan lihat riwayat transaksi belanja Anda.',
 };
-
-const orders = await findUserOrders();
 
 export default function OrdersPage() {
   return (
@@ -25,7 +22,7 @@ export default function OrdersPage() {
       </div>
 
       {/* Order List Container */}
-      <OrderList initialOrders={orders} />
+      <OrderList />
     </MainContent>
   );
 }

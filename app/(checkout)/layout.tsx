@@ -1,5 +1,7 @@
 import React from 'react';
+
 import { HeaderCheckout, FooterDashboard } from '@/components/layout';
+
 
 interface CheckoutLayoutProps {
   children: React.ReactNode;

@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  Plus, MoreVertical, Edit2, Trash2,
+  Check, Home, Briefcase, Loader2
+} from 'lucide-react';
 import { 
   Badge, Button, Card, CardContent,
   Dialog, DialogContent, DialogDescription,
@@ -7,48 +11,28 @@ import {
   DropdownMenu, DropdownMenuContent,
   DropdownMenuItem, DropdownMenuTrigger,
 } from '@/components/ui';
-import {
-  Plus, MoreVertical, Edit2, Trash2,
-  Check, Home, Briefcase, Loader2
-} from 'lucide-react';
 
 import { Address } from '@/models/address.model';
+import { useState } from 'react';
 import { AddressForm } from './AddressForm';
-import { findUserAddresses } from '@/features/checkout/services/checkout.service';
-import { useState, useEffect } from 'react';
+import { useUserAddress } from '@/hooks/useAddress';
+
 
 export function AddressBookContent() {
-  // 1. Inisialisasi state dengan array kosong dan buat state loading
-  const [addresses, setAddresses] = useState<Address[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data: addresses = [], isLoading } = useUserAddress();
+
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingAddress, setEditingAddress] = useState<Address | null>(null);
 
-  // 2. Ambil data secara asinkronus di dalam useEffect saat komponen dimuat
-  useEffect(() => {
-    async function fetchAddresses() {
-      try {
-        setIsLoading(true);
-        const data = await findUserAddresses();
-        setAddresses(data || []);
-      } catch (error) {
-        console.error("Gagal mengambil data alamat:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchAddresses();
-  }, []);
-
   const handleSetDefault = (id: string) => {
-    setAddresses(prev => prev.map(addr => ({
-      ...addr,
-      isDefault: addr.id === id
-    })));
+    console.log('Trigger set default untuk id:', id);
+    // TODO: Implementasi set default address
+
   };
 
   const handleDelete = (id: string) => {
-    setAddresses(prev => prev.filter(addr => addr.id !== id));
+    console.log('Trigger hapus alamat untuk id:', id);
+    // TODO: Implementasi hapus address
   };
 
   const handleOpenEdit = (address: Address) => {

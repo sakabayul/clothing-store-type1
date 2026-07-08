@@ -1,7 +1,7 @@
 // Di ambil di luar feature
 import { create } from 'zustand';
 import { ShippingMethod, Order } from '@/models/order.model';
-import { UserAddress } from "@/models/user.model";
+import { Address } from '@/models/address.model';
 
 // Support milik features checkout sendiri
 import { CheckoutState } from '../types/checkout.type';
@@ -9,7 +9,7 @@ import { CheckoutState } from '../types/checkout.type';
 
 interface CheckoutStore extends CheckoutState {
   setStep: (step: CheckoutState['step']) => void;
-  setAddress: (address: UserAddress) => void; 
+  setAddress: (address: Address) => void; 
   setShippingMethod: (shippingMethod: ShippingMethod) => void;
   setPaymentMethod: (paymentMethod: 'VA' | 'QRIS') => void;
   setOrder: (order: Order) => void;
@@ -18,7 +18,7 @@ interface CheckoutStore extends CheckoutState {
 
 const initialState: CheckoutState = {
   step: 'address',
-  address: undefined, // Pastikan di model CheckoutState, tipenya adalah UserAddress | undefined
+  address: undefined, // Pastikan di model CheckoutState, tipenya adalah Address | undefined
   shippingMethod: undefined,
   paymentMethod: undefined,
   order: undefined,
@@ -31,7 +31,7 @@ export const useCheckoutStore = create<CheckoutStore>((set) => ({
     set({ step });
   },
 
-  setAddress: (address: UserAddress) => {
+  setAddress: (address: Address) => {
     set({ address });
   },
 

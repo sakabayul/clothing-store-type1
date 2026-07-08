@@ -1,5 +1,3 @@
-import { UserAddress } from './user.model';
-
 export type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
 
 export interface OrderItem {
@@ -58,13 +56,4 @@ export interface Order {
   paymentInstruction?: string;
   createdAt: string;
   updatedAt?: string;
-}
-
-// State Checkout di Zustand tetap dipertahankan karena sudah sangat bagus
-export interface CheckoutState {
-  step: 'address' | 'shipping' | 'payment' | 'confirmation';
-  address?: UserAddress; // Menggunakan UserAddress asli (dinamis) selama proses memilih alamat
-  shippingMethod?: ShippingMethod;
-  paymentMethod?: 'VA' | 'QRIS';
-  order?: Order;
 }

@@ -6,6 +6,7 @@ import { getStoreProfile } from '@/services/store.service';
 
 import './globals.css';
 
+
 const inter = Inter({subsets:['latin'], variable:'--font-sans', display:'swap'});
 
 export async function generateMetadata(): Promise<Metadata> {

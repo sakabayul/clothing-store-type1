@@ -1,15 +1,18 @@
 'use client';
 
 // Support pendukung dari luar
-import { UserAddress } from "@/models/user.model";
+import { Address } from "@/models/address.model";
 import React, { useEffect, useState } from 'react';
 import { Button, Input, Label, Separator } from '@/components/ui';
 import { MapPin, ArrowRight, Loader2, User, Phone, Home, FileText, Tag } from 'lucide-react';
 
 // Support milik features checkout sendiri
 import { useCheckoutStore } from '../stores/checkout.store';
-import { findUserAddresses } from '../services/checkout.service';
-import { addressSchema, AddressFormValues } from '../schemas/checkout.schema';
+import { findUserAddresses } from "@/services/user.service";
+
+// Validasi Zod
+import { addressSchema, type AddressFormValues } from '../schemas/checkout.schema';
+
 
 interface CheckoutAddressFormProps {
   onNext?: () => void;
@@ -80,7 +83,7 @@ export function CheckoutAddressForm({ onNext }: CheckoutAddressFormProps) {
     }
 
     setErrors({});
-    setAddress(result.data as UserAddress);
+    setAddress(result.data as Address);
     setStep('shipping');
     onNext?.();
     setIsSubmitting(false);

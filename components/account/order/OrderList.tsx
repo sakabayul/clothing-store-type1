@@ -1,16 +1,16 @@
 'use client';
 
-import { Order } from '@/models/order.model';
+import { Loader2 } from 'lucide-react';
 import { OrderCard } from './OrderCard';
 import { OrderEmptyState } from './OrderEmptyState';
 import { useState, useMemo } from 'react';
 import { OrderFilterControls } from './OrderFilterControls';
+import { useUserOrder } from '@/hooks/useOrder';
 
-interface OrderListProps {
-  initialOrders?: Order[];
-}
 
-export function OrderList({ initialOrders = [] }: OrderListProps) {
+export function OrderList() {
+  const { data: initialOrders = [], isLoading } = useUserOrder();
+
   const [activeTab, setActiveTab] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -45,7 +45,12 @@ export function OrderList({ initialOrders = [] }: OrderListProps) {
       />
 
       {/* Output Render Utama Kondisional */}
-      {filteredOrders.length === 0 ? (
+      {isLoading ? (
+        <div className="flex flex-col items-center justify-center py-12 gap-2 text-muted-foreground">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="text-xs font-medium">Memuat pesanan...</p>
+        </div>
+      ) : filteredOrders.length === 0 ? (
         <OrderEmptyState />
       ) : (
         <div className="space-y-4">

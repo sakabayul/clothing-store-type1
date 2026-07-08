@@ -3,12 +3,12 @@
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { Badge, Card } from '@/components/ui';
-import { Voucher, VoucherType } from '@/models/voucher.model';
+import { PromotionVoucher, PromotionVoucherType  } from '@/models/voucher.model';
 import { Truck, Percent, Coins, Calendar, Copy, Check, AlertCircle } from 'lucide-react';
 
 
 interface VoucherCardItemProps {
-  voucher: Voucher;
+  voucher: PromotionVoucher;
   activeTab: string;
 }
 
@@ -22,7 +22,7 @@ const formatIDR = (amount: number) => {
 };
 
 // Config Resolver Berdasarkan Tipe Finansial Voucher
-const getVoucherConfig = (type: VoucherType) => {
+const getVoucherConfig = (type: PromotionVoucherType ) => {
   switch (type) {
     case 'FREE_SHIPPING':
       return { icon: Truck, label: 'Ongkir', bgClass: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' };

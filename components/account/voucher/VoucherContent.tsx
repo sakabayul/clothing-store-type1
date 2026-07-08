@@ -1,17 +1,17 @@
 'use client';
 
 import { toast } from 'sonner';
-import { Ticket } from 'lucide-react';
-import { getVoucher } from '@/services/voucher.service';
+import { useUserVoucher } from '@/hooks/useVoucher';
+import { Ticket, Loader2 } from 'lucide-react';
 import { VoucherCardItem } from './VoucherCardItem';
 import { VoucherClaimForm } from './VoucherClaimForm';
 import { useState, useMemo } from 'react';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui';
 
 
-const vouchers = await getVoucher();
-
 export function VoucherContent() {
+  const { data: vouchers = [], isLoading } = useUserVoucher();
+
   const [activeTab, setActiveTab] = useState<string>('available');
 
   const handleClaimVoucherManual = (code: string) => {
@@ -31,7 +31,7 @@ export function VoucherContent() {
 
       return true;
     });
-  }, [activeTab]);
+  }, [activeTab, vouchers]);
 
   return (
     <div className="space-y-6 text-foreground bg-background">
@@ -59,7 +59,12 @@ export function VoucherContent() {
       </Tabs>
 
       {/* RENDERING ZONE */}
-      {filteredVouchers.length === 0 ? (
+      {isLoading ? (
+        <div className="flex flex-col items-center justify-center py-12 gap-2 text-muted-foreground">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="text-xs font-medium">Memuat pesanan...</p>
+        </div>
+      ) : filteredVouchers.length === 0 ? (
         <div className="text-center py-16 border border-dashed border-border/80 rounded-lg bg-muted" role="status">
           <Ticket className="h-10 w-10 mx-auto text-muted-foreground mb-3" aria-hidden="true" />
           <p className="text-sm font-medium text-foreground">Tidak ada voucher dalam kategori ini.</p>

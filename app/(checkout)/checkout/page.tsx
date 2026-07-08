@@ -7,12 +7,10 @@ import { useCartStore } from '@/stores';
 import { Button, Card, CardContent } from '@/components/ui';
 import { MapPin, Truck, CreditCard, CheckCircle2, ShoppingCart, ArrowLeft } from 'lucide-react';
 
-// Support milik features checkout sendiri
+// Support milik features checkout
 import {
-  CheckoutAddressForm,
-  CheckoutShippingForm,
-  CheckoutPaymentForm,
-  OrderConfirmation,
+  CheckoutAddressForm, CheckoutShippingForm,
+  CheckoutPaymentForm, OrderConfirmation,
 } from '@/features/checkout/components';
 import { useCheckoutStore } from '@/features/checkout/stores/checkout.store';
 
