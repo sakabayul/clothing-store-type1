@@ -1,7 +1,7 @@
 [
   {
     "id": "vouch_1",
-    "code": "ZORANEW2026",
+    "code": "DWSNEW2026",
     "title": "Diskon Pengguna Baru",
     "description": "Potongan harga khusus untuk koleksi pakaian formal dan gaun pesta.",
     "type": "DISCOUNT",
@@ -14,7 +14,7 @@
   },
   {
     "id": "vouch_2",
-    "code": "FREESHIPZORA",
+    "code": "FREESHIPDWS",
     "title": "Gratis Ongkir Super Hemat",
     "description": "Potongan biaya pengiriman kilat ke seluruh wilayah Indonesia tanpa batas berat.",
     "type": "FREE_SHIPPING",
@@ -41,7 +41,7 @@
   },
   {
     "id": "vouch_4",
-    "code": "ZORAHOLIDAY",
+    "code": "DWSHOLIDAY",
     "title": "Diskon Kilat Liburan Akhir Pekan",
     "description": "Promo potongan harga seragam kemeja pantai dan aksesoris fashion.",
     "type": "DISCOUNT",

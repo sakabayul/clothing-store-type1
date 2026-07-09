@@ -1,100 +1,15 @@
-'use client';
+import { Metadata } from 'next';
+import { CartContainer } from '@/features/cart/components/CartContainer';
 
-import Link from 'next/link';
-
-import { useCartStore } from '@/stores';
-import { CartItemRow, CartSummary } from '@/features/cart/components';
-import { ShoppingBag, ArrowLeft, ShoppingCart } from 'lucide-react';
-import { Badge, Button, Card, CardContent, Separator } from '@/components/ui';
-
+export const metadata: Metadata = {
+  title: 'Keranjang | DWS Fashion',
+  description: 'Kelola daftar belanjaan fashion pilihan Anda sebelum melakukan checkout.',
+};
 
 export default function CartPage() {
-  const { items } = useCartStore();
-
-  // Menghitung total item unik di dalam keranjang
-  const totalUniqueItems = items.length;
-
-  // 1. CONDITION RENDER: EMPTY STATE (Keranjang Belanja Kosong)
-  if (totalUniqueItems === 0) {
-    return (
-      <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
-        <div className="flex flex-col items-center justify-center text-center py-16 px-6 border-2 border-dashed border-border rounded-lg bg-muted/20 gap-5 shadow-sm">
-          <div className="p-5 bg-background border border-border/80 rounded-lg text-muted-foreground shadow-sm">
-            <ShoppingBag className="h-10 w-10 text-primary" />
-          </div>
-          <div className="space-y-2">
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
-              Keranjang Belanja Kosong
-            </h1>
-            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Kamu belum menambahkan produk apa pun. Yuk, jelajahi koleksi fashion terbaru kami dan temukan gaya favoritmu!
-            </p>
-          </div>
-          <Button size="lg" asChild className="font-semibold px-6 h-12 !text-primary-foreground transition-transform active:scale-95">
-            <Link href="/products" className="flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4" />
-              Mulai Belanja
-            </Link>
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  // 2. MAIN RENDER: CART PAGE CONTENT
   return (
-    <div className="container min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
-      
-      {/* Page Header Title */}
-      <div className="flex items-center gap-3 mb-8 pb-4 border-b border-border">
-        <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-primary/10 text-primary border border-primary/10">
-          <ShoppingCart className="h-5 w-5" />
-        </div>
-        <div className="flex items-baseline gap-2">
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
-            Keranjang Belanja
-          </h1>
-          <Badge variant="secondary" className="font-semibold text-muted-foreground px-2 py-0.5">
-            {totalUniqueItems} Produk
-          </Badge>
-        </div>
-      </div>
-
-      {/* Main Grid Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Kiri: Daftar Item Keranjang (8 Kolom) */}
-        <div className="lg:col-span-8 space-y-4">
-          <Card className="p-0 border border-border bg-card shadow-sm overflow-hidden">
-            <CardContent className="p-6">
-              <div className="space-y-6">
-                {items.map((item, idx) => (
-                  <div key={`${item.id}-${item.color}-${item.size}`}>
-                    <CartItemRow item={item} />
-                    {idx < totalUniqueItems - 1 && (
-                      <Separator className="mt-6 bg-border/60" />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Akselerasi CTA Kembali Belanja */}
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/products" className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Kembali pilih produk lain
-            </Link>
-          </Button>
-        </div>
-
-        {/* Kanan: Ringkasan Belanja / Summary Panel (4 Kolom) */}
-        <div className="lg:col-span-4 lg:sticky lg:top-24">
-          <CartSummary />
-        </div>
-
-      </div>
-    </div>
+    <main className="min-h-screen w-full bg-background">
+      <CartContainer />
+    </main>
   );
 }

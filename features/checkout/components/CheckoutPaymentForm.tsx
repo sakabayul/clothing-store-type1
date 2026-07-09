@@ -88,7 +88,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
       paymentMethod: selectedMethod,
       paymentInstruction:
         selectedMethod === 'VA'
-          ? 'Transfer ke: BCA 1234567890 (PT Toko Baju Online)'
+          ? 'Transfer ke: BCA 1234567890 (PT DWS Fashion Online)'
           : 'Scan QR code dengan aplikasi pembayaran digital (Gopay/OVO/Dana)',
       createdAt: new Date().toISOString(),
     };

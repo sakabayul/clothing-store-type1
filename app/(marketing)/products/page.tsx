@@ -3,7 +3,7 @@ import { ProductPageClient } from './ProductPageClient';
 
 
 export const metadata: Metadata = {
-  title: 'Products | DWS Fashion',
+  title: 'Produk | DWS Fashion',
   description: "Dapatkan baju Anda dengan harga terbaik di DWS Fashion. Kami menawarkan sejumlah produk yang berkualitas dan unik",
 };
 

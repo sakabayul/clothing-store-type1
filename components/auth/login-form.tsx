@@ -54,7 +54,7 @@ export function LoginForm() {
           Selamat Datang Kembali
         </CardTitle>
         <CardDescription className="text-center text-muted-foreground">
-          Masukkan email Anda untuk masuk ke akun Toko Baju
+          Masukkan email Anda untuk masuk ke akun DWS Fashion
         </CardDescription>
       </CardHeader>
       

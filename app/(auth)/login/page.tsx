@@ -35,11 +35,11 @@ export default function LoginPage() {
         {/* Footer Kecil (Syarat & Ketentuan) */}
         <p className="text-center text-xs text-muted-foreground px-4 leading-relaxed">
           Dengan melanjutkan, Anda menyetujui{' '}
-          <Link href="/terms" className="underline hover:text-foreground font-medium">
+          <Link href="/info?tab=terms" className="underline hover:text-foreground font-medium">
             Syarat Layanan
           </Link>{' '}
           dan{' '}
-          <Link href="/privacy" className="underline hover:text-foreground font-medium">
+          <Link href="/info?tab=privacy" className="underline hover:text-foreground font-medium">
             Kebijakan Privasi
           </Link>{' '}
           kami.
