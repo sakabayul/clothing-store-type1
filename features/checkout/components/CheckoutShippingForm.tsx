@@ -111,7 +111,7 @@ export function CheckoutShippingForm({ onNext, onBack }: CheckoutShippingFormPro
       )}
 
       {/* ALUR NAVIGASI BUTTONS */}
-      <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border/40">
+      <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4 border-t border-border/40">
         <Button
           type="button"
           variant="outline"

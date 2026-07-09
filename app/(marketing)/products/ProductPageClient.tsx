@@ -29,7 +29,7 @@ function ProductPageClientInner() {
   }, [searchParams]);
 
   // Memberikan jeda anti-spam requests ke database backend saat user menggeser slider harga
-  const debouncedFilters = useDebounce(activeFilters, 1000);
+  const debouncedFilters = useDebounce(activeFilters, 300);
 
   const {
     data,

@@ -19,7 +19,7 @@ export function NavbarSearch() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [inputQuery, setInputQuery] = React.useState('');
 
-  const debouncedQuery = useDebounce(inputQuery, 1000);
+  const debouncedQuery = useDebounce(inputQuery, 300);
 
   const { suggestions, popularSearches, recentSearches, isLoading, saveRecentSearch, clearRecentSearches } =
     useSearchManager(debouncedQuery);

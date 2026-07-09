@@ -65,10 +65,11 @@ export const useCartStore = create<CartStore>()(
               image: newItem.image,
               size: newItem.size,
               color: newItem.color,
-              price: newItem.price,
-              originalPrice: newItem.price, // Harga asli sebelum didiskon
+              price: newItem.price, // Harga diskon jika ada, kalau tidak ada maka menggunakan harga asli
+              originalPrice: newItem.originalPrice, // Harga asli sebelum didiskon
               quantity: newItem.quantity
             };
+
             updatedItems = [...state.items, orderItemFormat];
           }
 

@@ -152,7 +152,7 @@ export function OrderConfirmation() {
           
           {/* List Items Ordered Section */}
           <div className="space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Barang yang Dipesan</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">Barang yang Dipesan</h3>
             <div className="space-y-3">
               {order.items.map((item, idx) => (
                 <div key={idx} className="flex justify-between items-start text-sm">
@@ -179,10 +179,10 @@ export function OrderConfirmation() {
 
           {/* Perubahan: Menyesuaikan properti ke sub-objek 'shippingAddress' baru */}
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5" /> Alamat Pengiriman
             </h3>
-            <div className="text-sm space-y-2.5 font-light text-muted-foreground">
+            <div className="text-sm space-y-2.5 text-muted-foreground">
               <div className="flex items-center gap-2 mb-1">
                 <span className="font-bold text-foreground">{order.shippingAddress.receiverName}</span>
                 <Badge variant="outline" className="text-[10px] font-bold px-1.5 py-0 uppercase bg-muted/50">

@@ -92,7 +92,7 @@ export function ProductFilter() {
   };
 
   return (
-    <div className="space-y-4 p-5 bg-card rounded-xl border border-border/60 shadow-sm">
+    <div className="space-y-4 p-5 bg-card rounded-lg border border-border/60 shadow-sm">
       {/* HEADER PANEL FILTER & TOMBOL RESET ATAS */}
       <div className="flex items-center justify-between gap-4 pb-1">
         <div className="flex items-center gap-2">

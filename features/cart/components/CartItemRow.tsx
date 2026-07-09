@@ -45,7 +45,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
       {/* 1. FOTO PRODUK (Rasio Tetap Menggunakan Variabel Token :root) */}
       <Link
         href={productDetailUrl}
-        className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-muted rounded-xl overflow-hidden border border-border/40 group/img focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="shadow-sm relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-muted rounded-lg overflow-hidden border border-border group/img focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         tabIndex={-1} // Menghindari fokus ganda navigasi keyboard karena nama produk sudah bertindak sebagai Link utama
       >
         <Image
@@ -83,7 +83,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
         <div className="flex items-center gap-4 shrink-0 sm:mt-1 md:mt-0">
           {/* Stepper Kuantitas */}
           <div
-            className="flex items-center gap-1.5 rounded-xl border border-border p-1 bg-background shadow-inner"
+            className="flex items-center gap-1.5 rounded-lg border border-border p-1 bg-background shadow-inner"
             role="group"
             aria-label="Atur jumlah produk"
           >
@@ -93,7 +93,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
               size="icon"
               onClick={handleDecrease}
               aria-label={item.quantity === 1 ? 'Hapus produk dari keranjang' : 'Kurangi jumlah produk'}
-              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-colors"
+              className="rounded-lg h-7 w-7 text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-colors"
             >
               {item.quantity === 1 ? <Trash2 className="h-3.5 w-3.5" /> : <Minus className="h-3.5 w-3.5" />}
             </Button>
@@ -111,7 +111,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
               size="icon"
               onClick={handleIncrease}
               aria-label="Tambah jumlah produk"
-              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
+              className="rounded-lg h-7 w-7 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
             >
               <Plus className="h-3.5 w-3.5" />
             </Button>
@@ -123,7 +123,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
             variant="ghost"
             size="icon"
             onClick={() => removeItem(item.id, item.color, item.size)}
-            className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors hidden md:flex rounded-lg"
+            className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors hidden md:flex"
             aria-label={`Hapus ${item.name} dari keranjang`}
           >
             <Trash2 className="h-4 w-4" />
@@ -150,7 +150,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
           variant="ghost"
           size="icon"
           onClick={() => removeItem(item.id, item.color, item.size)}
-          className="h-7 w-7 text-muted-foreground hover:text-destructive transition-colors md:hidden rounded-lg -mr-1"
+          className="h-7 w-7 text-muted-foreground hover:text-destructive transition-colors md:hidden -mr-1"
           aria-label={`Hapus ${item.name}`}
         >
           <Trash2 className="h-3.5 w-3.5" />

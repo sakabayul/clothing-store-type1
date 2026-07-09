@@ -213,7 +213,7 @@ export const CheckoutPaymentForm: React.FC<CheckoutPaymentFormProps> = ({ onNext
       </div>
 
       {/* 4. FORM ACTION NAVIGATION */}
-      <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-border/40">
+      <div className="flex flex-col-reverse sm:flex-row gap-3 pt-2 border-t border-border/40">
         <Button
           type="button"
           variant="outline"

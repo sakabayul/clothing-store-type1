@@ -94,7 +94,8 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
         productId: product.id,
         name: product.name,
         image: product.images[0] || '/placeholder.png', // Fallback aman jika array gambar kosong
-        price: product.price,
+        price: product.discountPrice || product.price,
+        originalPrice: product.price,
         color: selectedColor,
         size: selectedSize,
         quantity,
