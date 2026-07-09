@@ -10,7 +10,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Badge, Button, Separator } from '@/components/ui';
 import { useCartStore, useWishlistStore } from '@/stores';
 import { useState, useEffect, useTransition } from 'react';
-import { ShoppingBag, Heart, Plus, Minus, ShieldCheck, Truck, CheckCircle2 } from 'lucide-react';
+import { ShoppingBag, Heart, Plus, Minus, ShieldCheck, Truck } from 'lucide-react';
 
 // Components product-detail
 import { ProductInfo } from '@/components/product-detail/product-info';
@@ -108,10 +108,15 @@ export function ProductDetailClient({ product, recommendedProducts, initialVaria
       // 4. Feedback Sukses (UX)
       toast.success('Berhasil Ditambahkan', {
         description: `${quantity}x ${product.name} (${selectedColor} - Ukuran ${selectedSize}) masuk ke keranjang.`,
-        icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
+        className: "flex flex-col items-start gap-3 p-4 w-full sm:w-[380px]",
         action: {
           label: 'Lihat Keranjang',
           onClick: () => router.push('/cart'), // Menggunakan navigasi SPA Next.js tanpa refresh halaman
+        },
+        actionButtonStyle: {
+          backgroundColor: 'var(--primary-foreground)',
+          color: 'var(--primary)',
+          fontWeight: 'bold',
         },
       });
 

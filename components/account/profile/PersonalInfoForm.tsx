@@ -46,7 +46,7 @@ export function PersonalInfoForm({ initialData }: PersonalInfoFormProps) {
           <Input 
             id="firstName" 
             {...register('firstName')}
-            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.firstName ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+            className={`h-11 text-sm ${errors.firstName ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
           />
           {errors.firstName && <p className="text-xs font-medium text-destructive">{errors.firstName.message}</p>}
         </div>
@@ -57,7 +57,7 @@ export function PersonalInfoForm({ initialData }: PersonalInfoFormProps) {
           <Input 
             id="lastName" 
             {...register('lastName')}
-            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.lastName ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+            className={`h-11 text-sm ${errors.lastName ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
           />
           {errors.lastName && <p className="text-xs font-medium text-destructive">{errors.lastName.message}</p>}
         </div>
@@ -71,7 +71,7 @@ export function PersonalInfoForm({ initialData }: PersonalInfoFormProps) {
             id="email" 
             type="email" 
             {...register('email')}
-            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.email ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+            className={`h-11 text-sm ${errors.email ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
           />
           {errors.email && <p className="text-xs font-medium text-destructive">{errors.email.message}</p>}
         </div>
@@ -83,7 +83,7 @@ export function PersonalInfoForm({ initialData }: PersonalInfoFormProps) {
             id="phone" 
             type="tel" 
             {...register('phone')}
-            className={`h-11 border-border/80 text-sm focus-visible:ring-primary/20 ${errors.phone ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
+            className={`h-11 text-sm ${errors.phone ? 'border-destructive focus-visible:ring-destructive/20' : ''}`} 
           />
           {errors.phone && <p className="text-xs font-medium text-destructive">{errors.phone.message}</p>}
         </div>
@@ -97,7 +97,7 @@ export function PersonalInfoForm({ initialData }: PersonalInfoFormProps) {
             value={genderValue} 
             onValueChange={(val: 'men' | 'women') => setValue('genderPreference', val, { shouldValidate: true })}
           >
-            <SelectTrigger id="gender" className={`h-11 border-border/80 text-sm ${errors.genderPreference ? 'border-destructive' : ''}`}>
+            <SelectTrigger id="gender" className={`h-11 text-sm ${errors.genderPreference ? 'border-destructive' : ''}`}>
               <SelectValue placeholder="Pilih gaya" />
             </SelectTrigger>
             <SelectContent>
@@ -115,7 +115,7 @@ export function PersonalInfoForm({ initialData }: PersonalInfoFormProps) {
             value={sizeValue} 
             onValueChange={(val: 's' | 'm' | 'l' | 'xl') => setValue('sizePreference', val, { shouldValidate: true })}
           >
-            <SelectTrigger id="sizePreference" className={`h-11 border-border/80 text-sm ${errors.sizePreference ? 'border-destructive' : ''}`}>
+            <SelectTrigger id="sizePreference" className={`h-11 text-sm ${errors.sizePreference ? 'border-destructive' : ''}`}>
               <SelectValue placeholder="Pilih ukuran dominan" />
             </SelectTrigger>
             <SelectContent>

@@ -116,7 +116,8 @@ export function RegisterForm() {
                 id="email"
                 type="email"
                 disabled={isLoading}
-                placeholder="nama@contoh.com" 
+                placeholder="nama@contoh.com"
+                autoComplete="email"
                 {...register('email')} 
                 className={`pl-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.email ? 'border-destructive focus-visible:ring-destructive' : ''
@@ -138,6 +139,7 @@ export function RegisterForm() {
                 type={showPassword ? 'text' : 'password'} 
                 disabled={isLoading}
                 placeholder="••••••••"
+                autoComplete="new-password"
                 {...register('password')} 
                 className={`pl-10 pr-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.password ? 'border-destructive focus-visible:ring-destructive' : ''
@@ -151,7 +153,7 @@ export function RegisterForm() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:text-foreground hover:bg-transparent"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                 <span className="sr-only">Toggle Password</span>
               </Button>
             </div>
@@ -170,6 +172,7 @@ export function RegisterForm() {
                 type={showConfirmPassword ? 'text' : 'password'} 
                 disabled={isLoading}
                 placeholder="••••••••"
+                autoComplete="new-password"
                 {...register('confirmPassword')} 
                 className={`pl-10 pr-10 border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                   errors.confirmPassword ? 'border-destructive focus-visible:ring-destructive' : ''
@@ -183,7 +186,7 @@ export function RegisterForm() {
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:text-foreground hover:bg-transparent"
               >
-                {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showConfirmPassword ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                 <span className="sr-only">Toggle Konfirmasi Password</span>
               </Button>
             </div>

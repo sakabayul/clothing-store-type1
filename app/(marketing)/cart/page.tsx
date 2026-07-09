@@ -65,7 +65,7 @@ export default function CartPage() {
         
         {/* Kiri: Daftar Item Keranjang (8 Kolom) */}
         <div className="lg:col-span-8 space-y-4">
-          <Card className="border border-border bg-card shadow-sm overflow-hidden">
+          <Card className="p-0 border border-border bg-card shadow-sm overflow-hidden">
             <CardContent className="p-6">
               <div className="space-y-6">
                 {items.map((item, idx) => (

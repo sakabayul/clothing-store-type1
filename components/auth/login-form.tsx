@@ -96,6 +96,7 @@ export function LoginForm() {
               type="email"
               placeholder="nama@contoh.com"
               disabled={isLoading}
+              autoComplete="email"
               {...register('email')} // 👈 Registrasi field manual tanpa wrapper Shadcn
               className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 ${
                 errors.email ? 'border-destructive focus-visible:ring-destructive' : ''
@@ -127,6 +128,7 @@ export function LoginForm() {
                 type={showPassword ? 'text' : 'password'}
                 placeholder="••••••••"
                 disabled={isLoading}
+                autoComplete="current-password"
                 {...register('password')} // 👈 Registrasi field manual
                 className={`border-border bg-background text-foreground focus-visible:ring-primary h-10 pr-10 ${
                   errors.password ? 'border-destructive focus-visible:ring-destructive' : ''
@@ -141,9 +143,9 @@ export function LoginForm() {
                 className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:text-foreground hover:bg-transparent"
               >
                 {showPassword ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
                   <Eye className="h-4 w-4" />
+                ) : (
+                  <EyeOff className="h-4 w-4" />
                 )}
                 <span className="sr-only">
                   {showPassword ? 'Sembunyikan password' : 'Tampilkan password'}

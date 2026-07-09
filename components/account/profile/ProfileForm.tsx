@@ -21,7 +21,7 @@ export function ProfileForm() {
     <div className="space-y-8 text-foreground bg-background">
       <PersonalInfoForm initialData={DATA} />
       <Separator className="bg-border/60" />
-      <SecurityForm />
+      <SecurityForm email={storeProfile.email} />
     </div>
   );
 }

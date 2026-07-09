@@ -6,7 +6,12 @@ import { NavbarSearch } from '@/features/search';
 import { HeaderActions } from '../header/HeaderActions';
 import { getStoreProfile } from '@/services/store.service';
 
-export async function Header() {
+
+interface HeaderProps {
+  initialHeader?: boolean;
+}
+
+export async function Header({ initialHeader = true }: HeaderProps) {
   const storeProfile = await getStoreProfile();
   
   return (
@@ -37,7 +42,7 @@ export async function Header() {
         </div>
 
         {/* Client Islands: Hanya area ini yang memproses JS interaktif di browser */}
-        <HeaderActions /> 
+        <HeaderActions initialHeader={initialHeader} /> 
 
       </div>
     </header>

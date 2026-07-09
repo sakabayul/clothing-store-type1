@@ -4,13 +4,17 @@ import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import { Button, Input, Label } from '@/components/ui';
-import { RiEyeLine, RiEyeOffLine } from 'react-icons/ri';
 import { securitySchema, type SecurityFormValues } from '@/schemas/personal.schema';
 
 
-export function SecurityForm() {
+interface Props {
+  email: string;
+}
+
+
+export function SecurityForm({email}: Props) {
   const [showCurrentPass, setShowCurrentPass] = useState(false);
   const [showNewPass, setShowNewPass] = useState(false);
   const [showConfirmPass, setShowConfirmPass] = useState(false);
@@ -28,7 +32,7 @@ export function SecurityForm() {
     // Kirim payload terverifikasi ke API Endpoint POST /api/user/change-password
     await new Promise((resolve) => setTimeout(resolve, 800));
     console.log('Payload Data Sandi:', { currentPass: data.currentPass, newPass: data.newPass });
-    
+
     toast.success('Berhasil memperbarui kata sandi.');
     reset(); // Kosongkan form setelah sukses
   };
@@ -42,24 +46,36 @@ export function SecurityForm() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* Kata Sandi Saat Ini */}
+        <Input
+          type="email"
+          value={email}
+          readOnly
+          autoComplete="username"
+          hidden
+        />
         <div className="space-y-2">
-          <Label htmlFor="currentPass" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kata Sandi Saat Ini</Label>
+          <Label htmlFor="currentPass" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            Kata Sandi Saat Ini
+          </Label>
           <div className="relative">
-            <Input 
-              id="currentPass" 
-              type={showCurrentPass ? "text" : "password"} 
-              placeholder="••••••••" 
+            <Input
+              id="currentPass"
+              type={showCurrentPass ? 'text' : 'password'}
+              placeholder="••••••••"
               {...register('currentPass')}
-              className={`h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest ${errors.currentPass ? 'border-destructive' : ''}`} 
+              autoComplete="current-password"
+              className={`h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest ${errors.currentPass ? 'border-destructive' : ''}`}
             />
-            <button 
-              type="button" 
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => setShowCurrentPass(!showCurrentPass)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label={showCurrentPass ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+              className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:text-foreground hover:bg-transparent"
             >
-              {showCurrentPass ? <RiEyeOffLine className="h-4 w-4" /> : <RiEyeLine className="h-4 w-4" />}
-            </button>
+              {showCurrentPass ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+              <span className="sr-only">{showCurrentPass ? 'Sembunyikan password' : 'Tampilkan password'}</span>
+            </Button>
           </div>
           {errors.currentPass && <p className="text-xs font-medium text-destructive">{errors.currentPass.message}</p>}
         </div>
@@ -67,53 +83,68 @@ export function SecurityForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Kata Sandi Baru */}
           <div className="space-y-2">
-            <Label htmlFor="newPass" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Kata Sandi Baru</Label>
+            <Label htmlFor="newPass" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              Kata Sandi Baru
+            </Label>
             <div className="relative">
-              <Input 
-                id="newPass" 
-                type={showNewPass ? "text" : "password"} 
-                placeholder="Minimal 8 karakter" 
+              <Input
+                id="newPass"
+                type={showNewPass ? 'text' : 'password'}
+                placeholder="••••••••"
                 {...register('newPass')}
-                className={`h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest ${errors.newPass ? 'border-destructive' : ''}`} 
+                autoComplete="new-password"
+                className={`h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest ${errors.newPass ? 'border-destructive' : ''}`}
               />
-              <button 
-                type="button" 
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
                 onClick={() => setShowNewPass(!showNewPass)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                aria-label={showNewPass ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:text-foreground hover:bg-transparent"
               >
-                {showNewPass ? <RiEyeOffLine className="h-4 w-4" /> : <RiEyeLine className="h-4 w-4" />}
-              </button>
+                {showNewPass ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                <span className="sr-only">{showNewPass ? 'Sembunyikan password' : 'Tampilkan password'}</span>
+              </Button>
             </div>
             {errors.newPass && <p className="text-xs font-medium text-destructive">{errors.newPass.message}</p>}
           </div>
-          
+
           {/* Konfirmasi Kata Sandi */}
           <div className="space-y-2">
-            <Label htmlFor="confirmPass" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Konfirmasi Kata Sandi Baru</Label>
+            <Label htmlFor="confirmPass" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              Konfirmasi Kata Sandi Baru
+            </Label>
             <div className="relative">
-              <Input 
-                id="confirmPass" 
-                type={showConfirmPass ? "text" : "password"} 
-                placeholder="Ulangi kata sandi baru" 
+              <Input
+                id="confirmPass"
+                type={showConfirmPass ? 'text' : 'password'}
+                placeholder="••••••••"
                 {...register('confirmPass')}
-                className={`h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest ${errors.confirmPass ? 'border-destructive' : ''}`} 
+                autoComplete="new-password"
+                className={`h-11 pr-10 border-border/80 text-sm focus-visible:ring-primary/20 font-mono tracking-widest ${errors.confirmPass ? 'border-destructive' : ''}`}
               />
-              <button 
-                type="button" 
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
                 onClick={() => setShowConfirmPass(!showConfirmPass)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                aria-label={showConfirmPass ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                className="absolute right-0 top-0 h-full px-3 text-muted-foreground hover:text-foreground hover:bg-transparent"
               >
-                {showConfirmPass ? <RiEyeOffLine className="h-4 w-4" /> : <RiEyeLine className="h-4 w-4" />}
-              </button>
+                {showConfirmPass ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                <span className="sr-only">{showConfirmPass ? 'Sembunyikan password' : 'Tampilkan password'}</span>
+              </Button>
             </div>
             {errors.confirmPass && <p className="text-xs font-medium text-destructive">{errors.confirmPass.message}</p>}
           </div>
         </div>
 
         <div className="flex justify-end pt-2">
-          <Button type="submit" disabled={isSubmitting} variant="outline" className="w-full sm:w-auto h-10 px-4 font-bold !text-sm uppercase tracking-wider border-border text-foreground hover:bg-muted">
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            variant="outline"
+            className="w-full sm:w-auto h-10 px-4 font-bold !text-sm uppercase tracking-wider border-border text-foreground hover:bg-muted"
+          >
             {isSubmitting ? 'Memproses...' : 'Ubah Kata Sandi'}
           </Button>
         </div>
