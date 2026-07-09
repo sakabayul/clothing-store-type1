@@ -28,7 +28,7 @@ export function SearchSuggestions({
               <div className="h-10 w-10 rounded-lg bg-muted border border-border overflow-hidden relative shrink-0">
                 {product.images?.[0] ? (
                   <Image
-                    src={product.images[0]}
+                    src={product.images[0] || "/TidakAdaGambar.png"}
                     alt={`${product.name} thumbnail`}
                     width={20}
                     height={20}

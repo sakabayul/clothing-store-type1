@@ -111,7 +111,7 @@ export function OrderDetailSheet({ order, triggerButton }: OrderDetailSheetProps
               {order.items.map((item) => (
                 <div key={item.id} className="flex gap-4 p-3 rounded-lg border border-border/40 bg-background/50">
                   <div className="relative h-14 w-14 rounded-md overflow-hidden border border-border/60 bg-muted shrink-0">
-                    <Image src={item.image} alt={item.name} fill className="object-cover" sizes="56px" />
+                    <Image src={item.image || "/TidakAdaGambar.png"} alt={item.name} fill className="object-cover" sizes="56px" />
                   </div>
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <h4 className="font-bold text-xs sm:text-sm tracking-tight text-foreground truncate">

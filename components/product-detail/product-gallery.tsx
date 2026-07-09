@@ -42,7 +42,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
             {product.images.map((img, idx) => (
               <CarouselItem key={idx} className="relative aspect-[4/5] w-full overflow-hidden z-0">
                 <Image
-                  src={img}
+                  src={img || "/TidakAdaGambar.png"}
                   alt={`${product.name} - ${idx + 1}`}
                   fill
                   priority={idx === 0}
@@ -83,7 +83,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               }`}
             >
               <Image
-                src={img}
+                src={img || "/TidakAdaGambar.png"}
                 alt={`${product.name} thumbnail ${idx + 1}`}
                 fill
                 sizes="(max-width: 768px) 80px, 100px"

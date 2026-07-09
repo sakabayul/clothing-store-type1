@@ -49,7 +49,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
         tabIndex={-1} // Menghindari fokus ganda navigasi keyboard karena nama produk sudah bertindak sebagai Link utama
       >
         <Image
-          src={item.image}
+          src={item.image || "/TidakAdaGambar.png"}
           alt={item.name}
           fill
           sizes="(max-width: 640px) 80px, 96px"

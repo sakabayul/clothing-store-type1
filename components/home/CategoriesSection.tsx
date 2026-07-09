@@ -74,7 +74,7 @@ export function CategoriesSection() {
                     {cat.image ? (
                       <div className="absolute inset-0 w-full h-full bg-muted">
                         <Image
-                          src={cat.image}
+                          src={cat.image || "/TidakAdaGambar.png"}
                           alt={cat.name}
                           fill
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"

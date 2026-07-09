@@ -57,7 +57,7 @@ export function OrderCard({ order }: OrderCardProps) {
           <div className="flex items-start gap-4">
             <div className="relative h-16 w-16 rounded-lg overflow-hidden border border-border/60 bg-muted shrink-0">
               <Image 
-                src={firstItem.image} 
+                src={firstItem.image || "/TidakAdaGambar.png"} 
                 alt={firstItem.name} 
                 fill 
                 className="object-cover" 

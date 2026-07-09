@@ -120,7 +120,7 @@ export function ProductTabs({
             <div className="lg:col-span-5 flex flex-col items-center justify-center border border-border/60 rounded-lg bg-muted/50">
               <div className="relative w-full aspect-square max-w-[560px]">
                 <Image
-                  src={sizeGuideImage}
+                  src={sizeGuideImage || "/TidakAdaGambar.png"}
                   alt="Panduan Pengukuran Pakaian"
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"

@@ -69,7 +69,7 @@ export function HeroSection() {
                   {/* Latar Belakang Gambar */}
                   <div className="absolute inset-0 z-0">
                     <Image
-                      src={slide.image}
+                      src={slide.image || "/TidakAdaGambar.png"}
                       alt={slide.title}
                       fill
                       priority={slide.id === 1} // Prioritaskan pemuatan gambar pertama (LCP)

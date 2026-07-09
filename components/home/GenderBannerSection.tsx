@@ -37,7 +37,7 @@ export function GenderBannerSection() {
             <CardContent className="relative p-0 h-full w-full overflow-hidden">
               {/* Gambar Latar Belakang */}
               <Image
-                src={category.image}
+                src={category.image || "/TidakAdaGambar.png"}
                 alt={category.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
