@@ -51,7 +51,7 @@ export function AddressBookContent() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-border">
         <div className="space-y-0.5">
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Buku Alamat</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-foreground">
             Simpan beberapa alamat alternatif untuk mempermudah pengiriman pesanan baju kerja atau kado Anda.
           </p>
         </div>
@@ -149,11 +149,11 @@ export function AddressBookContent() {
                   {/* Tengah: Nama Penerima & Info Kontak */}
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-foreground tracking-tight">{address.receiverName}</p>
-                    <p className="text-xs text-muted-foreground font-light">{address.phone}</p>
+                    <p className="text-xs text-foreground">{address.phone}</p>
                   </div>
 
                   {/* Bawah: Deskripsi Alamat Lengkap */}
-                  <div className="text-xs space-y-1.5 leading-relaxed text-muted-foreground pr-5">
+                  <div className="text-xs space-y-1.5 leading-relaxed text-foreground pr-5">
                     {/* Menyertakan rincian wilayah administratif terstruktur sesuai model alamat baru */}
                     <p className="truncate text-foreground/90">
                       {address.fullAddress}, {address.subdistrict}, {address.district}, {address.city}, {address.province}, {address.postalCode}
